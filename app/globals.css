@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* Design tokens — taken from the CareerFlix New UI (careerflixwebsite-new2) */
+@theme {
+  --color-brand: #fe4d0e;
+  --color-brand-deep: #e0440c;
+  --color-brand-lift: #ff7a4a;
+  --color-brand-strong: #c2410c;
+  --color-brand-wash: #fff5f0;
+
+  --color-canvas: #fbfaf8;
+  --color-canvas-2: #f7f5f1;
+  --color-ink: #0f161e;
+  --color-ink-2: #3a444e;
+  --color-muted: #5f6873;
+  --color-muted-2: #8b9199;
+  --color-line: #e5e4e1;
+  --color-line-2: #d5d4d0;
+  --color-night: #120a06;
+  --color-success: #16a34a;
+
+  --color-cream: #fff2d4;
+  --color-lav: #e5d3f7;
+  --color-mint: #d6f3ee;
+  --color-peach: #fde8ce;
+  --color-peri: #c6c4f4;
+  --color-sky: #bee9f4;
+
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-cut: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-marquee-x: marquee-x 40s linear infinite;
+  --animate-marquee-y: marquee-y 32s linear infinite;
+  --animate-marquee-y-rev: marquee-y 32s linear infinite reverse;
+  --animate-blink: blink 1.2s steps(2, start) infinite;
+
+  @keyframes marquee-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-y {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+  @keyframes blink {
+    to { visibility: hidden; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  /* Grid children shouldn't be stretched by wide content (mockups, tables) on small screens. */
+  .grid > * {
+    min-width: 0;
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Scroll-reveal: elements fade/slide in when they enter the viewport (see components/ui/Reveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease-brand),
+    transform 0.7s var(--ease-brand);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+.bg-grain {
+  background-image:
+    radial-gradient(60% 50% at 50% 0%, rgb(254 77 14 / 0.08), transparent 70%),
+    radial-gradient(40% 40% at 100% 20%, rgb(255 122 74 / 0.06), transparent 70%);
+}
+
+.bg-night-glow {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgb(254 77 14 / 0.28), transparent 70%),
+    var(--color-night);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  [class*="animate-marquee"] {
+    animation: none !important;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
