@@ -22,6 +22,10 @@ Requires Node 20.9+. Deploys to Vercel as-is (set the env vars in the project se
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL used for metadata, sitemap and JSON-LD (default `https://careerflix.com`). |
 | `NEXT_PUBLIC_APP_URL` | The CareerFlix app. "Log in" → `/login/client`, "Start free" → `/signup/client` (default `https://hire.careerflix.com`). |
 | `NEXT_PUBLIC_CANDIDATE_URL` | Candidate portal for the "Candidate login" link (default `https://candidate.careerflix.com`). |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Mail server login used to **email form submissions** (any SMTP provider). |
+| `FORMS_TO_EMAIL` | Inbox(es) that receive demo/contact submissions; comma-separate several. |
+| `FORMS_FROM_EMAIL` | Sender shown on those emails (the SMTP account or an alias it may send as). |
+| `FORMS_SEND_CONFIRMATION` | `true` to also send the visitor a "we got your message" email. |
 | `FORMS_RATE_LIMIT` | Form submissions allowed per IP per 10 minutes (default 5). |
 | `CAREERFLIX_API_URL` | Backend base URL. Demo and contact submissions are POSTed to `{CAREERFLIX_API_URL}/ContactUsInqueries/` (the same endpoint the live site uses). If empty, submissions are validated and logged only — handy for local dev. |
 
@@ -53,6 +57,19 @@ Inner pages use the same motion system: word-rise headings, reveals, count-ups a
 
 ### "Real-time" data
 The marketing demos run on a **simulated live feed** (`components/motion/live.ts`): it starts after page load and emits events every few seconds, and counters drift upward. There is no public CareerFlix API for live stats. If one is added (SSE or websocket), replace `useLiveFeed`'s interval with that subscription. The forms are fully live (see `/api/forms`).
+
+## Form emails
+
+Each demo or contact submission is emailed to `FORMS_TO_EMAIL` as a formatted message, with **Reply-To set to the visitor** so you can just hit Reply. Delivery happens in `lib/mailer.ts` and works with any SMTP provider:
+
+| Provider | `SMTP_HOST` | `SMTP_PORT` | Password |
+|---|---|---|---|
+| Google Workspace / Gmail | `smtp.gmail.com` | `465` | An **App Password** (Google Account → Security → 2-Step Verification → App passwords) |
+| Microsoft 365 / Outlook | `smtp.office365.com` | `587` | The mailbox password; an admin may need to enable *Authenticated SMTP* for it |
+| Zoho Mail | `smtp.zoho.com` | `465` | An app-specific password |
+| cPanel / hosting email | `mail.yourdomain.com` | `465` | The mailbox password |
+
+If `CAREERFLIX_API_URL` is also set, submissions go to both destinations. The visitor sees success if at least one of them receives the message.
 
 ## Tests
 

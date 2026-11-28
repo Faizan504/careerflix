@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { fieldErrors, inquirySchema, type Inquiry } from "@/lib/forms";
+import { emailConfigured, emailInquiry } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 
@@ -63,28 +64,40 @@ export async function POST(req: Request) {
   // Honeypot filled → pretend success so bots learn nothing.
   if (parsed.data.website) return NextResponse.json({ ok: true });
 
+  const inquiry = parsed.data;
   const api = process.env.CAREERFLIX_API_URL?.replace(/\/$/, "");
-  if (!api) {
-    // No backend configured (local development): accept and log so the flow can be tested end to end.
-    console.info("[forms] CAREERFLIX_API_URL not set — inquiry accepted but not forwarded:", parsed.data.type, parsed.data.email);
-    return NextResponse.json({ ok: true, forwarded: false });
+  const sendEmail = emailConfigured();
+
+  if (!api && !sendEmail) {
+    // Nothing configured (local development): accept and log so the flow can be tested end to end.
+    console.info("[forms] no CAREERFLIX_API_URL or SMTP settings — inquiry accepted but not delivered:", inquiry.type, inquiry.email);
+    return NextResponse.json({ ok: true, delivered: [] });
   }
 
-  try {
-    const res = await fetch(`${api}/ContactUsInqueries/`, {
-      method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
-      body: JSON.stringify(toBackendPayload(parsed.data)),
-      signal: AbortSignal.timeout(15000),
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      console.error("[forms] backend responded", res.status, await res.text().catch(() => ""));
-      return NextResponse.json({ ok: false, errors: { form: "We could not send your message. Please try again or email support@careerflix.com." } }, { status: 502 });
-    }
-    return NextResponse.json({ ok: true, forwarded: true });
-  } catch (err) {
-    console.error("[forms] backend unreachable", err);
-    return NextResponse.json({ ok: false, errors: { form: "We could not send your message. Please try again or email support@careerflix.com." } }, { status: 502 });
+  const tasks: Promise<string>[] = [];
+  if (api) {
+    tasks.push(
+      fetch(`${api}/ContactUsInqueries/`, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(toBackendPayload(inquiry)),
+        signal: AbortSignal.timeout(15000),
+        cache: "no-store",
+      }).then(async (res) => {
+        if (!res.ok) throw new Error(`backend responded ${res.status}: ${await res.text().catch(() => "")}`);
+        return "backend";
+      }),
+    );
   }
+  if (sendEmail) {
+    tasks.push(emailInquiry(inquiry, { ip, userAgent: req.headers.get("user-agent") || "" }).then(() => "email"));
+  }
+
+  const results = await Promise.allSettled(tasks);
+  const delivered = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+  results.forEach((r) => r.status === "rejected" && console.error("[forms] delivery failed:", r.reason));
+
+  // Succeed if at least one destination got it, so a visitor never loses their message.
+  if (delivered.length) return NextResponse.json({ ok: true, delivered });
+  return NextResponse.json({ ok: false, errors: { form: "We could not send your message. Please try again or email support@careerflix.com." } }, { status: 502 });
 }
