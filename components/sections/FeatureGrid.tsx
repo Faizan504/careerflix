@@ -28,7 +28,7 @@ export function FeatureGrid({
           {items.map((f, i) => (
             <Reveal
               key={f.title}
-              delay={(i % 3) * 70}
+              delay={(i % 3) * 90}
               className={`group rounded-3xl border p-7 transition-[border-color,transform,box-shadow] duration-500 ease-(--ease-brand) hover:-translate-y-1 ${
                 dark
                   ? "border-white/10 bg-white/[0.04] hover:border-brand/50"

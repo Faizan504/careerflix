@@ -5,6 +5,9 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/sections/PageHero";
+import { Stage } from "@/components/motion/Stage";
+import { HeroTour } from "@/components/tour/HeroTour";
+import { WatchTour } from "@/components/home/WatchTour";
 import { ModuleCard } from "@/components/sections/RelatedModules";
 import { PlanTable } from "@/components/sections/PlanTable";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -57,9 +60,14 @@ export default function PlatformPage() {
             <ButtonLink href={site.links.pricing} variant="outline" size="lg">
               See pricing
             </ButtonLink>
+            <WatchTour />
           </>
         }
-      />
+      >
+        <Stage width={1440} height={900} label="CareerFlix product tour" description="A recruiter invites a candidate, bulk-uploads 42 more, reviews AI-scored answers and shortlists the best candidate with a WhatsApp update.">
+          <HeroTour />
+        </Stage>
+      </PageHero>
       <section className="pb-24">
         <div className="container-x">
           <h2 className="sr-only">Explore the modules</h2>

@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
+import { Photo } from "@/components/sections/Photo";
 import { StatsRow } from "@/components/sections/StatsRow";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { RelatedModules } from "@/components/sections/RelatedModules";
@@ -27,7 +28,9 @@ export default function SecurityPage() {
             Contact us
           </ButtonLink>
         }
-      />
+      >
+        <Photo src="/images/laptop-point.jpg" alt="Two people reviewing information on a laptop" priority />
+      </PageHero>
       <StatsRow stats={securityStats} />
       <FeatureGrid eyebrow="Protection" title="How we protect" accent="your data" items={securityFeatures} />
       <FeatureGrid eyebrow="Handling" title="Safe handling of" accent="files and data" items={securityHandling} tone="dark" />

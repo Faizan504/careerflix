@@ -5,6 +5,7 @@ import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { ModuleCard } from "@/components/sections/RelatedModules";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Photo } from "@/components/sections/Photo";
 import { modules } from "@/lib/content/modules";
 import { howWeWork, values } from "@/lib/content/pages";
 import { pageMetadata } from "@/lib/seo";
@@ -33,7 +34,9 @@ export default function AboutPage() {
             </ButtonLink>
           </>
         }
-      />
+      >
+        <Photo src="/images/team-laptops.jpg" alt="The team working together around a shared table" priority focus="50% 80%" />
+      </PageHero>
       <section className="pb-24">
         <div className="container-x">
           <Reveal className="rounded-[40px] bg-ink px-8 py-14 text-center sm:px-16">
@@ -44,12 +47,13 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="py-16">
-        <div className="container-x grid gap-12 lg:grid-cols-2">
-          <Reveal>
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+          <div>
             <h2 className="display text-5xl text-ink">
               Our <span className="text-brand">story</span>
             </h2>
-          </Reveal>
+            <Photo src="/images/planning-wall.jpg" alt="A team planning a hiring process with sticky notes on a wall" className="mt-8" ratio="aspect-[4/3]" sizes="(min-width: 1024px) 560px, 100vw" />
+          </div>
           <Reveal delay={100} className="space-y-5 text-lg leading-relaxed text-muted">
             <p>
               Hiring is one of the most important things a company does, and one of the most time-consuming. Recruiters juggle spreadsheets, inboxes, phone

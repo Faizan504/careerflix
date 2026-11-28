@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 /* Very small in-memory rate limiter (per server instance). Use a shared store (e.g. Upstash/Redis) if you scale out. */
 const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_HITS = 5;
+const MAX_HITS = Number(process.env.FORMS_RATE_LIMIT || 5); // submissions per IP per window
 
 function rateLimited(ip: string) {
   const now = Date.now();

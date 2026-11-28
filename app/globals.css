@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./motion.css";
 
 /* Design tokens — taken from the CareerFlix New UI (careerflixwebsite-new2) */
 @theme {

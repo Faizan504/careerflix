@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/sections/PageHero";
 import { ModuleCard, RelatedModules } from "@/components/sections/RelatedModules";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { Photo } from "@/components/sections/Photo";
 import { solutions } from "@/lib/content/pages";
 import type { ModuleSlug } from "@/lib/content/modules";
 import { pageMetadata } from "@/lib/seo";
@@ -15,6 +16,13 @@ export const metadata = pageMetadata({
   description: "See how recruitment agencies, HR teams, hiring managers and high-volume recruiters run structured hiring with CareerFlix.",
   path: "/hiring-solutions/",
 });
+
+const photos: Record<string, { src: string; alt: string }> = {
+  "recruitment-agencies": { src: "/images/interview-desk.jpg", alt: "A recruiter interviewing a candidate across a desk" },
+  "hr-teams": { src: "/images/team-meeting.jpg", alt: "An HR team meeting around a conference table" },
+  "hiring-managers": { src: "/images/hiring-win.jpg", alt: "A hiring manager and colleague high-fiving at a desk" },
+  "high-volume-hiring": { src: "/images/open-office.jpg", alt: "A busy open-plan office with people working at laptops" },
+};
 
 export default function SolutionsPage() {
   return (
@@ -56,15 +64,15 @@ export default function SolutionsPage() {
               <p className="mt-5 text-lg leading-relaxed text-muted">{s.text}</p>
               <CheckList items={s.bullets} className="mt-7" />
             </Reveal>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {s.modules.slice(0, 2).map((m, j) => (
-                <Reveal key={m} delay={j * 80}>
-                  <ModuleCard slug={m as ModuleSlug} compact />
-                </Reveal>
-              ))}
-              <Reveal delay={160} className="sm:col-span-2">
-                <ModuleCard slug={s.modules[2] as ModuleSlug} compact />
-              </Reveal>
+            <div className="space-y-4">
+              <Photo src={photos[s.id].src} alt={photos[s.id].alt} ratio="aspect-[16/10]" sizes="(min-width: 1024px) 640px, 100vw" />
+              <div className="grid gap-4 sm:grid-cols-2">
+                {s.modules.slice(0, 2).map((m, j) => (
+                  <Reveal key={m} delay={j * 80}>
+                    <ModuleCard slug={m as ModuleSlug} compact />
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
         </section>

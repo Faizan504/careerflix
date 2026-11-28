@@ -22,7 +22,48 @@ Requires Node 20.9+. Deploys to Vercel as-is (set the env vars in the project se
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL used for metadata, sitemap and JSON-LD (default `https://careerflix.com`). |
 | `NEXT_PUBLIC_APP_URL` | The CareerFlix app. "Log in" → `/login/client`, "Start free" → `/signup/client` (default `https://hire.careerflix.com`). |
 | `NEXT_PUBLIC_CANDIDATE_URL` | Candidate portal for the "Candidate login" link (default `https://candidate.careerflix.com`). |
+| `FORMS_RATE_LIMIT` | Form submissions allowed per IP per 10 minutes (default 5). |
 | `CAREERFLIX_API_URL` | Backend base URL. Demo and contact submissions are POSTed to `{CAREERFLIX_API_URL}/ContactUsInqueries/` (the same endpoint the live site uses). If empty, submissions are validated and logged only — handy for local dev. |
+
+## What's on the homepage (a replica of the New UI)
+
+Every section is rebuilt from the New UI markup, including its motion system:
+
+| Section | What it does |
+|---|---|
+| Hero | Light beams, 3D candidate lanes, word-by-word headline, and a **36-second scripted product tour** on a 1440×900 canvas: a recruiter types an invite, bulk-uploads 42 candidates, scores count up in *To Evaluate*, Lian's record opens with her **video answer playing**, and she is shortlisted with a WhatsApp toast. Camera zooms follow the action. Hover or press Space to pause. The frame flattens from a 3D tilt as you scroll. |
+| Happening now | A live feed: a new hiring event arrives every few seconds, with "just now / 2m ago" timestamps. |
+| Results | Counters count up when they come into view. |
+| Who it's for | Four audience tabs, autoplaying with a progress bar; each has its own live panel. |
+| How it works | Scroll-driven: three tall steps with a sticky panel that cross-fades between three animated scenes. |
+| The platform | Five module tabs (no scrollbar, arrow-key and phone-arrow navigation, autoplay with progress bar), each with a live scripted scene. |
+| Candidate record | Six tabs; the camera zooms to the matching part of the record. Includes a pause control. |
+| WhatsApp | A broadcast with climbing sent/delivered/read/replied counts, and a phone thread with an AI-agent reply. |
+| Make it yours | **Fully functional settings:** brand colour, logo upload with live preview, video and email toggles, a playable welcome video; team invites with validation and a seat counter, role changes and an editable permission matrix; HTTPS-only webhook test deliveries **signed with real HMAC-SHA256**, API-key reveal behind a one-time code, and real CSV/JSON exports. |
+| Pricing | Sliding monthly/yearly toggle, animated prices, pointer-tracking card glow, and an expandable comparison of every limit. |
+| FAQ, CTA, footer | Accordion with FAQ structured data, a hiring-role input that rewrites the film-credits reel and the trial link, and a giant wordmark footer. |
+
+Inner pages use the same motion system: word-rise headings, reveals, count-ups and the shutter CTA. Each product page shows its module's live scene, plus a real photo (or the candidate's video answer) and a "Watch the tour" video.
+
+### Media
+- `public/media/careerflix-tour.{mp4,webm,jpg}`: product-tour video **recorded from the site's own hero tour** (36 s). It plays in the "Watch the tour" dialog.
+- `public/media/lian-answer.*` and `sara-welcome.*`: short looping clips made from the design's portraits (subtle motion). **Swap in real product footage** when you have it; the file names are all the code depends on.
+- `public/images/*`: workplace photography from Unsplash (free to use under the Unsplash licence), self-hosted.
+- `public/people/*`: the demo portraits used in the design.
+
+### "Real-time" data
+The marketing demos run on a **simulated live feed** (`components/motion/live.ts`): it starts after page load and emits events every few seconds, and counters drift upward. There is no public CareerFlix API for live stats. If one is added (SSE or websocket), replace `useLiveFeed`'s interval with that subscription. The forms are fully live (see `/api/forms`).
+
+## Tests
+
+End-to-end tests (Playwright) live in `tests/e2e/`:
+
+```bash
+npx playwright install chromium   # first time only
+npm run test:e2e                  # builds, starts the server, runs every test
+```
+
+They cover all 20 pages (status, title, single h1, canonical, description, no console errors), the 404 page, redirects, sitemap and robots, navigation, every tab set on the homepage (platform, audiences, record, studio), each studio feature (logo upload, toggles, invite validation, permissions, signed webhook, key reveal, CSV download), the pricing toggle and comparison table, the FAQ, the CTA reel, the tour video dialog, real-time behaviour (live ticker, tour playback and hover-pause, count-ups, live module numbers), forms and `/api/forms` validation, the honeypot, and phone layouts (no horizontal overflow, mobile menu, tab arrows).
 
 ## Pages (all live careerflix.com URLs are kept, with trailing slashes)
 
@@ -69,11 +110,14 @@ lib/
 components/
   layout/                 Header (sticky pill nav, dropdowns, mobile menu), Footer
   home/                   Homepage sections from the New UI
-  sections/               Reusable page sections (hero, stats, feature grid, steps, tables, FAQ, CTA band…)
-  mocks/                  Product UI mockups (client-portal frame + one panel per module)
+  sections/               Reusable page sections (hero, stats, feature grid, steps, tables, FAQ, CTA band, photos…)
   forms/                  Demo & contact forms
   pricing/                Pricing cards with monthly/yearly toggle
   ui/                     Buttons, logo, icons, accordion, reveal-on-scroll, avatars, score ring
+  motion/                 Motion system: MotionProvider, Words (headline animation), Stage (scaled tour canvas),
+                          CountUp, timeline helpers, live feed
+  tour/                   Scripted product-tour scenes (hero, how-it-works, modules, record, WhatsApp, talent pool)
+  legal/                  Legal document layout
 public/people/            Demo portraits used in mockups (self-hosted, from Unsplash)
 ```
 
@@ -81,7 +125,7 @@ public/people/            Demo portraits used in mockups (self-hosted, from Unsp
 table on the site updates. Adding a product page = adding an entry to `modules.ts`. The content files are typed and
 shaped so they can be moved into a headless CMS later without touching components.
 
-**Design tokens** (colours, fonts, easing) are in `app/globals.css` under `@theme`, copied from the New UI.
+**Design tokens** (colours, fonts, easing) are in `app/globals.css` under `@theme`. The New UI motion rules (reveals, word animation, keyframes, `no-scrollbar`) are in `app/motion.css`. Both are copied from the New UI. Everything respects `prefers-reduced-motion`: the tours show a still frame instead of playing.
 
 ## Quality
 

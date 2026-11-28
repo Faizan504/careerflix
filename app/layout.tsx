@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/lib/seo";
+import { MotionProvider, motionBootScript } from "@/components/motion/MotionProvider";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 
@@ -34,8 +35,9 @@ const orgLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
         </noscript>
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main" className="-mt-[76px]">{children}</main>
         <Footer />
+        <MotionProvider />
       </body>
     </html>
   );

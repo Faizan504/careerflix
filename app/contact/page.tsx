@@ -5,6 +5,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
+import { Photo } from "@/components/sections/Photo";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -50,6 +51,7 @@ export default function ContactPage() {
             </Suspense>
           </Reveal>
           <Reveal delay={100} className="space-y-4 lg:pt-16">
+            <Photo src="/images/colleagues.jpg" alt="Colleagues laughing together at a table" ratio="aspect-[4/3]" sizes="(min-width: 1024px) 400px, 100vw" />
             <div className="rounded-[28px] border border-line bg-white p-7">
               <h2 className="font-bold text-ink">Contact details</h2>
               <a href={`mailto:${site.supportEmail}`} className="mt-3 flex items-center gap-2 font-semibold text-brand hover:underline">

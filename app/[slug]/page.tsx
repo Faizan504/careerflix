@@ -10,7 +10,8 @@ import { PlanTable } from "@/components/sections/PlanTable";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { RelatedModules } from "@/components/sections/RelatedModules";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { ModuleMock } from "@/components/mocks/ModuleMock";
+import { ProductScene } from "@/components/tour/ProductScene";
+import { WatchTour } from "@/components/home/WatchTour";
 import { modules, moduleBySlug, type ModuleSlug } from "@/lib/content/modules";
 import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -59,16 +60,19 @@ export default async function ModulePage({ params }: Props) {
             <ButtonLink href={site.links.pricing} variant="outline" size="lg">
               See pricing
             </ButtonLink>
+            <WatchTour />
           </>
         }
       >
-        <ModuleMock kind={m.mock} />
+        <div className={m.mock === "hiring-flow" ? "mx-auto max-w-3xl" : ""}>
+          <ProductScene kind={m.mock} label={`${m.name} in CareerFlix`} description={m.lead} />
+        </div>
       </PageHero>
 
       <StatsRow stats={m.stats} />
       <ChipMarquee chips={m.features.map((f) => f.title)} />
 
-      <ProblemSplit title={m.problem.title} body={m.problem.body} />
+      <ProblemSplit title={m.problem.title} body={m.problem.body} media={m.media} />
 
       <FeatureGrid eyebrow={m.name} title={m.featuresTitle} items={m.features} />
 

@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/motion/CountUp";
 
 export function StatsRow({ stats, tone = "light" }: { stats: { value: string; label: string; sub?: string }[]; tone?: "light" | "dark" }) {
   return (
@@ -7,7 +8,7 @@ export function StatsRow({ stats, tone = "light" }: { stats: { value: string; la
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 80}>
             <dt className="sr-only">{s.label}</dt>
-            <dd className={`display text-6xl sm:text-7xl ${tone === "light" ? "text-ink" : "text-white"}`}>{s.value}</dd>
+            <dd className={`display text-6xl sm:text-7xl ${tone === "light" ? "text-ink" : "text-white"}`}><CountUp value={s.value} /></dd>
             <dd className={`mt-3 max-w-[16rem] font-semibold leading-snug ${tone === "light" ? "text-ink" : "text-white"}`}>{s.label}</dd>
             {s.sub && <dd className="mt-1 text-sm text-muted">{s.sub}</dd>}
           </Reveal>

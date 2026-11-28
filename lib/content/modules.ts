@@ -30,8 +30,11 @@ export type PlanTable = {
   rows: { label: string; values: (string | boolean)[] }[];
 };
 
+export type Media = { kind: "image" | "video"; src: string; poster?: string; alt: string };
+
 export type Module = {
   slug: ModuleSlug;
+  media: Media;
   name: string;
   navLabel: string;
   eyebrow: string;
@@ -59,6 +62,7 @@ const PLAN_COLS = ["Free Starter", "Basic", "Professional", "Premium AI", "Enter
 export const modules: Module[] = [
   {
     slug: "one-way-video-interview-software",
+    media: { kind: "video", src: "/media/lian-answer.mp4", poster: "/media/lian-answer.jpg", alt: "A candidate’s recorded video answer playing back" },
     name: "Video Interviews",
     navLabel: "Video Interviews",
     eyebrow: "Video interviews",
@@ -135,6 +139,7 @@ export const modules: Module[] = [
   },
   {
     slug: "skills-assessment-software",
+    media: { kind: "image", src: "/images/dev-pair.jpg", alt: "Two colleagues working through a problem together at a computer" },
     name: "Assessments",
     navLabel: "Assessments",
     eyebrow: "Assessments",
@@ -208,6 +213,7 @@ export const modules: Module[] = [
   },
   {
     slug: "talent-pool-software",
+    media: { kind: "image", src: "/images/studio-talk.jpg", alt: "A team meeting in a bright open-plan office" },
     name: "Talent Pool",
     navLabel: "Talent Pool",
     eyebrow: "Talent pool",
@@ -272,6 +278,7 @@ export const modules: Module[] = [
   },
   {
     slug: "whatsapp-recruitment",
+    media: { kind: "image", src: "/images/manager-portrait.jpg", alt: "A smiling recruiter" },
     name: "WhatsApp",
     navLabel: "WhatsApp",
     eyebrow: "WhatsApp",
@@ -343,6 +350,7 @@ export const modules: Module[] = [
   },
   {
     slug: "ai-resume-screening-software",
+    media: { kind: "image", src: "/images/screening-laptop.jpg", alt: "Someone reviewing a list on a laptop" },
     name: "Bulk Resume Analyzer",
     navLabel: "AI Resume Screening",
     eyebrow: "Bulk resume analyzer",
@@ -409,6 +417,7 @@ export const modules: Module[] = [
   },
   {
     slug: "recruitment-resume-editor",
+    media: { kind: "image", src: "/images/resume-clipboard.jpg", alt: "A printed résumé on a clipboard next to a laptop" },
     name: "Bulk Resume Editor",
     navLabel: "Resume Editor",
     eyebrow: "Bulk resume editor",
@@ -474,6 +483,7 @@ export const modules: Module[] = [
   },
   {
     slug: "ai-recruitment-software",
+    media: { kind: "image", src: "/images/workshop.jpg", alt: "A hiring team planning together at a whiteboard" },
     name: "AI Hiring Flow",
     navLabel: "AI Hiring Flow",
     eyebrow: "AI hiring flow",
@@ -550,6 +560,7 @@ export const modules: Module[] = [
   },
   {
     slug: "job-application-form-software",
+    media: { kind: "image", src: "/images/applicant.jpg", alt: "A smiling applicant in a café" },
     name: "Job Forms",
     navLabel: "Job Forms",
     eyebrow: "Job forms",

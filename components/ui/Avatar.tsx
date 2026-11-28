@@ -12,6 +12,7 @@ export const people = {
   jo: { name: "Jo Okafor" },
   sara: { name: "Sara" },
   tom: { name: "Tom" },
+  sam: { name: "Sam Patel" },
 } as const;
 
 export type PersonKey = keyof typeof people;

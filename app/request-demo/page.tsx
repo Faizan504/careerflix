@@ -3,6 +3,8 @@ import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/sections/PageHero";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { DemoForm } from "@/components/forms/DemoForm";
+import { Photo } from "@/components/sections/Photo";
+import { WatchTour } from "@/components/home/WatchTour";
 import { demoFaq } from "@/lib/content/pages";
 import { pageMetadata } from "@/lib/seo";
 
@@ -44,6 +46,11 @@ export default function RequestDemoPage() {
                   </li>
                 ))}
               </ol>
+            </Reveal>
+            <Photo src="/images/laptop-talk.jpg" alt="A team talking through a product demo on a laptop" ratio="aspect-[4/3]" sizes="(min-width: 1024px) 480px, 100vw" />
+            <Reveal className="flex items-center justify-between gap-4 rounded-[28px] bg-white p-5 ring-1 ring-line">
+              <p className="text-[15px] font-semibold text-ink">Can’t wait? Watch the product tour.</p>
+              <WatchTour label="Watch" className="h-12" />
             </Reveal>
             <Reveal className="rounded-[28px] bg-ink p-7 text-white">
               <h2 className="text-xl font-bold">In your demo</h2>

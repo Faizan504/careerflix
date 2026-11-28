@@ -1,39 +1,26 @@
-"use client";
+import type { ElementType, ReactNode } from "react";
 
-import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+type Mode = "up" | "fade" | "left" | "right" | "scale" | "develop" | "shutter";
 
-/** Fades content in once it scrolls into view. Content stays visible without JS (no-js fallback via <noscript> style in layout). */
+/**
+ * Scroll-reveal wrapper using the New UI motion system (see app/motion.css + MotionProvider).
+ * Server-renderable: it only sets data attributes; the provider toggles `data-inview`.
+ */
 export function Reveal({
   children,
   className = "",
   delay = 0,
   as: Tag = "div",
+  mode = "up",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   as?: ElementType;
+  mode?: Mode;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            el.classList.add("is-in");
-            io.disconnect();
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <Tag data-reveal={mode} className={className} style={delay ? ({ "--d": `${delay}ms` } as React.CSSProperties) : undefined}>
       {children}
     </Tag>
   );

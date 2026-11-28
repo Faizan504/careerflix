@@ -25,7 +25,7 @@ export function Logo({ tone = "dark", withTagline = false, className = "text-[15
           career<span className="text-brand">Flix</span>
         </span>
         {withTagline && (
-          <span className={`mt-1 text-[0.5em] font-semibold uppercase tracking-[0.18em] ${tone === "dark" ? "text-muted" : "text-white/50"}`}>
+          <span className={`mt-[0.3em] text-[0.42em] font-bold uppercase tracking-[0.18em] ${tone === "dark" ? "text-muted" : "text-white/60"}`}>
             Hiring, powered by AI
           </span>
         )}
