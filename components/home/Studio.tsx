@@ -406,7 +406,7 @@ function Data() {
         <div className="flex items-center gap-2 text-[14px] font-bold"><Webhook className="size-4 text-brand" /> Webhooks</div>
         <div className="mt-3 flex flex-wrap gap-2">
           <label className="sr-only" htmlFor="wh-url">Endpoint URL</label>
-          <input id="wh-url" value={url} onChange={(e) => setUrl(e.target.value)} className="h-10 min-w-0 flex-[2] rounded-xl border border-line px-3 font-mono text-[12.5px] focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10" />
+          <input id="wh-url" value={url} onChange={(e) => setUrl(e.target.value)} className="h-10 w-full min-w-0 basis-full rounded-xl border border-line px-3 font-mono text-[12.5px] focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10" />
           <label className="sr-only" htmlFor="wh-event">Event</label>
           <select id="wh-event" value={event} onChange={(e) => setEvent(e.target.value)} className="h-10 flex-1 rounded-xl border border-line bg-white px-2 text-[13px] font-semibold">
             <option value="interview.completed">interview.completed</option>
@@ -471,7 +471,7 @@ function Data() {
             >
               <code className="rounded-xl bg-canvas px-3 py-2.5 text-[12.5px] ring-1 ring-line">cfx_live_••••••••••••7f3a</code>
               <label className="sr-only" htmlFor="otp">One-time code</label>
-              <input id="otp" inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} placeholder="6-digit code" className="h-10 w-28 rounded-xl border border-line px-3 text-[13px] tracking-widest focus:border-brand focus:outline-none" />
+              <input id="otp" inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} placeholder="6-digit code" className="h-10 w-36 rounded-xl border border-line px-3 text-[13px] tracking-wider focus:border-brand focus:outline-none" />
               <button type="submit" disabled={code.length !== 6} className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-ink px-3.5 text-[13px] font-semibold text-white disabled:opacity-40">
                 <Eye className="size-4" /> Reveal
               </button>
