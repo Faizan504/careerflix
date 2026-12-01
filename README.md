@@ -71,17 +71,6 @@ Each demo or contact submission is emailed to `FORMS_TO_EMAIL` as a formatted me
 
 If `CAREERFLIX_API_URL` is also set, submissions go to both destinations. The visitor sees success if at least one of them receives the message.
 
-## Tests
-
-**Why they exist:** they open the site in a real browser and click through it the way a visitor would, so you find out a change broke a form, a tab or a page before your visitors do. They don't ship with the site and don't affect it; run them before you deploy. End-to-end tests (Playwright) live in `tests/e2e/`:
-
-```bash
-npx playwright install chromium   # first time only
-npm run test:e2e                  # builds, starts the server, runs every test
-```
-
-They cover all 20 pages (status, title, single h1, canonical, description, no console errors), the 404 page, redirects, sitemap and robots, navigation, every tab set on the homepage (platform, audiences, record, studio), each studio feature (logo upload, toggles, invite validation, permissions, signed webhook, key reveal, CSV download), the pricing toggle and comparison table, the interactive hero demo (invite, bulk upload, shortlist, dashboard), the FAQ, the CTA reel, the tour video dialog, real-time behaviour (live ticker, tour playback and hover-pause, count-ups, live module numbers), forms and `/api/forms` validation, the honeypot, and phone layouts (no horizontal overflow, mobile menu, tab arrows).
-
 ## Pages (all live careerflix.com URLs are kept, with trailing slashes)
 
 | URL | Page |
