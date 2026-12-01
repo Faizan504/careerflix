@@ -21,6 +21,7 @@ export function Stage({
   children,
   tone = "light",
   showControl = true,
+  interactive = false,
   className = "",
 }: {
   width: number;
@@ -30,6 +31,8 @@ export function Stage({
   children: React.ReactNode;
   tone?: "light" | "dark";
   showControl?: boolean;
+  /** Children are a usable app: keep them in the accessibility tree and don't hijack Space or pause on hover. */
+  interactive?: boolean;
   className?: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -60,7 +63,7 @@ export function Stage({
     }
   }, []);
 
-  const playing = inView && !paused && !hover && !reduced;
+  const playing = inView && !paused && (interactive || !hover) && !reduced;
   const dark = tone === "dark";
 
   return (
@@ -69,9 +72,9 @@ export function Stage({
         <span aria-hidden="true" className={`pointer-events-none absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent ${dark ? "via-brand-lift/70" : "via-brand/50"} to-transparent`} />
         <div className={`relative overflow-hidden rounded-[16px] sm:rounded-[24px] ring-1 ${dark ? "ring-white/10" : "ring-line"}`}>
           <figure
-            tabIndex={0}
-            aria-label={`${label}. Press Space to ${paused ? "play" : "pause"}.`}
-            onKeyDown={onKey}
+            tabIndex={interactive ? undefined : 0}
+            aria-label={interactive ? label : `${label}. Press Space to ${paused ? "play" : "pause"}.`}
+            onKeyDown={interactive ? undefined : onKey}
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
             onMouseMove={(e) => {
@@ -82,7 +85,7 @@ export function Stage({
           >
             <div ref={wrap} className="relative w-full overflow-hidden" style={{ aspectRatio: `${width} / ${height}` }}>
               <div
-                aria-hidden="true"
+                aria-hidden={interactive ? undefined : true}
                 className="absolute left-0 top-0 origin-top-left transition-opacity duration-500"
                 style={{ width, height, transform: `scale(${scale})`, opacity: scale ? 1 : 0 }}
               >

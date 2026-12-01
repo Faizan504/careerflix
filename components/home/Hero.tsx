@@ -1,7 +1,6 @@
 import { ArrowRight, Check, Mic } from "lucide-react";
 import { Words } from "@/components/motion/Words";
-import { Stage } from "@/components/motion/Stage";
-import { HeroTour } from "@/components/tour/HeroTour";
+import { HeroDemo } from "./HeroDemo";
 import { people, type PersonKey } from "@/components/ui/Avatar";
 import { site } from "@/lib/site";
 import { BrandButton } from "./BrandButton";
@@ -220,14 +219,7 @@ export function Hero() {
         <div className="mt-16 sm:mt-20">
           <div className="relative mx-auto max-w-[1240px]" style={{ perspective: "2000px" }}>
             <ScrollTilt>
-              <Stage
-                width={1440}
-                height={900}
-                label="CareerFlix product tour"
-                description="Inside the CareerFlix client portal, a recruiter invites a candidate to the Product Designer interview by email and WhatsApp, then bulk-uploads 42 more from a spreadsheet. Recorded answers land in To Evaluate, each with an AI score out of 100. Opening Lian Chen's evaluation shows an overall AI score of 94, her recorded answers, an AI summary and per-answer analysis. The recruiter shortlists her and a WhatsApp update goes out."
-              >
-                <HeroTour />
-              </Stage>
+              <HeroDemo />
             </ScrollTilt>
             <LiveTicker />
           </div>

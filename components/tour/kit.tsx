@@ -28,7 +28,25 @@ export function Face({ who, size = 36, className = "" }: { who: PersonKey; size?
 }
 
 /** CareerFlix client-portal chrome: sidebar + top bar + breadcrumb, at 1440×900. */
-export function AppShell({ active, crumbs, children, sidebar = true }: { active: NavItem; crumbs: string[]; children: React.ReactNode; sidebar?: boolean }) {
+export function AppShell({
+  active,
+  crumbs,
+  children,
+  sidebar = true,
+  onNavigate,
+  searchSlot,
+  bellCount = 3,
+}: {
+  active: NavItem;
+  crumbs: string[];
+  children: React.ReactNode;
+  sidebar?: boolean;
+  /** When set, sidebar items become real buttons (interactive demo). */
+  onNavigate?: (item: NavItem) => void;
+  /** Replaces the static "Search pages…" box (interactive demo). */
+  searchSlot?: React.ReactNode;
+  bellCount?: number;
+}) {
   return (
     <div className="flex size-full bg-[#fbfbfa] text-[14px] text-ink">
       {sidebar && (
@@ -47,18 +65,29 @@ export function AppShell({ active, crumbs, children, sidebar = true }: { active:
           </div>
           <p className="mt-7 px-2 text-[10.5px] font-bold uppercase tracking-[0.16em] text-muted-2">Navigation</p>
           <ul className="mt-2 space-y-1">
-            {nav.map(({ label, icon: I, ...rest }) => (
-              <li
-                key={label}
-                className={`flex items-center gap-3 rounded-xl px-3 py-[9px] text-[14px] font-semibold ${
-                  label === active ? "bg-brand text-white shadow-[0_8px_20px_-10px_rgb(254_77_14/0.9)]" : "text-ink-2"
-                }`}
-              >
-                <I className="size-[18px]" />
-                <span className="flex-1">{label}</span>
-                {"caret" in rest && <ChevronDown className="size-3.5 -rotate-90 opacity-50" />}
-              </li>
-            ))}
+            {nav.map(({ label, icon: I, ...rest }) => {
+              const cls = `flex w-full items-center gap-3 rounded-xl px-3 py-[9px] text-left text-[14px] font-semibold transition-colors ${
+                label === active ? "bg-brand text-white shadow-[0_8px_20px_-10px_rgb(254_77_14/0.9)]" : `text-ink-2 ${onNavigate ? "hover:bg-canvas-2" : ""}`
+              }`;
+              const inner = (
+                <>
+                  <I className="size-[18px]" />
+                  <span className="flex-1">{label}</span>
+                  {"caret" in rest && <ChevronDown className="size-3.5 -rotate-90 opacity-50" />}
+                </>
+              );
+              return (
+                <li key={label}>
+                  {onNavigate ? (
+                    <button type="button" onClick={() => onNavigate(label)} aria-current={label === active ? "page" : undefined} className={cls}>
+                      {inner}
+                    </button>
+                  ) : (
+                    <span className={cls}>{inner}</span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <div className="mt-auto rounded-2xl border border-line bg-canvas p-3.5">
             <p className="flex items-center gap-2 font-bold"><Sparkles className="size-4 text-brand" /> Professional</p>
@@ -69,16 +98,18 @@ export function AppShell({ active, crumbs, children, sidebar = true }: { active:
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-line bg-white px-7">
-          <div className="flex w-[340px] items-center gap-2.5 rounded-xl border border-line px-3.5 py-2.5 text-muted-2">
-            <Search className="size-4" /> Search pages…
-            <span className="ml-auto rounded-md border border-line px-1.5 text-[11px]">⌘K</span>
-          </div>
+          {searchSlot ?? (
+            <div className="flex w-[340px] items-center gap-2.5 rounded-xl border border-line px-3.5 py-2.5 text-muted-2">
+              <Search className="size-4" /> Search pages…
+              <span className="ml-auto rounded-md border border-line px-1.5 text-[11px]">⌘K</span>
+            </div>
+          )}
           <div className="flex items-center gap-5 text-muted">
             <Settings className="size-[18px]" />
             <CircleHelp className="size-[18px]" />
             <span className="relative">
               <Bell className="size-[18px]" />
-              <span className="absolute -right-2 -top-2 grid size-4 place-items-center rounded-full bg-brand text-[9px] font-bold text-white">3</span>
+              {bellCount > 0 && <span className="absolute -right-2 -top-2 grid size-4 place-items-center rounded-full bg-brand text-[9px] font-bold text-white">{bellCount}</span>}
             </span>
             <span className="flex items-center gap-1.5 font-semibold text-ink">Acme Studio <ChevronDown className="size-3.5" /></span>
             <span className="flex items-center gap-2 rounded-xl bg-brand-wash px-3 py-1.5">
