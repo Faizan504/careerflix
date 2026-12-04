@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEC7D | BIM Services, Staffing & Project Delivery UAE</title>
+<meta name="description" content="Dubai-based BIM services, BIM staffing and project delivery for UAE and GCC construction projects. Hire BIM engineers or request a BIM proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"AEC7D","url":"https://aec7d.com","description":"Dubai-based BIM services, BIM staffing and project delivery partner across the GCC.","areaServed":["AE","SA","QA","BH","OM","KW"]}
+</script>
+<style>
+:root{
+  --navy:#0b2236; --navy-2:#0f2c45; --deep:#06141f; --gold:#c9a25a; --gold-2:#e4c588;
+  --sand:#f6f2ea; --sand-2:#ece5d7; --ink:#14212b; --mute:#6b7680; --line:rgba(255,255,255,.1); --line-d:rgba(11,34,54,.12);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.w{max-width:1280px;margin:0 auto;padding:0 32px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(2.3rem,4.6vw,3.9rem)}
+h2 i{color:var(--gold)}
+h3{font-weight:600;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+section{padding:130px 0;position:relative}
+.dark{background:var(--navy);color:#fff}
+.dark p{color:rgba(255,255,255,.66)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:100px;font-weight:600;font-size:.93rem;border:1px solid transparent;transition:.25s}
+.btn-gold{background:var(--gold);color:var(--deep)}
+.btn-gold:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(201,162,90,.6)}
+.btn-line{border-color:rgba(255,255,255,.3);color:#fff}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--deep)}
+.btn i{transition:transform .25s}.btn:hover i{transform:translateX(3px)}
+
+/* top bar + nav */
+.topbar{background:var(--deep);color:rgba(255,255,255,.6);font-size:.8rem}
+.topbar .w{display:flex;justify-content:space-between;height:38px;align-items:center;gap:20px}
+.topbar span{display:inline-flex;gap:8px;align-items:center}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#3ddc84;animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+header{position:sticky;top:0;z-index:80;background:rgba(11,34,54,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:.3s}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:10px;display:grid;place-items:center;font-family:"IBM Plex Mono";font-size:.8rem;color:var(--gold);transform:rotate(-8deg);transition:.4s}
+.logo:hover .logo-mark{transform:rotate(0) scale(1.05)}
+.logo small{display:block;font-size:.62rem;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:.14em}
+.menu{display:flex;gap:22px;font-size:.86rem;white-space:nowrap;color:rgba(255,255,255,.78)}
+.menu a{position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.3s}
+.menu a:hover{color:#fff}.menu a:hover::after{width:100%}
+.nav-cta{display:flex;gap:10px}
+.nav-cta .btn{padding:11px 18px;font-size:.84rem;white-space:nowrap}
+.logo small{white-space:nowrap}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem}
+
+/* HERO */
+.hero{background:radial-gradient(ellipse at 75% 40%,#143a5a 0%,var(--navy) 45%,var(--deep) 100%);color:#fff;padding:0;min-height:calc(100vh - 116px);overflow:hidden;display:flex;flex-direction:column}
+#bim3d{position:absolute;inset:0;width:100%;height:100%}
+.hero-grid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding-top:40px;padding-bottom:40px;pointer-events:none}
+.hero-grid>*{pointer-events:auto}
+.hero h1{font-size:clamp(3rem,6.4vw,6rem);margin-bottom:26px}
+.hero h1 i{color:var(--gold)}
+.hero .sub{font-size:1.12rem;color:rgba(255,255,255,.72);max-width:540px;margin-bottom:36px}
+.hero .loc{margin-top:34px;color:rgba(255,255,255,.55);display:flex;gap:22px;flex-wrap:wrap}
+.hero .loc span{display:flex;gap:8px;align-items:center}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.layer-ctl{justify-self:end;align-self:end;background:rgba(6,20,31,.6);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:var(--r);padding:18px;width:280px}
+.layer-ctl h4{font-weight:500;font-size:.85rem;margin-bottom:12px;display:flex;justify-content:space-between;color:rgba(255,255,255,.8)}
+.layer{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.86rem;color:rgba(255,255,255,.75)}
+.layer label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.sw{width:10px;height:10px;border-radius:3px}
+.tg{appearance:none;width:32px;height:18px;border-radius:20px;background:rgba(255,255,255,.15);position:relative;cursor:pointer;transition:.25s}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.25s}
+.tg:checked{background:var(--gold)}.tg:checked::after{left:16px}
+.clash-count{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.clash-count strong{font-family:"IBM Plex Mono";color:#ff7a59;font-size:1.3rem;font-weight:500}
+.hero-strip{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(6,20,31,.45);backdrop-filter:blur(6px)}
+.hero-strip .w{display:flex;gap:0;overflow:auto}
+.hs{flex:1;min-width:170px;padding:18px 22px;border-right:1px solid var(--line);display:flex;gap:12px;align-items:center;font-size:.88rem;color:rgba(255,255,255,.75);transition:.25s}
+.hs:hover{background:rgba(201,162,90,.08);color:#fff}
+.hs i{color:var(--gold);font-size:1.25rem}
+.hs:last-child{border:0}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.about-img{position:relative;height:600px}
+.about-img .a1{position:absolute;inset:0 18% 14% 0;border-radius:var(--r);overflow:hidden}
+.about-img .a2{position:absolute;right:0;bottom:0;width:52%;height:46%;border-radius:var(--r);overflow:hidden;border:8px solid var(--sand)}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-badge{position:absolute;left:-22px;bottom:70px;background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px -15px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.about-badge i{font-size:1.8rem;color:var(--gold)}
+.about p{color:var(--mute);margin-top:18px;font-size:1.04rem}
+.about .lead{color:var(--ink);font-size:1.2rem}
+.pillars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:36px}
+.pillars div{border-top:2px solid var(--gold);padding-top:14px}
+.pillars strong{display:block;font-size:.95rem}
+.pillars span{font-size:.84rem;color:var(--mute)}
+
+/* SERVICES */
+.svc-top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+.svc-top p{max-width:400px}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1400px}
+.svc{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;min-height:250px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(201,162,90,.16),transparent 40%);opacity:0;transition:.3s}
+.svc:hover::before{opacity:1}
+.svc:hover{border-color:rgba(201,162,90,.5)}
+.svc i{font-size:2rem;color:var(--gold);transform:translateZ(30px)}
+.svc h3{font-size:1.15rem;margin:20px 0 8px;transform:translateZ(20px)}
+.svc p{font-size:.88rem;flex:1}
+.svc .more{margin-top:18px;font-size:.82rem;color:var(--gold);display:flex;gap:6px;align-items:center}
+.svc.wide{grid-column:span 2;background:linear-gradient(135deg,#123553,#0b2236)}
+
+/* STAFFING vs DELIVERY */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(11,34,54,.35)}
+.split>div{padding:60px 54px;position:relative}
+.staff{background:#fff}
+.deliv{background:var(--navy);color:#fff}
+.deliv p,.deliv li{color:rgba(255,255,255,.7)}
+.split h3{font-family:"Instrument Serif";font-weight:400;font-size:2.4rem;line-height:1.05;margin:10px 0 16px}
+.split p{color:var(--mute)}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+.role{padding:8px 14px;border:1px solid var(--line-d);border-radius:100px;font-size:.82rem;transition:.25s;cursor:default}
+.role:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.models{margin:26px 0 30px;list-style:none}
+.models li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.models i{color:var(--gold);font-size:1.1rem;margin-top:3px}
+.cmp{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-size:.84rem;margin:24px 0 30px;padding:18px;border-radius:10px;background:var(--sand)}
+.deliv .cmp{background:rgba(255,255,255,.05)}
+.cmp dt{color:var(--mute)}.deliv .cmp dt{color:rgba(255,255,255,.45)}
+.cmp dd{font-weight:600}
+.avail{display:flex;align-items:center;gap:10px;font-size:.85rem;margin-bottom:22px;color:#147a45;font-weight:600}
+
+/* DISCIPLINES - horizontal scroll pinned */
+.disc{background:var(--deep);color:#fff;padding:0;height:400vh}
+.disc-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.disc-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}
+.disc-track{display:flex;gap:28px;padding-left:max(32px,calc((100vw - 1280px)/2 + 32px));will-change:transform}
+.dcard{flex:0 0 min(560px,80vw);height:60vh;border-radius:20px;overflow:hidden;position:relative}
+.dcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.4s}
+.dcard:hover img{transform:scale(1.02)}
+.dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,31,.1) 30%,rgba(6,20,31,.92))}
+.dc{position:absolute;z-index:2;left:32px;right:32px;bottom:30px}
+.dc .num{font-family:"Instrument Serif";font-size:5rem;line-height:1;color:var(--gold);opacity:.9}
+.dc h3{font-family:"Instrument Serif";font-weight:400;font-size:2.3rem;margin:6px 0 10px}
+.dc p{color:rgba(255,255,255,.7);font-size:.92rem;max-width:420px}
+.dc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.dc .tags span{font-size:.72rem;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.disc-bar{height:2px;background:var(--line);margin-top:40px;position:relative}
+.disc-bar span{position:absolute;left:0;top:0;height:100%;background:var(--gold);width:0}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
+.why-list{display:grid;gap:0}
+.why-item{display:grid;grid-template-columns:60px 1fr auto;gap:20px;padding:28px 0;border-top:1px solid var(--line-d);align-items:start;transition:.3s;cursor:default}
+.why-item:last-child{border-bottom:1px solid var(--line-d)}
+.why-item:hover{padding-left:12px}
+.why-item .n{font-family:"IBM Plex Mono";color:var(--gold);font-size:.9rem;padding-top:4px}
+.why-item h3{font-size:1.25rem}
+.why-item p{color:var(--mute);font-size:.94rem;margin-top:6px;max-width:520px}
+.why-item>i{font-size:1.6rem;color:var(--navy);opacity:.3;transition:.3s}
+.why-item:hover>i{opacity:1;color:var(--gold);transform:rotate(-45deg)}
+.why-sticky{position:sticky;top:130px;align-self:start}
+.why-sticky p{color:var(--mute);margin-top:18px}
+.why-sticky img{border-radius:var(--r);margin-top:30px;height:280px;width:100%;object-fit:cover}
+
+/* INDUSTRIES */
+.ind{background:var(--sand-2)}
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.icard{position:relative;height:300px;border-radius:var(--r);overflow:hidden;color:#fff;transform-style:preserve-3d;transition:transform .4s}
+.icard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.icard:hover img{transform:scale(1.08)}
+.icard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,20,31,.88) 10%,rgba(6,20,31,.1) 60%);transition:.4s}
+.icard:hover::after{background:linear-gradient(0deg,rgba(11,34,54,.95) 30%,rgba(11,34,54,.4))}
+.ic{position:absolute;z-index:2;left:24px;right:24px;bottom:22px}
+.ic i{font-size:1.5rem;color:var(--gold)}
+.ic h3{font-size:1.25rem;margin:8px 0 4px}
+.ic p{font-size:.85rem;color:rgba(255,255,255,.72);max-height:0;overflow:hidden;transition:max-height .5s}
+.icard:hover .ic p{max-height:80px}
+
+/* PORTFOLIO */
+.pf-filter{display:flex;gap:8px;flex-wrap:wrap}
+.pf-filter button{background:none;border:1px solid var(--line);color:rgba(255,255,255,.7);padding:9px 18px;border-radius:100px;font-size:.85rem;transition:.25s}
+.pf-filter button.on,.pf-filter button:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.pj{border-radius:var(--r);overflow:hidden;background:var(--navy-2);border:1px solid var(--line);transition:transform .4s,opacity .4s}
+.pj.hide{display:none}
+.pj:hover{transform:translateY(-6px)}
+.pj-img{height:240px;overflow:hidden;position:relative}
+.pj-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pj:hover .pj-img img{transform:scale(1.06)}
+.pj-img .tag{position:absolute;top:14px;left:14px;background:rgba(6,20,31,.75);backdrop-filter:blur(6px);padding:5px 12px;border-radius:20px;font-size:.72rem}
+.pj-b{padding:22px 24px 26px}
+.pj-b h3{font-size:1.1rem;margin-bottom:6px}
+.pj-b p{font-size:.86rem}
+.pj-meta{display:flex;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;color:rgba(255,255,255,.55)}
+.pj-meta span{display:flex;gap:6px;align-items:center}
+.note{font-size:.78rem;color:rgba(255,255,255,.4);margin-top:20px}
+
+/* SOFTWARE */
+.sw-wrap{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);margin-top:50px}
+.sw-row{display:flex;gap:16px;width:max-content;animation:mq 40s linear infinite}
+.sw-row.rev{animation-direction:reverse;margin-top:16px}
+.sw-wrap:hover .sw-row{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.chip{display:flex;align-items:center;gap:12px;padding:16px 24px;background:#fff;border:1px solid var(--line-d);border-radius:14px;font-weight:600;white-space:nowrap;transition:.25s}
+.chip:hover{border-color:var(--gold);transform:translateY(-3px)}
+.chip i{font-size:1.4rem;color:var(--navy)}
+.chip small{display:block;font-weight:400;font-size:.72rem;color:var(--mute)}
+
+/* METHODOLOGY */
+.meth{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:70px;position:relative}
+.meth-line{position:absolute;top:31px;left:10%;right:10%;height:2px;background:var(--line-d)}
+.meth-line span{display:block;height:100%;width:0;background:var(--gold);transition:width 2.2s cubic-bezier(.2,.8,.2,1)}
+.meth.in .meth-line span{width:100%}
+.ms{text-align:center;padding:0 14px;position:relative}
+.ms .ic2{width:64px;height:64px;border-radius:50%;background:var(--sand);border:2px solid var(--line-d);display:grid;place-items:center;margin:0 auto 22px;font-size:1.5rem;color:var(--navy);transition:.4s;position:relative;z-index:1}
+.meth.in .ms .ic2{border-color:var(--gold);background:#fff}
+.ms h3{font-size:1rem;margin-bottom:6px}
+.ms p{font-size:.85rem;color:var(--mute)}
+
+/* GCC COVERAGE */
+.gcc{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.map{position:relative;aspect-ratio:1/.82;background:var(--navy-2);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.map svg{width:100%;height:100%}
+.pin{cursor:pointer}
+.pin circle.ring{animation:ring 2.4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes ring{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.map-tip{position:absolute;bottom:18px;left:18px;right:18px;background:rgba(6,20,31,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
+.map-tip strong{font-family:"IBM Plex Mono";color:var(--gold);font-weight:500}
+.cities{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.city{padding:16px 18px;border:1px solid var(--line);border-radius:12px;transition:.25s;cursor:default}
+.city:hover,.city.act{border-color:var(--gold);background:rgba(201,162,90,.06)}
+.city-h{display:flex;justify-content:space-between;align-items:center}
+.city b{font-weight:600}
+.city .pri{font-size:.66rem;padding:2px 8px;border-radius:10px;background:rgba(201,162,90,.18);color:var(--gold-2)}
+.city .data{display:flex;justify-content:space-between;margin-top:8px;font-family:"IBM Plex Mono";font-size:.82rem;color:rgba(255,255,255,.75)}
+
+/* TESTIMONIALS */
+.tst{display:grid;grid-template-columns:1fr 1.6fr;gap:70px;align-items:center}
+.tst-card{background:#fff;border-radius:24px;padding:54px;position:relative;box-shadow:0 30px 60px -35px rgba(11,34,54,.3);min-height:360px}
+.tst-card>i{font-size:3rem;color:var(--gold);position:absolute;top:34px;right:40px;opacity:.4}
+.tq{display:none;animation:fadeup .6s}
+.tq.on{display:block}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}}
+.tq blockquote{font-family:"Instrument Serif";font-size:1.9rem;line-height:1.25}
+.tq .who{display:flex;align-items:center;gap:14px;margin-top:30px}
+.tq .who img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.tq .who small{color:var(--mute)}
+.tst-nav{display:flex;gap:10px;margin-top:30px}
+.tst-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-d);background:none;font-size:1.1rem;transition:.25s}
+.tst-nav button:hover{background:var(--navy);color:#fff}
+.dots{display:flex;gap:6px;margin-top:20px}
+.dots span{width:22px;height:3px;background:var(--line-d);border-radius:2px;transition:.3s}
+.dots span.on{background:var(--gold);width:40px}
+
+/* INSIGHTS */
+.ins-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;margin-top:56px}
+.post{display:block}
+.post .pi{height:250px;border-radius:var(--r);overflow:hidden}
+.post:first-child .pi{height:340px}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.post:hover img{transform:scale(1.05)}
+.post .mono{color:var(--gold);display:block;margin:18px 0 8px}
+.post h3{font-size:1.15rem;line-height:1.35;transition:.25s}
+.post:hover h3{color:#8a6a2f}
+
+/* PROPOSAL */
+.prop{background:var(--deep);color:#fff;overflow:hidden}
+.prop-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:start}
+.prop h2{font-size:clamp(2.6rem,5vw,4.6rem)}
+.contacts{margin-top:40px;display:grid;gap:14px}
+.contacts a{display:flex;align-items:center;gap:14px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;transition:.25s}
+.contacts a:hover{border-color:var(--gold)}
+.contacts i{font-size:1.4rem;color:var(--gold)}
+.form{background:var(--navy-2);border:1px solid var(--line);border-radius:22px;padding:36px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.05);border-radius:100px;padding:5px;margin-bottom:26px}
+.tabs button{background:none;border:0;color:rgba(255,255,255,.6);padding:11px;border-radius:100px;font-weight:600;font-size:.88rem;transition:.3s}
+.tabs button.on{background:var(--gold);color:var(--deep)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg .full{grid-column:1/-1}
+.f label{display:block;font-size:.75rem;color:rgba(255,255,255,.55);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;padding:13px 14px;border-radius:10px;font:inherit;font-size:.9rem;transition:.25s}
+.f select option{color:#000}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold);background:rgba(201,162,90,.05)}
+.file{border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center;font-size:.85rem;color:rgba(255,255,255,.55);cursor:pointer}
+.file:hover{border-color:var(--gold)}
+.fpane{display:none}.fpane.on{display:block;animation:fadeup .4s}
+
+/* footer */
+footer{background:#040e16;color:rgba(255,255,255,.55);padding:80px 0 30px;font-size:.9rem}
+.ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:36px}
+footer h5{color:#fff;font-size:.9rem;margin-bottom:16px;font-weight:600}
+footer ul{list-style:none}footer li{margin:8px 0}
+footer a:hover{color:var(--gold)}
+.big{font-family:"Instrument Serif";font-size:clamp(4rem,14vw,13rem);line-height:.9;color:rgba(255,255,255,.04);margin-top:60px;letter-spacing:-.03em;user-select:none;white-space:nowrap}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:24px;border-top:1px solid var(--line);font-size:.82rem}
+
+/* whatsapp */
+.wa{position:fixed;right:24px;bottom:24px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.8rem;box-shadow:0 10px 30px rgba(37,211,102,.4);transition:.3s}
+.wa:hover{transform:scale(1.08)}
+
+/* cursor glow */
+.cursor{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(201,162,90,.08),transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s;mix-blend-mode:screen}
+
+/* reveal */
+[data-r]{opacity:0;transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1)}
+[data-r="up"]{transform:translateY(50px)}
+[data-r="left"]{transform:translateX(-60px)}
+[data-r="right"]{transform:translateX(60px)}
+[data-r="zoom"]{transform:scale(.92)}
+[data-r="flip"]{transform:perspective(900px) rotateX(18deg) translateY(40px)}
+[data-r].in{opacity:1;transform:none}
+.split-txt .wd{display:inline-block;overflow:hidden;vertical-align:top}
+.split-txt .wd>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.split-txt.in .wd>span{transform:none}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-2));z-index:100;width:0}
+
+/* loader */
+#loader{position:fixed;inset:0;background:var(--deep);z-index:200;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+.ld{text-align:center;color:#fff}
+.ld .logo-mark{width:70px;height:70px;font-size:1.3rem;margin:0 auto 20px;animation:spinin 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes spinin{from{transform:rotate(-180deg) scale(.4);opacity:0}}
+.ld .bar{width:160px;height:2px;background:var(--line);margin:0 auto;overflow:hidden}
+.ld .bar span{display:block;height:100%;background:var(--gold);animation:ldb 1.3s forwards}
+@keyframes ldb{from{width:0}to{width:100%}}
+
+@media(max-width:1320px){.menu{display:none}.burger{display:block}.menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--navy);padding:24px 32px;gap:14px}}
+@media(max-width:1100px){
+  .menu{display:none}.burger{display:block}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--navy);padding:24px 32px;gap:14px}
+  .hero-grid,.about,.why-grid,.gcc,.tst,.prop-grid{grid-template-columns:1fr}
+  .layer-ctl{justify-self:start}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .ind-grid,.pf-grid{grid-template-columns:1fr 1fr}
+  .meth{grid-template-columns:1fr 1fr 1fr;row-gap:40px}.meth-line{display:none}
+  .ins-grid{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr 1fr}
+  .why-sticky{position:static}
+  .about-img{height:460px}
+}
+@media(max-width:640px){
+  section{padding:90px 0}.w{padding:0 20px}
+  .nav-cta .btn-line{display:none}
+  .svc-grid,.ind-grid,.pf-grid,.ins-grid,.meth,.cities,.fg,.pillars{grid-template-columns:1fr}
+  .svc.wide{grid-column:auto}
+  .split>div{padding:40px 26px}
+  .topbar .hide-m{display:none}
+  .tst-card{padding:34px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],.split-txt .wd>span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="ld"><div class="logo-mark">7D</div><div class="bar"><span></span></div></div></div>
+<div id="prog"></div>
+<div class="cursor" id="cursor"></div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="w">
+    <span><span class="live-dot"></span> Dubai <b id="tb-time" style="color:#fff;font-family:'IBM Plex Mono'">--:--</b> · <span id="tb-wx">—</span></span>
+    <span class="hide-m"><i class="ph ph-map-pin"></i> Dubai, UAE · Serving UAE &amp; GCC</span>
+    <span><a href="mailto:info@aec7d.com"><i class="ph ph-envelope-simple"></i> info@aec7d.com</a></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<header>
+  <div class="w nav">
+    <a href="#" class="logo"><span class="logo-mark">7D</span><span>AEC7D<small>BIM · DIGITAL ENGINEERING</small></span></a>
+    <nav class="menu" id="menu">
+      <a href="#about">About</a>
+      <a href="#services">BIM Services</a>
+      <a href="#staffing">BIM Staffing</a>
+            <a href="#industries">Industries</a>
+      <a href="#portfolio">Projects</a>
+      <a href="#gcc">GCC Locations</a>
+          </nav>
+    <div class="nav-cta">
+      <a href="#proposal" class="btn btn-line" data-tab="p">Request BIM Proposal</a>
+      <a href="#proposal" class="btn btn-gold" data-tab="h">Hire BIM Engineers</a>
+      <button class="burger" aria-label="Menu" onclick="menu.classList.toggle('open')"><i class="ph ph-list"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- 1 HERO -->
+<section class="hero">
+  <canvas id="bim3d"></canvas>
+  <div class="w hero-grid">
+    <div>
+      <span class="eyebrow mono">Dubai-based · GCC-focused</span>
+      <h1 class="split-txt" data-split>BIM Services, Staffing &amp; Digital Engineering <i>Across the GCC</i></h1>
+      <p class="sub" data-r="up">Specialised BIM services, onsite &amp; remote BIM professionals, and complete project delivery for contractors, consultants and developers building in the UAE and the Gulf.</p>
+      <div class="hero-ctas" data-r="up">
+        <a href="#proposal" class="btn btn-gold" data-tab="h"><i class="ph ph-user-plus"></i> Hire BIM Engineers</a>
+        <a href="#proposal" class="btn btn-line" data-tab="p">Request BIM Proposal <i class="ph ph-arrow-right"></i></a>
+      </div>
+      <div class="loc mono" data-r="up">
+        <span><i class="ph ph-map-pin"></i> Dubai, UAE</span>
+        <span><i class="ph ph-globe-hemisphere-east"></i> UAE · KSA · QA · BH · OM · KW</span>
+      </div>
+    </div>
+    <div class="layer-ctl" data-r="right">
+      <h4><span class="mono">Federated model</span><span class="mono" style="color:var(--gold)">LIVE 3D</span></h4>
+      <div class="layer"><label><span class="sw" style="background:#9cc6d6"></span>Architecture</label><input type="checkbox" class="tg" data-layer="arch" checked></div>
+      <div class="layer"><label><span class="sw" style="background:#c9a25a"></span>Structure</label><input type="checkbox" class="tg" data-layer="str" checked></div>
+      <div class="layer"><label><span class="sw" style="background:#4fc3a1"></span>MEP</label><input type="checkbox" class="tg" data-layer="mep" checked></div>
+      <div class="clash-count"><span class="mono" style="color:rgba(255,255,255,.6)">Clashes detected</span><strong id="clashN">0</strong></div>
+      <p class="mono" style="color:rgba(255,255,255,.4);margin-top:8px;font-size:.66rem">Drag to orbit · Scroll to explode</p>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="w">
+      <a href="#services" class="hs"><i class="ph ph-cube-transparent"></i>BIM Services</a>
+      <a href="#staffing" class="hs"><i class="ph ph-users-three"></i>BIM Staffing</a>
+      <a href="#staffing" class="hs"><i class="ph ph-kanban"></i>Project Delivery</a>
+      <a href="#services" class="hs"><i class="ph ph-intersect-three"></i>BIM Coordination</a>
+      <a href="#services" class="hs"><i class="ph ph-ruler"></i>Shop Drawings</a>
+      <a href="#services" class="hs"><i class="ph ph-scan"></i>Scan-to-BIM</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ABOUT -->
+<section id="about">
+  <div class="w about">
+    <div class="about-img" data-r="left">
+      <div class="a1"><img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=1200&q=80" alt="Dubai skyline at dusk" loading="lazy"></div>
+      <div class="a2"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Engineer reviewing plans on site" loading="lazy"></div>
+      <div class="about-badge"><i class="ph ph-buildings"></i><div><b>Dubai HQ</b><br><span style="font-size:.8rem;opacity:.6">Local team, regional reach</span></div></div>
+    </div>
+    <div>
+      <span class="eyebrow mono" data-r="up">About AEC7D</span>
+      <h2 class="split-txt" data-split>Close enough to walk your site. <i>Equipped</i> to deliver the whole model.</h2>
+      <p class="lead" data-r="up">AEC7D is a Dubai-based BIM services and digital engineering company. We put specialised BIM professionals on your project, onsite or remote, and we take full ownership of BIM delivery when that's what the job needs.</p>
+      <p data-r="up">We work inside your BIM execution plan, your project information requirements and your common data environment. When a consultant changes a drawing at 4pm on a Thursday, we're in the same time zone, and often in the same site office.</p>
+      <div class="pillars" data-r="up">
+        <div><strong>Local presence</strong><span>Dubai-based team, GCC mobilisation</span></div>
+        <div><strong>Flexible models</strong><span>Staffing or full delivery</span></div>
+        <div><strong>Accountability</strong><span>Clear scope, clear owner</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SERVICES -->
+<section class="dark" id="services">
+  <div class="w">
+    <div class="svc-top">
+      <div><span class="eyebrow mono" data-r="up">Our BIM services</span><h2 class="split-txt" data-split>Every discipline, <i>coordinated</i> in one model.</h2></div>
+      <p data-r="up">Ten service lines, delivered to your standards and LOD. Pick a single package or bring us the full BIM scope.</p>
+    </div>
+    <div class="svc-grid">
+      <a href="#" class="svc wide tilt" data-r="flip"><i class="ph ph-intersect-three"></i><h3>BIM Coordination &amp; Clash Detection</h3><p>Model federation, clash detection and resolution, coordination meetings and constructability reviews, so problems get solved in Navisworks instead of on the slab.</p><span class="more">Explore coordination <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc tilt" data-r="flip"><i class="ph ph-building"></i><h3>Architectural BIM</h3><p>Revit modelling, documentation, façade, interior and landscape BIM.</p><span class="more">Learn more <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc tilt" data-r="flip"><i class="ph ph-columns"></i><h3>Structural BIM</h3><p>RC detailing, reinforcement and steel modelling, structural shop drawings.</p><span class="more">Learn more <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc tilt" data-r="flip"><i class="ph ph-fan"></i><h3>MEP BIM</h3><p>HVAC, electrical, plumbing and firefighting models plus builder's work drawings.</p><span class="more">Learn more <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc tilt" data-r="flip"><i class="ph ph-path"></i><h3>Infrastructure BIM</h3><p>Roads, bridges, utilities and drainage in Civil 3D, including corridor modelling.</p><span class="more">Learn more <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc tilt" data-r="flip"><i class="ph ph-ruler"></i><h3>BIM Shop Drawings</h3><p>Architectural, structural, MEP, fit-out, joinery and rebar drawings.</p><span class="more">Learn more <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc tilt" data-r="flip"><i class="ph ph-scan"></i><h3>Scan-to-BIM</h3><p>Point clouds to existing-condition and as-built models.</p><span class="more">Learn more <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc tilt" data-r="flip"><i class="ph ph-clipboard-text"></i><h3>BIM Management</h3><p>BEPs, standards, model audits and ISO 19650 information management support.</p><span class="more">Learn more <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc tilt" data-r="flip"><i class="ph ph-chart-line-up"></i><h3>4D &amp; 5D BIM</h3><p>Construction sequencing, model-linked schedules, quantity take-offs.</p><span class="more">Learn more <i class="ph ph-arrow-right"></i></span></a>
+      <a href="#" class="svc wide tilt" data-r="flip"><i class="ph ph-cpu"></i><h3>Digital Engineering &amp; Digital Handover</h3><p>Digital twin support, asset information modelling, Dynamo automation and structured handover data your facility team can actually use.</p><span class="more">Explore digital engineering <i class="ph ph-arrow-right"></i></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 & 5 STAFFING / DELIVERY -->
+<section id="staffing">
+  <div class="w">
+    <div style="text-align:center;max-width:760px;margin:0 auto 60px">
+      <span class="eyebrow mono" data-r="up">Two ways to work with us</span>
+      <h2 class="split-txt" data-split>Need <i>people</i>, or need it <i>done?</i></h2>
+      <p style="color:var(--mute);margin-top:16px" data-r="up">Staffing gives you BIM capacity that you manage. Project delivery means AEC7D owns the outputs. We keep these separate so everyone always knows who is responsible for what.</p>
+    </div>
+    <div class="split" data-r="zoom">
+      <div class="staff">
+        <span class="mono" style="color:var(--gold)">04 — Hire BIM professionals</span>
+        <h3>Onsite &amp; remote BIM engineers, mobilised for GCC projects.</h3>
+        <p>Onsite staffing, remote teams, team augmentation, dedicated long-term teams and project-based support.</p>
+        <div class="roles">
+          <span class="role">BIM Manager</span><span class="role">BIM Coordinator</span><span class="role">BIM Architect</span><span class="role">Structural BIM Engineer</span><span class="role">MEP BIM Engineer</span><span class="role">Infrastructure BIM Engineer</span><span class="role">BIM Modeler</span><span class="role">Revit Technician</span><span class="role">Civil 3D Modeler</span><span class="role">CAD Draftsman</span><span class="role">Rebar Detailer</span>
+        </div>
+        <dl class="cmp"><dt>You buy</dt><dd>Technical resource capacity</dd><dt>Managed by</dt><dd>Your team</dd><dt>Pricing</dt><dd>Monthly resource fee</dd></dl>
+        <div class="avail"><span class="live-dot"></span> Resource desk open now · <span id="desk-time"></span> GST</div>
+        <a href="#proposal" class="btn btn-navy" data-tab="h">Hire BIM Engineers <i class="ph ph-arrow-right"></i></a>
+      </div>
+      <div class="deliv">
+        <span class="mono" style="color:var(--gold)">05 — BIM project delivery</span>
+        <h3>Managed BIM production, from model to handover.</h3>
+        <p>We take a defined scope, staff it, run QA and deliver against milestones.</p>
+        <ul class="models">
+          <li><i class="ph ph-check-circle"></i>End-to-end BIM project delivery</li>
+          <li><i class="ph ph-check-circle"></i>Architectural, structural, MEP &amp; infrastructure outsourcing</li>
+          <li><i class="ph ph-check-circle"></i>Multidisciplinary coordination &amp; shop drawing production</li>
+          <li><i class="ph ph-check-circle"></i>Scan-to-BIM, as-built delivery &amp; model audits</li>
+        </ul>
+        <dl class="cmp"><dt>You buy</dt><dd>Defined deliverables</dd><dt>Managed by</dt><dd>AEC7D</dd><dt>Pricing</dt><dd>Project fee, milestones or T&amp;M</dd></dl>
+        <a href="#proposal" class="btn btn-gold" data-tab="p">Request Project Proposal <i class="ph ph-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 DISCIPLINES (horizontal scroll) -->
+<section class="disc" id="disc">
+  <div class="disc-pin">
+    <div class="w disc-head">
+      <div><span class="eyebrow mono">BIM disciplines</span><h2>Four disciplines. <i>One</i> coordinated team.</h2></div>
+      <span class="mono" style="color:rgba(255,255,255,.5)" id="disc-n">01 / 04</span>
+    </div>
+    <div class="disc-track" id="track">
+      <div class="dcard"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1200&q=80" alt="Modern architecture facade"><div class="dc"><div class="num">01</div><h3>Architecture</h3><p>Design-intent models, façade systems, interiors and full Revit documentation sets.</p><div class="tags"><span>Revit</span><span>Façade</span><span>Interior BIM</span><span>LOD 300–400</span></div></div></div>
+      <div class="dcard"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80" alt="Steel structure under construction"><div class="dc"><div class="num">02</div><h3>Structure</h3><p>Concrete and steel models, reinforcement detailing and fabrication-ready shop drawings.</p><div class="tags"><span>Revit</span><span>Tekla</span><span>Rebar</span><span>Steel</span></div></div></div>
+      <div class="dcard"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1200&q=80" alt="MEP ductwork and pipes in ceiling"><div class="dc"><div class="num">03</div><h3>MEP</h3><p>HVAC, electrical, plumbing and firefighting coordinated in tight ceiling voids.</p><div class="tags"><span>HVAC</span><span>Electrical</span><span>Plumbing</span><span>Fire</span></div></div></div>
+      <div class="dcard"><img src="https://images.unsplash.com/photo-1545296664-39db56ad95bd?w=1200&q=80" alt="Highway interchange infrastructure"><div class="dc"><div class="num">04</div><h3>Infrastructure</h3><p>Roads, bridges, utilities and drainage corridors built in Civil 3D.</p><div class="tags"><span>Civil 3D</span><span>Utilities</span><span>Corridors</span></div></div></div>
+    </div>
+    <div class="w"><div class="disc-bar"><span id="disc-bar"></span></div></div>
+  </div>
+</section>
+
+<!-- 7 WHY -->
+<section>
+  <div class="w why-grid">
+    <div class="why-sticky">
+      <span class="eyebrow mono" data-r="up">Why AEC7D</span>
+      <h2 class="split-txt" data-split>Local by <i>default.</i></h2>
+      <p data-r="up">Offshore teams are great at volume. GCC projects also need someone who can attend the coordination meeting, understand the authority comments and be on site on Monday.</p>
+      <img src="https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?w=900&q=80" alt="Construction team meeting" data-r="zoom" loading="lazy">
+    </div>
+    <div class="why-list">
+      <div class="why-item" data-r="up"><span class="n">01</span><div><h3>Dubai-based, GCC-ready</h3><p>Our team sits in the same time zone and market as your project, so mobilising onsite resources across the UAE and the Gulf is routine.</p></div><i class="ph ph-arrow-up-right"></i></div>
+      <div class="why-item" data-r="up"><span class="n">02</span><div><h3>Works to your BEP, not ours</h3><p>We adapt to client BIM execution plans, EIRs, CDEs and project-specific standards from day one.</p></div><i class="ph ph-arrow-up-right"></i></div>
+      <div class="why-item" data-r="up"><span class="n">03</span><div><h3>Staffing and delivery under one roof</h3><p>Start with one coordinator, scale to a full delivery team. No need to change vendors.</p></div><i class="ph ph-arrow-up-right"></i></div>
+      <div class="why-item" data-r="up"><span class="n">04</span><div><h3>Multidisciplinary by design</h3><p>Architecture, structure, MEP and infrastructure specialists who coordinate with each other daily.</p></div><i class="ph ph-arrow-up-right"></i></div>
+      <div class="why-item" data-r="up"><span class="n">05</span><div><h3>Clear accountability</h3><p>Defined scopes, weekly progress reporting and a named lead for every engagement.</p></div><i class="ph ph-arrow-up-right"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 INDUSTRIES -->
+<section class="ind" id="industries">
+  <div class="w">
+    <span class="eyebrow mono" data-r="up">Industries served</span>
+    <h2 class="split-txt" data-split>From <i>towers</i> to tunnels.</h2>
+    <div class="ind-grid">
+      <div class="icard tilt" data-r="up"><img src="https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?w=900&q=80" alt="High-rise towers" loading="lazy"><div class="ic"><i class="ph ph-building-office"></i><h3>High-Rise &amp; Commercial</h3><p>Towers, offices and mixed-use developments with dense MEP coordination.</p></div></div>
+      <div class="icard tilt" data-r="up"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80" alt="Modern villa" loading="lazy"><div class="ic"><i class="ph ph-house-line"></i><h3>Residential</h3><p>Villas, apartments and master-planned residential communities.</p></div></div>
+      <div class="icard tilt" data-r="up"><img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=900&q=80" alt="Bridge infrastructure" loading="lazy"><div class="ic"><i class="ph ph-bridge"></i><h3>Infrastructure &amp; Transport</h3><p>Roads, bridges, railways and utility networks.</p></div></div>
+      <div class="icard tilt" data-r="up"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="Office interior fit-out" loading="lazy"><div class="ic"><i class="ph ph-armchair"></i><h3>Interior Fit-Out</h3><p>Retail, hospitality, offices and joinery detailing.</p></div></div>
+      <div class="icard tilt" data-r="up"><img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=900&q=80" alt="Hospital building" loading="lazy"><div class="ic"><i class="ph ph-first-aid-kit"></i><h3>Healthcare &amp; Education</h3><p>Hospitals, schools and universities with complex services.</p></div></div>
+      <div class="icard tilt" data-r="up"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900&q=80" alt="Warehouse logistics facility" loading="lazy"><div class="ic"><i class="ph ph-factory"></i><h3>Industrial &amp; Logistics</h3><p>Factories, warehouses and industrial facilities.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 PORTFOLIO -->
+<section class="dark" id="portfolio">
+  <div class="w">
+    <div class="svc-top">
+      <div><span class="eyebrow mono" data-r="up">Project portfolio</span><h2 class="split-txt" data-split>Recent <i>models.</i></h2></div>
+      <div class="pf-filter" data-r="up">
+        <button class="on" data-f="all">All</button><button data-f="arch">Architecture</button><button data-f="mep">MEP</button><button data-f="str">Structure</button><button data-f="infra">Infrastructure</button>
+      </div>
+    </div>
+    <div class="pf-grid">
+      <div class="pj" data-c="mep" data-r="up"><div class="pj-img"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900&q=80" alt="Dubai tower" loading="lazy"><span class="tag mono">MEP coordination</span></div><div class="pj-b"><h3>Mixed-use tower, Dubai</h3><p>Federated MEP coordination and builder's work drawings for a high-rise podium and tower.</p><div class="pj-meta"><span><i class="ph ph-map-pin"></i>Dubai</span><span><i class="ph ph-stack"></i>LOD 400</span></div></div></div>
+      <div class="pj" data-c="arch" data-r="up"><div class="pj-img"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80" alt="Residential community" loading="lazy"><span class="tag mono">Architectural BIM</span></div><div class="pj-b"><h3>Villa community, Abu Dhabi</h3><p>Typology-based Revit models and documentation for multiple villa types.</p><div class="pj-meta"><span><i class="ph ph-map-pin"></i>Abu Dhabi</span><span><i class="ph ph-stack"></i>LOD 350</span></div></div></div>
+      <div class="pj" data-c="str" data-r="up"><div class="pj-img"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=900&q=80" alt="Construction site" loading="lazy"><span class="tag mono">Structural BIM</span></div><div class="pj-b"><h3>Healthcare facility, Riyadh</h3><p>RC modelling and reinforcement shop drawings with onsite BIM coordinator support.</p><div class="pj-meta"><span><i class="ph ph-map-pin"></i>Riyadh</span><span><i class="ph ph-stack"></i>LOD 400</span></div></div></div>
+      <div class="pj" data-c="infra" data-r="up"><div class="pj-img"><img src="https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=900&q=80" alt="Road infrastructure" loading="lazy"><span class="tag mono">Infrastructure BIM</span></div><div class="pj-b"><h3>Utilities corridor, Sharjah</h3><p>Civil 3D corridor and underground utilities modelling with clash checks.</p><div class="pj-meta"><span><i class="ph ph-map-pin"></i>Sharjah</span><span><i class="ph ph-stack"></i>Civil 3D</span></div></div></div>
+      <div class="pj" data-c="mep" data-r="up"><div class="pj-img"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80" alt="Hotel" loading="lazy"><span class="tag mono">MEP shop drawings</span></div><div class="pj-b"><h3>Hospitality fit-out, Doha</h3><p>HVAC and firefighting shop drawings coordinated with interior ceilings.</p><div class="pj-meta"><span><i class="ph ph-map-pin"></i>Doha</span><span><i class="ph ph-stack"></i>Shop dwgs</span></div></div></div>
+      <div class="pj" data-c="arch" data-r="up"><div class="pj-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80" alt="Office building" loading="lazy"><span class="tag mono">Scan-to-BIM</span></div><div class="pj-b"><h3>Office refurbishment, Dubai</h3><p>Laser scan to as-built model ahead of a full interior refurbishment.</p><div class="pj-meta"><span><i class="ph ph-map-pin"></i>Dubai</span><span><i class="ph ph-stack"></i>As-built</span></div></div></div>
+    </div>
+    <p class="note">Sample project entries. Replace with verified, client-approved case studies before publishing.</p>
+  </div>
+</section>
+
+<!-- 10 SOFTWARE -->
+<section>
+  <div class="w" style="text-align:center">
+    <span class="eyebrow mono" data-r="up">Software &amp; technologies</span>
+    <h2 class="split-txt" data-split>Fluent in your <i>toolchain.</i></h2>
+  </div>
+  <div class="sw-wrap">
+    <div class="sw-row">
+      <div class="chip"><i class="ph ph-cube"></i><div>Autodesk Revit<small>Modelling &amp; docs</small></div></div>
+      <div class="chip"><i class="ph ph-intersect"></i><div>Navisworks<small>Clash detection</small></div></div>
+      <div class="chip"><i class="ph ph-pen-nib"></i><div>AutoCAD<small>2D drafting</small></div></div>
+      <div class="chip"><i class="ph ph-path"></i><div>Civil 3D<small>Infrastructure</small></div></div>
+      <div class="chip"><i class="ph ph-columns"></i><div>Tekla Structures<small>Steel &amp; rebar</small></div></div>
+      <div class="chip"><i class="ph ph-cloud"></i><div>Autodesk Construction Cloud<small>CDE</small></div></div>
+      <div class="chip"><i class="ph ph-cube"></i><div>Autodesk Revit<small>Modelling &amp; docs</small></div></div>
+      <div class="chip"><i class="ph ph-intersect"></i><div>Navisworks<small>Clash detection</small></div></div>
+      <div class="chip"><i class="ph ph-pen-nib"></i><div>AutoCAD<small>2D drafting</small></div></div>
+      <div class="chip"><i class="ph ph-path"></i><div>Civil 3D<small>Infrastructure</small></div></div>
+      <div class="chip"><i class="ph ph-columns"></i><div>Tekla Structures<small>Steel &amp; rebar</small></div></div>
+      <div class="chip"><i class="ph ph-cloud"></i><div>Autodesk Construction Cloud<small>CDE</small></div></div>
+    </div>
+    <div class="sw-row rev">
+      <div class="chip"><i class="ph ph-flow-arrow"></i><div>Dynamo<small>Automation</small></div></div>
+      <div class="chip"><i class="ph ph-scan"></i><div>ReCap Pro<small>Point clouds</small></div></div>
+      <div class="chip"><i class="ph ph-calendar"></i><div>Synchro<small>4D sequencing</small></div></div>
+      <div class="chip"><i class="ph ph-check-square"></i><div>Solibri<small>Model checking</small></div></div>
+      <div class="chip"><i class="ph ph-sun"></i><div>Enscape<small>Visualisation</small></div></div>
+      <div class="chip"><i class="ph ph-file-code"></i><div>IFC / openBIM<small>Interoperability</small></div></div>
+      <div class="chip"><i class="ph ph-flow-arrow"></i><div>Dynamo<small>Automation</small></div></div>
+      <div class="chip"><i class="ph ph-scan"></i><div>ReCap Pro<small>Point clouds</small></div></div>
+      <div class="chip"><i class="ph ph-calendar"></i><div>Synchro<small>4D sequencing</small></div></div>
+      <div class="chip"><i class="ph ph-check-square"></i><div>Solibri<small>Model checking</small></div></div>
+      <div class="chip"><i class="ph ph-sun"></i><div>Enscape<small>Visualisation</small></div></div>
+      <div class="chip"><i class="ph ph-file-code"></i><div>IFC / openBIM<small>Interoperability</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 METHODOLOGY -->
+<section style="background:var(--sand-2)">
+  <div class="w">
+    <span class="eyebrow mono" data-r="up">Delivery methodology</span>
+    <h2 class="split-txt" data-split>How a model moves from <i>brief</i> to <i>handover.</i></h2>
+    <div class="meth" id="meth">
+      <div class="meth-line"><span></span></div>
+      <div class="ms"><div class="ic2"><i class="ph ph-file-search"></i></div><h3>Brief &amp; BEP review</h3><p>We read your EIR, BEP and drawings, then confirm the scope in writing.</p></div>
+      <div class="ms"><div class="ic2"><i class="ph ph-users-three"></i></div><h3>Team mobilisation</h3><p>The right discipline leads, onsite or remote, set up in your CDE.</p></div>
+      <div class="ms"><div class="ic2"><i class="ph ph-cube"></i></div><h3>Model &amp; coordinate</h3><p>Weekly model drops, clash runs and coordination meetings.</p></div>
+      <div class="ms"><div class="ic2"><i class="ph ph-seal-check"></i></div><h3>QA &amp; audit</h3><p>Internal model checks against your standards before every issue.</p></div>
+      <div class="ms"><div class="ic2"><i class="ph ph-package"></i></div><h3>Report &amp; hand over</h3><p>Native files, clash logs, progress reports and handover data.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 GCC -->
+<section class="dark" id="gcc">
+  <div class="w gcc">
+    <div class="map" data-r="left">
+      <svg viewBox="0 0 500 410" id="gccmap">
+        <defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="rgba(255,255,255,.12)"/></pattern></defs>
+        <!-- simplified Arabian peninsula outline -->
+        <path d="M60 40 L200 30 L250 70 L300 110 L335 150 L360 170 L395 175 L430 195 L470 230 L455 270 L410 300 L360 330 L300 360 L230 385 L180 370 L140 320 L110 260 L80 190 L55 120 Z" fill="url(#dots)" stroke="rgba(201,162,90,.35)" stroke-width="1"/>
+        <g id="pins"></g>
+        <g id="links" stroke="rgba(201,162,90,.35)" stroke-dasharray="3 4" fill="none"></g>
+      </svg>
+      <div class="map-tip"><span id="tip-name">Dubai · HQ</span><strong id="tip-data">--:-- · --°C</strong></div>
+    </div>
+    <div>
+      <span class="eyebrow mono" data-r="up">GCC coverage</span>
+      <h2 class="split-txt" data-split>Based in Dubai. <i>Working</i> across the Gulf.</h2>
+      <p data-r="up" style="margin-top:16px">The UAE is our home market. We support projects in Saudi Arabia and Qatar, followed by Bahrain, Oman and Kuwait, through onsite mobilisation and remote delivery. Live local time and weather below.</p>
+      <div class="cities" id="cities"></div>
+      <p class="mono" style="margin-top:18px;color:rgba(255,255,255,.35);font-size:.66rem">Market coverage, not branch offices. Weather data: Open-Meteo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 TESTIMONIALS -->
+<section>
+  <div class="w tst">
+    <div>
+      <span class="eyebrow mono" data-r="up">Client testimonials</span>
+      <h2 class="split-txt" data-split>In their <i>words.</i></h2>
+      <div class="tst-nav"><button id="tp" aria-label="Previous"><i class="ph ph-arrow-left"></i></button><button id="tn" aria-label="Next"><i class="ph ph-arrow-right"></i></button></div>
+      <div class="dots" id="dots"><span class="on"></span><span></span><span></span></div>
+    </div>
+    <div class="tst-card" data-r="right">
+      <i class="ph-fill ph-quotes"></i>
+      <div class="tq on"><blockquote>“We needed two MEP BIM engineers on site within a fortnight. AEC7D had CVs to us in three days, and both engineers were in our coordination meetings the week after.”</blockquote><div class="who"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt=""><div><b>BIM Manager</b><br><small>Main contractor, Dubai</small></div></div></div>
+      <div class="tq"><blockquote>“They took over our shop drawing backlog without asking us to change our templates. Submittals started going back approved first time.”</blockquote><div class="who"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80" alt=""><div><b>Technical Manager</b><br><small>MEP contractor, Abu Dhabi</small></div></div></div>
+      <div class="tq"><blockquote>“Clear scope, weekly drops, honest reporting. It's rare to find a BIM partner that flags a problem before you do.”</blockquote><div class="who"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80" alt=""><div><b>Design Director</b><br><small>Engineering consultant, Riyadh</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 INSIGHTS -->
+<section id="insights" style="padding-top:0">
+  <div class="w">
+    <div class="svc-top" style="margin-bottom:0">
+      <div><span class="eyebrow mono" data-r="up">Insights &amp; resources</span><h2 class="split-txt" data-split>Notes from the <i>model.</i></h2></div>
+      <a href="#" class="btn btn-navy" data-r="up">All insights <i class="ph ph-arrow-right"></i></a>
+    </div>
+    <div class="ins-grid">
+      <a href="#" class="post" data-r="up"><div class="pi"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80" alt="Plans on desk" loading="lazy"></div><span class="mono">Guide · 8 min</span><h3>Onsite vs remote BIM staffing: choosing the right model for a GCC project</h3></a>
+      <a href="#" class="post" data-r="up"><div class="pi"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Engineer with tablet" loading="lazy"></div><span class="mono">ISO 19650 · 6 min</span><h3>What a good BIM execution plan actually contains</h3></a>
+      <a href="#" class="post" data-r="up"><div class="pi"><img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=800&q=80" alt="Building construction" loading="lazy"></div><span class="mono">Coordination · 5 min</span><h3>Five MEP clashes we see on almost every Dubai tower</h3></a>
+    </div>
+  </div>
+</section>
+
+<!-- 15 PROPOSAL -->
+<section class="prop" id="proposal">
+  <div class="w prop-grid">
+    <div>
+      <span class="eyebrow mono" data-r="up">Request proposal</span>
+      <h2 class="split-txt" data-split>Tell us what you're <i>building.</i></h2>
+      <p data-r="up" style="color:rgba(255,255,255,.65);margin-top:20px;max-width:460px">Send us your drawings or a resource requirement. We usually reply within one working day with a scope, a team and a price.</p>
+      <div class="contacts" data-r="up">
+        <a href="https://wa.me/" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i><div><b>WhatsApp Business</b><br><small style="opacity:.6">Fastest for resource requests</small></div></a>
+        <a href="mailto:info@aec7d.com"><i class="ph ph-envelope-simple"></i><div><b>info@aec7d.com</b><br><small style="opacity:.6">Proposals &amp; tenders</small></div></a>
+        <a href="#"><i class="ph ph-file-pdf"></i><div><b>Download company profile</b><br><small style="opacity:.6">PDF for tender submissions</small></div></a>
+      </div>
+    </div>
+    <div class="form" data-r="right">
+      <div class="tabs"><button class="on" data-t="p">Request BIM Proposal</button><button data-t="h">Hire BIM Engineers</button></div>
+      <form class="fpane on" id="fp" onsubmit="return sent(this)">
+        <div class="fg">
+          <div class="f"><label>Company</label><input required></div>
+          <div class="f"><label>Contact name</label><input required></div>
+          <div class="f"><label>Work email</label><input type="email" required></div>
+          <div class="f"><label>Project country</label><select class="country"></select></div>
+          <div class="f"><label>Service</label><select><option>BIM Coordination</option><option>Architectural BIM</option><option>Structural BIM</option><option>MEP BIM</option><option>Infrastructure BIM</option><option>Shop Drawings</option><option>Scan-to-BIM</option><option>BIM Management</option><option>4D / 5D BIM</option></select></div>
+          <div class="f"><label>Target start</label><input type="date"></div>
+          <div class="f full"><label>Project brief</label><textarea rows="3" placeholder="Project type, size, LOD, deadline…"></textarea></div>
+          <div class="f full"><label class="file" for="up1"><i class="ph ph-upload-simple"></i> Upload drawings or scope (PDF, DWG, RVT)</label><input type="file" id="up1" hidden></div>
+          <button class="btn btn-gold full" style="justify-content:center;border:0">Send proposal request <i class="ph ph-paper-plane-tilt"></i></button>
+        </div>
+      </form>
+      <form class="fpane" id="fh" onsubmit="return sent(this)">
+        <div class="fg">
+          <div class="f"><label>Company</label><input required></div>
+          <div class="f"><label>Contact name</label><input required></div>
+          <div class="f"><label>Work email</label><input type="email" required></div>
+          <div class="f"><label>Project location</label><select class="country"></select></div>
+          <div class="f"><label>Required position</label><select><option>BIM Manager</option><option>BIM Coordinator</option><option>BIM Architect</option><option>Structural BIM Engineer</option><option>MEP BIM Engineer</option><option>Infrastructure BIM Engineer</option><option>BIM Modeler</option><option>Revit Technician</option><option>Civil 3D Modeler</option><option>CAD Draftsman</option><option>Rebar Detailer</option></select></div>
+          <div class="f"><label>No. of resources</label><input type="number" min="1" value="1"></div>
+          <div class="f"><label>Minimum experience</label><select><option>2–4 years</option><option>5–8 years</option><option>8+ years</option></select></div>
+          <div class="f"><label>Onsite / remote</label><select><option>Onsite</option><option>Remote</option><option>Hybrid</option></select></div>
+          <div class="f"><label>Mobilisation date</label><input type="date"></div>
+          <div class="f"><label>Duration</label><input placeholder="e.g. 6 months"></div>
+          <div class="f full"><label>Software skills / GCC experience</label><input placeholder="Revit, Navisworks, GCC project experience…"></div>
+          <div class="f full"><label class="file" for="up2"><i class="ph ph-upload-simple"></i> Upload job description</label><input type="file" id="up2" hidden></div>
+          <button class="btn btn-gold full" style="justify-content:center;border:0">Request BIM resources <i class="ph ph-paper-plane-tilt"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">
+    <div class="ft">
+      <div><a href="#" class="logo" style="color:#fff"><span class="logo-mark">7D</span><span>AEC7D<small>BIM · DIGITAL ENGINEERING</small></span></a><p style="margin-top:18px;max-width:300px">Your Dubai-based BIM staffing, engineering services and project delivery partner across the GCC.</p></div>
+      <div><h5>BIM Services</h5><ul><li><a href="#">BIM Coordination</a></li><li><a href="#">MEP BIM</a></li><li><a href="#">Structural BIM</a></li><li><a href="#">Shop Drawings</a></li><li><a href="#">Scan-to-BIM</a></li></ul></div>
+      <div><h5>BIM Staffing</h5><ul><li><a href="#">Hire BIM Engineers</a></li><li><a href="#">Onsite Staffing</a></li><li><a href="#">Remote Teams</a></li><li><a href="#">Team Augmentation</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#">About AEC7D</a></li><li><a href="#">Projects</a></li><li><a href="#">Insights</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div><h5>GCC</h5><ul><li><a href="#">BIM Services Dubai</a></li><li><a href="#">BIM Services Abu Dhabi</a></li><li><a href="#">BIM Services Saudi Arabia</a></li><li><a href="#">BIM Services Qatar</a></li></ul></div>
+    </div>
+    <div class="big">Engineering Precision.</div>
+    <div class="fb"><span>© <span id="yr"></span> AEC7D. Dubai, UAE.</span><span>Engineering Precision. Digital Excellence.</span><span><a href="#"><i class="ph ph-linkedin-logo"></i></a> &nbsp; <a href="#"><i class="ph ph-instagram-logo"></i></a> &nbsp; <a href="#"><i class="ph ph-youtube-logo"></i></a></span></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/" class="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+
+<!-- ============ 3D FEDERATED BIM MODEL ============ -->
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const cv=document.getElementById('bim3d');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x0b2236,40,95);
+const C=new THREE.PerspectiveCamera(36,1,.1,300);C.position.set(34,22,38);
+const ctl=new OrbitControls(C,cv);ctl.enableZoom=false;ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=.6;ctl.target.set(0,9,0);
+S.add(new THREE.AmbientLight(0xffffff,.55));
+const dl=new THREE.DirectionalLight(0xffe2b0,1.4);dl.position.set(20,40,15);S.add(dl);
+const root=new THREE.Group();S.add(root);
+const L={arch:new THREE.Group(),str:new THREE.Group(),mep:new THREE.Group(),clash:new THREE.Group()};
+Object.values(L).forEach(g=>root.add(g));
+const glass=new THREE.MeshPhysicalMaterial({color:0x9cc6d6,transparent:true,opacity:.14,roughness:.1,metalness:.1,side:THREE.DoubleSide,depthWrite:false});
+const edge=new THREE.LineBasicMaterial({color:0x9cc6d6,transparent:true,opacity:.45});
+const steel=new THREE.MeshStandardMaterial({color:0xc9a25a,metalness:.6,roughness:.35});
+const hvac=new THREE.MeshStandardMaterial({color:0x4fc3a1,metalness:.3,roughness:.4});
+const pipe=new THREE.MeshStandardMaterial({color:0x5aa9e6,metalness:.4,roughness:.3});
+const fire=new THREE.MeshStandardMaterial({color:0xe05a47,metalness:.3,roughness:.4});
+const FL=14,H=1.3,W=10,D=8;
+// architecture: glass skin + edges per floor (with twist)
+for(let i=0;i<FL;i++){
+  const tw=i*.03,y=i*H+H/2;
+  const g=new THREE.BoxGeometry(W,H*.96,D);
+  const m=new THREE.Mesh(g,glass);m.position.y=y;m.rotation.y=tw;L.arch.add(m);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),edge);e.position.y=y;e.rotation.y=tw;L.arch.add(e);
+}
+// structure: columns + slabs
+for(let i=0;i<=FL;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(W*.98,.12,D*.98),steel);s.position.y=i*H;s.rotation.y=i*.03;L.str.add(s)}
+[[-4.5,-3.5],[4.5,-3.5],[-4.5,3.5],[4.5,3.5],[0,-3.5],[0,3.5]].forEach(([x,z])=>{
+  for(let i=0;i<FL;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(.32,H,.32),steel);const a=i*.03+.015;c.position.set(x*Math.cos(a)+z*Math.sin(a),i*H+H/2,-x*Math.sin(a)+z*Math.cos(a));c.rotation.y=a;L.str.add(c)}
+});
+// MEP: risers + ducts per floor
+[[-2,-1.6,pipe],[-1.4,-1.6,fire],[2.6,1.8,hvac]].forEach(([x,z,m])=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(m===hvac?.35:.14,m===hvac?.35:.14,FL*H,12),m);r.position.set(x,FL*H/2,z);L.mep.add(r)});
+for(let i=0;i<FL;i++){
+  const d=new THREE.Mesh(new THREE.BoxGeometry(7.5,.28,.5),hvac);d.position.set(0,i*H+H-.32,.6);L.mep.add(d);
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,6,8),pipe);p.rotation.z=Math.PI/2;p.position.set(.5,i*H+H-.55,-1.2);L.mep.add(p);
+}
+// clash markers where duct hits columns
+const clashes=[];
+for(let i=2;i<FL;i+=3){
+  const s=new THREE.Mesh(new THREE.SphereGeometry(.38,16,16),new THREE.MeshBasicMaterial({color:0xff5a3c,transparent:true,opacity:.85}));
+  s.position.set(i%2?-3.7:3.7,i*H+H-.32,.6);L.clash.add(s);clashes.push(s);
+}
+// site ground
+const grid=new THREE.GridHelper(120,60,0x1f4e6f,0x123047);S.add(grid);
+const site=new THREE.Mesh(new THREE.CircleGeometry(16,64),new THREE.MeshBasicMaterial({color:0x0f2c45,transparent:true,opacity:.7}));site.rotation.x=-Math.PI/2;site.position.y=.01;S.add(site);
+// survey points cloud
+const N=900,pp=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*6.28,r=14+Math.random()*30;pp[i*3]=Math.cos(a)*r;pp[i*3+1]=Math.random()*30;pp[i*3+2]=Math.sin(a)*r}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xc9a25a,size:.09,transparent:true,opacity:.5}));S.add(pts);
+// layer toggles
+document.querySelectorAll('[data-layer]').forEach(t=>t.addEventListener('change',()=>{L[t.dataset.layer].visible=t.checked;updClash()}));
+const cn=document.getElementById('clashN');
+function updClash(){const n=(L.mep.visible&&L.str.visible)?clashes.length*3+Math.floor(performance.now()/4000)%4:0;L.clash.visible=n>0;cn.textContent=n}
+setInterval(updClash,1000);updClash();
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();root.position.x=w>1100?9:0;ctl.target.x=w>1100?4:0}
+addEventListener('resize',size);size();
+// build-up intro + scroll explode
+const t0=performance.now();
+function frame(){
+  const t=(performance.now()-t0)/1000, sc=Math.min(1,scrollY/innerHeight);
+  const build=Math.min(1,t/2.6);
+  L.arch.children.forEach((m,i)=>{const k=Math.max(0,Math.min(1,build*FL*1.3-Math.floor(i/2)*.9));m.scale.set(1,k||.001,1)});
+  // exploded view on scroll
+  L.arch.position.y=sc*10; L.mep.position.x=sc*-12; L.str.position.y=0; L.clash.position.x=sc*-12;
+  L.arch.children.forEach(m=>m.material.opacity!==undefined);
+  clashes.forEach((c,i)=>{const s=1+Math.sin(t*4+i)*.25;c.scale.set(s,s,s)});
+  pts.rotation.y=t*.02;
+  ctl.update();R.render(S,C);requestAnimationFrame(frame);
+}
+frame();
+</script>
+
+<!-- ============ UI, SCROLL & LIVE DATA ============ -->
+<script>
+// loader
+addEventListener('load',()=>setTimeout(()=>loader.classList.add('done'),900));
+setTimeout(()=>loader.classList.add('done'),3000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// split headline words
+document.querySelectorAll('[data-split]').forEach(el=>{
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach((w,i)=>{if(!w.trim()){f.append(w);return}
+      const o=document.createElement('span');o.className='wd';const s=document.createElement('span');s.textContent=w;o.append(s);f.append(o)});c.replaceWith(f)}
+    else if(c.nodeType===1)walk(c)})};
+  walk(el);el.querySelectorAll('.wd>span').forEach((s,i)=>s.style.transitionDelay=i*55+'ms');
+});
+
+// reveal observer with stagger
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-r],[data-split],#meth').forEach(el=>io.observe(el));
+document.querySelectorAll('.svc-grid,.ind-grid,.pf-grid,.ins-grid,.why-list').forEach(g=>[...g.children].forEach((c,i)=>c.style.transitionDelay=(i%4)*90+'ms'));
+
+// progress + cursor glow
+const prog=document.getElementById('prog'),cur=document.getElementById('cursor');
+addEventListener('scroll',()=>{prog.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%';horiz()},{passive:true});
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+
+// 3D tilt + spotlight
+document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+    c.style.transform=`perspective(1000px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg) translateZ(6px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+// horizontal disciplines scroll
+const disc=document.getElementById('disc'),track=document.getElementById('track'),bar=document.getElementById('disc-bar'),dn=document.getElementById('disc-n');
+function horiz(){const r=disc.getBoundingClientRect(),total=disc.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
+  const max=track.scrollWidth-innerWidth+64;track.style.transform=`translateX(${-p*max}px)`;bar.style.width=p*100+'%';
+  dn.textContent=String(Math.min(4,Math.floor(p*4)+1)).padStart(2,'0')+' / 04';
+  track.querySelectorAll('img').forEach(im=>im.style.transform=`scale(1.1) translateX(${(p-.5)*-40}px)`)}
+horiz();addEventListener('resize',horiz);
+
+// portfolio filter
+document.querySelectorAll('.pf-filter button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.pf-filter button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.pj').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.c!==b.dataset.f))});
+
+// testimonials
+const tqs=[...document.querySelectorAll('.tq')],dts=[...document.querySelectorAll('#dots span')];let ti=0;
+function showT(n){ti=(n+tqs.length)%tqs.length;tqs.forEach((q,i)=>q.classList.toggle('on',i===ti));dts.forEach((d,i)=>d.classList.toggle('on',i===ti))}
+tp.onclick=()=>showT(ti-1);tn.onclick=()=>showT(ti+1);setInterval(()=>showT(ti+1),7000);
+
+// form tabs (+ nav CTAs pick tab)
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));fp.classList.toggle('on',t==='p');fh.classList.toggle('on',t==='h')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>tab(a.dataset.tab)));
+document.querySelectorAll('.country').forEach(s=>s.innerHTML=['UAE','Saudi Arabia','Qatar','Bahrain','Oman','Kuwait','Other'].map(c=>`<option>${c}</option>`).join(''));
+document.querySelectorAll('input[type=file]').forEach(f=>f.onchange=()=>{f.previousElementSibling.innerHTML='<i class="ph ph-check-circle"></i> '+f.files[0].name});
+function sent(f){f.innerHTML='<div style="text-align:center;padding:40px 0"><i class="ph ph-check-circle" style="font-size:3rem;color:var(--gold)"></i><h3 style="margin:14px 0 6px">Thank you. Request received.</h3><p>Our Dubai team will reply within one working day.</p></div>';return false}
+
+// ===== REAL-TIME: GCC clocks + live weather (Open-Meteo, no key) =====
+const CITIES=[
+ {n:'Dubai',c:'UAE',tz:'Asia/Dubai',lat:25.2048,lon:55.2708,x:372,y:200,p:'HQ'},
+ {n:'Abu Dhabi',c:'UAE',tz:'Asia/Dubai',lat:24.4539,lon:54.3773,x:350,y:215,p:'Primary'},
+ {n:'Riyadh',c:'Saudi Arabia',tz:'Asia/Riyadh',lat:24.7136,lon:46.6753,x:225,y:210,p:'Priority'},
+ {n:'Doha',c:'Qatar',tz:'Asia/Qatar',lat:25.2854,lon:51.531,x:315,y:185,p:'Priority'},
+ {n:'Manama',c:'Bahrain',tz:'Asia/Bahrain',lat:26.2285,lon:50.586,x:298,y:162,p:'Expansion'},
+ {n:'Muscat',c:'Oman',tz:'Asia/Muscat',lat:23.588,lon:58.3829,x:435,y:232,p:'Expansion'},
+ {n:'Kuwait City',c:'Kuwait',tz:'Asia/Kuwait',lat:29.3759,lon:47.9774,x:255,y:95,p:'Expansion'}];
+const wx={};
+const cityBox=document.getElementById('cities'),pins=document.getElementById('pins'),links=document.getElementById('links');
+CITIES.forEach((c,i)=>{
+  cityBox.insertAdjacentHTML('beforeend',`<div class="city${i?'':' act'}" data-i="${i}"><div class="city-h"><b>${c.n}</b><span class="pri mono">${c.p}</span></div><div class="data"><span id="ct${i}">--:--</span><span id="cw${i}">--°C</span></div></div>`);
+  const hq=CITIES[0];
+  if(i)links.insertAdjacentHTML('beforeend',`<path d="M${hq.x} ${hq.y} Q ${(hq.x+c.x)/2} ${Math.min(hq.y,c.y)-40} ${c.x} ${c.y}"/>`);
+  pins.insertAdjacentHTML('beforeend',`<g class="pin" data-i="${i}"><circle class="ring" cx="${c.x}" cy="${c.y}" r="${i?6:9}" fill="none" stroke="#c9a25a"/><circle cx="${c.x}" cy="${c.y}" r="${i?4:6}" fill="${i?'#c9a25a':'#e4c588'}"/><text x="${c.x+9}" y="${c.y-8}" fill="rgba(255,255,255,.75)" font-size="11" font-family="Manrope">${c.n}</text></g>`);
+});
+let sel=0;
+function pick(i){sel=i;document.querySelectorAll('.city').forEach(e=>e.classList.toggle('act',+e.dataset.i===i));tipUpd()}
+document.querySelectorAll('.city,.pin').forEach(e=>e.addEventListener('mouseenter',()=>pick(+e.dataset.i)));
+const tf=tz=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:tz}).format(new Date());
+function tipUpd(){const c=CITIES[sel];document.getElementById('tip-name').textContent=c.n+' · '+c.c+(sel?'':' · HQ');
+  document.getElementById('tip-data').textContent=tf(c.tz)+' · '+(wx[sel]?wx[sel].t+'°C':'--°C')}
+function clocks(){CITIES.forEach((c,i)=>document.getElementById('ct'+i).textContent=tf(c.tz));
+  const d=tf('Asia/Dubai');document.getElementById('tb-time').textContent=d;document.getElementById('desk-time').textContent=d;tipUpd()}
+clocks();setInterval(clocks,10000);
+function loadWx(){
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat)+'&longitude='+CITIES.map(c=>c.lon)+'&current=temperature_2m,wind_speed_10m')
+  .then(r=>r.json()).then(a=>{(Array.isArray(a)?a:[a]).forEach((d,i)=>{wx[i]={t:Math.round(d.current.temperature_2m),w:Math.round(d.current.wind_speed_10m)};document.getElementById('cw'+i).textContent=wx[i].t+'°C'});
+    document.getElementById('tb-wx').textContent=wx[0].t+'°C · wind '+wx[0].w+' km/h';tipUpd()})
+  .catch(()=>{document.getElementById('tb-wx').textContent='weather offline'})}
+loadWx();setInterval(loadWx,600000);
+</script>
+</body>
+</html>
