@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIM Ally | BIM Staffing, Outsourcing &amp; BIM Services Dubai</title>
+<meta name="description" content="Dubai-based BIM staffing and outsourcing partner offering onsite and remote BIM engineers, dedicated BIM teams, modeling, coordination and project delivery across the UAE and GCC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"BIM Ally","url":"https://bim-ally.com","areaServed":["AE","SA","QA","BH","OM","KW"],"address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"description":"BIM staffing, dedicated BIM teams and BIM project delivery across the UAE and GCC."}
+</script>
+<style>
+:root{
+  --ink:#0f1c26; --ink-2:#1b2c39; --sand:#f4efe6; --sand-2:#e9e1d3; --paper:#fbf8f2;
+  --clay:#e0562b; --clay-d:#b8401c; --blue:#2f7fb8; --line:#cfc5b4; --muted:#5d6872;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter-spacing:-.02em}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.mono{font-family:"JetBrains Mono",monospace}
+.hand{font-family:"Caveat",cursive;color:var(--clay);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.4rem;border-radius:999px;font-weight:600;font-size:.98rem;transition:transform .25s,background .25s,box-shadow .25s;cursor:pointer;border:0}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--clay);color:#fff;box-shadow:0 8px 24px -10px var(--clay)}
+.btn-primary:hover{background:var(--clay-d);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid currentColor;background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(251,248,242,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.35rem;letter-spacing:-.03em}
+.logo-mark{width:36px;height:36px}
+.nav-links{display:flex;gap:1.8rem;font-size:.94rem;font-weight:500}
+.nav-links a{position:relative;opacity:.85}
+.nav-links a:hover{opacity:1}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--clay);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav:not(.scrolled){color:#fff}
+.nav .btn{padding:.65rem 1.1rem;font-size:.9rem}
+.burger{display:none;background:none;border:0;color:inherit}
+
+/* ---------- LIVE BAR ---------- */
+.livebar{background:var(--ink);color:#c9d3da;font-size:.78rem;overflow:hidden;white-space:nowrap;border-bottom:1px solid #22333f}
+.livebar-track{display:inline-flex;gap:2.6rem;padding:.55rem 0;animation:tick 48s linear infinite}
+.livebar span b{color:#fff;font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc84;margin-right:.45rem;box-shadow:0 0 0 0 #3ddc84;animation:pulse 2s infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;background:var(--ink);color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.hero-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=2000&q=70") center/cover;opacity:.22;filter:grayscale(.3)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 50%,#000 30%,transparent 75%)}
+.hero-inner{position:relative;flex:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem;padding-top:120px;padding-bottom:60px}
+.kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.85rem;color:#c9d3da;margin-bottom:1.4rem}
+.kicker i{width:28px;height:1px;background:var(--clay)}
+.hero h1{font-size:clamp(2.6rem,5.6vw,5rem);font-weight:800}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.35em}
+.hero p.lead{font-size:1.15rem;color:#cfd8de;max-width:34rem;margin:1.6rem 0 2.2rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+.hero-proof{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;font-size:.86rem;color:#aab7c0}
+.hero-proof span{display:flex;align-items:center;gap:.45rem}
+.hero-proof svg{width:16px;height:16px;color:var(--clay)}
+#tower{position:relative;height:min(640px,72vh)}
+#tower canvas{width:100%!important;height:100%!important}
+.tower-note{position:absolute;font-size:1.45rem;line-height:1.05;pointer-events:none}
+.tower-note.n1{top:8%;right:2%;transform:rotate(6deg)}
+.tower-note.n2{bottom:14%;left:0;transform:rotate(-5deg)}
+.tower-note svg{width:70px;height:40px;stroke:var(--clay);fill:none;stroke-width:2}
+.layer-toggle{position:absolute;bottom:0;right:0;display:flex;gap:.4rem;background:rgba(15,28,38,.7);border:1px solid #2a3d4b;border-radius:999px;padding:.3rem;backdrop-filter:blur(8px)}
+.layer-toggle button{background:none;border:0;color:#c9d3da;font:600 .76rem "JetBrains Mono";padding:.45rem .8rem;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:.4rem}
+.layer-toggle button i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.layer-toggle button.on{background:#fff;color:var(--ink)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:.72rem;letter-spacing:.2em;color:#8a99a4;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.scroll-cue b{width:1px;height:38px;background:linear-gradient(#8a99a4,transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- SUPPORT CHIPS ---------- */
+.support{padding:5.5rem 0 3rem}
+.support h2{font-size:clamp(1.8rem,3vw,2.5rem);max-width:20ch}
+.chips{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.chip{display:flex;align-items:center;gap:.55rem;padding:.85rem 1.2rem;border:1.5px solid var(--line);border-radius:999px;font-weight:500;background:#fff;transition:all .25s}
+.chip svg{width:18px;height:18px;color:var(--clay)}
+.chip:hover{border-color:var(--ink);background:var(--ink);color:#fff;transform:translateY(-3px) rotate(-1deg)}
+
+/* ---------- ABOUT ---------- */
+.about{padding:4rem 0 6rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-photos{position:relative;height:540px}
+.about-photos figure{position:absolute;overflow:hidden;border-radius:6px;box-shadow:0 30px 60px -30px rgba(15,28,38,.45)}
+.about-photos .p1{inset:0 22% 18% 0}
+.about-photos .p2{width:52%;height:52%;right:0;bottom:0;border:8px solid var(--paper);transform:rotate(2.5deg)}
+.about-photos img{width:100%;height:100%;object-fit:cover}
+.tape{position:absolute;width:110px;height:28px;background:rgba(240,215,160,.75);top:-12px;left:30%;transform:rotate(-4deg);z-index:2}
+.about-photos .stamp{position:absolute;left:-18px;bottom:8%;background:var(--clay);color:#fff;padding:1rem 1.2rem;border-radius:4px;transform:rotate(-3deg);font-family:"Bricolage Grotesque";font-weight:800;font-size:1.1rem;line-height:1.1;z-index:3}
+.about-photos .stamp small{display:block;font:500 .72rem "JetBrains Mono";opacity:.85;margin-top:.3rem}
+.eyebrowless{font-size:clamp(2rem,3.6vw,3.1rem);margin-bottom:1.4rem}
+.about p{color:var(--muted);font-size:1.06rem;margin-bottom:1rem}
+.signature{display:flex;align-items:center;gap:1rem;margin-top:2rem}
+.signature .hand{font-size:2rem;color:var(--ink)}
+.signature small{color:var(--muted);font-size:.85rem}
+
+/* ---------- 3 PATHS ---------- */
+.paths{background:var(--ink);color:#fff;padding:7rem 0;position:relative;overflow:hidden}
+.paths h2{font-size:clamp(2rem,4vw,3.4rem);max-width:16ch}
+.paths-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3.5rem}
+.paths-head p{color:#aab7c0;max-width:28rem}
+.path-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.path{position:relative;border-radius:var(--r);overflow:hidden;min-height:470px;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;isolation:isolate;transform-style:preserve-3d;transition:transform .2s}
+.path img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.path::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,38,.1) 20%,rgba(15,28,38,.95) 78%);z-index:-1}
+.path:hover img{transform:scale(1.07)}
+.path .num{font:600 .8rem "JetBrains Mono";color:var(--clay);margin-bottom:.6rem}
+.path h3{font-size:1.75rem;margin-bottom:.7rem}
+.path p{color:#c9d3da;font-size:.95rem;margin-bottom:1.3rem}
+.path ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.5rem}
+.path li{font-size:.75rem;border:1px solid rgba(255,255,255,.25);padding:.25rem .6rem;border-radius:999px}
+.path .go{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:#fff}
+.path .go svg{width:18px;transition:transform .3s}
+.path:hover .go svg{transform:translateX(5px)}
+.path.featured{outline:2px solid var(--clay);outline-offset:-2px}
+.path .flag{position:absolute;top:1.2rem;right:1.2rem;background:var(--clay);font-size:.72rem;font-weight:600;padding:.3rem .7rem;border-radius:999px}
+
+/* ---------- HIRE / ROLES ---------- */
+.hire{padding:7rem 0;background:var(--sand)}
+.hire-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
+.hire h2{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:1.2rem}
+.hire p{color:var(--muted);margin-bottom:1.6rem}
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:.2rem;border-top:1px solid var(--line)}
+.role{display:flex;justify-content:space-between;align-items:center;padding:1.05rem .3rem;border-bottom:1px solid var(--line);font-weight:500;cursor:default;transition:padding .25s,color .25s}
+.role:hover{padding-left:.9rem;color:var(--clay)}
+.role small{font:400 .72rem "JetBrains Mono";color:var(--muted)}
+.availability{margin-top:2rem;background:#fff;border-radius:var(--r);padding:1.4rem 1.6rem;border:1px solid var(--line);display:flex;gap:1.2rem;align-items:center}
+.availability svg{width:34px;height:34px;color:var(--clay);flex-shrink:0}
+.availability p{margin:0;font-size:.92rem}
+.mini-form{background:var(--ink);color:#fff;border-radius:18px;padding:2.2rem;position:relative}
+.mini-form h3{font-size:1.5rem;margin-bottom:.3rem}
+.mini-form > p{color:#aab7c0;font-size:.9rem;margin-bottom:1.5rem}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fgrid .full{grid-column:1/-1}
+label{display:block;font-size:.76rem;color:#aab7c0;margin-bottom:.35rem;font-weight:500}
+input,select,textarea{width:100%;background:#162733;border:1px solid #2a3d4b;color:#fff;border-radius:10px;padding:.8rem .9rem;font:inherit;font-size:.92rem;transition:border .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--clay)}
+.seg{display:flex;background:#162733;border:1px solid #2a3d4b;border-radius:10px;padding:.25rem}
+.seg button{flex:1;background:none;border:0;color:#aab7c0;padding:.6rem;border-radius:8px;font:600 .85rem "Inter Tight";cursor:pointer}
+.seg button.on{background:var(--clay);color:#fff}
+.range-row{display:flex;align-items:center;gap:1rem}
+.range-row output{font:600 1.3rem "JetBrains Mono";min-width:2.5ch;color:var(--clay)}
+input[type=range]{accent-color:var(--clay);padding:0;background:none;border:0}
+.mini-form .btn{width:100%;justify-content:center;margin-top:1.3rem}
+.form-note{position:absolute;top:-28px;right:20px;font-size:1.5rem;transform:rotate(4deg)}
+.consent{display:flex;gap:.5rem;align-items:flex-start;font-size:.76rem;color:#8a99a4;margin-top:.9rem}
+.consent input{width:auto;margin-top:.2rem}
+
+/* ---------- SERVICES ---------- */
+.services{padding:7rem 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:3.5rem}
+.sec-head h2{font-size:clamp(2rem,3.8vw,3.2rem)}
+.sec-head p{color:var(--muted)}
+.svc-list{border-top:1.5px solid var(--ink)}
+.svc{display:grid;grid-template-columns:80px 1.1fr 1.6fr 50px;align-items:center;gap:1.5rem;padding:1.7rem 0;border-bottom:1px solid var(--line);position:relative;cursor:pointer}
+.svc .n{font:600 .85rem "JetBrains Mono";color:var(--muted)}
+.svc h3{font-size:1.5rem;transition:transform .35s}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.svc .arr svg{width:18px}
+.svc:hover h3{transform:translateX(10px);color:var(--clay)}
+.svc:hover .arr{background:var(--clay);border-color:var(--clay);color:#fff;transform:rotate(-45deg)}
+.svc-preview{position:fixed;width:280px;height:190px;border-radius:10px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:scale(.8) rotate(-4deg);transition:opacity .25s,transform .25s;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.svc-preview.show{opacity:1;transform:scale(1) rotate(-3deg)}
+.svc-preview img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- ENGAGEMENT ---------- */
+.engage{padding:6rem 0 7rem;background:var(--paper)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
+.cmp{border-radius:18px;padding:2.4rem;border:1.5px solid var(--line);background:#fff;position:relative}
+.cmp.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cmp h3{font-size:1.8rem;margin-bottom:.4rem}
+.cmp .sub{color:var(--muted);margin-bottom:1.6rem}
+.cmp.dark .sub{color:#aab7c0}
+.cmp dl{display:grid;grid-template-columns:auto 1fr;gap:.9rem 1.4rem;font-size:.94rem}
+.cmp dt{font:600 .75rem "JetBrains Mono";text-transform:uppercase;color:var(--clay);padding-top:.2rem}
+.cmp .btn{margin-top:2rem}
+.models{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem}
+.model{background:var(--sand);border-radius:var(--r);padding:1.5rem;transition:transform .3s,background .3s}
+.model:hover{transform:translateY(-6px);background:var(--sand-2)}
+.model svg{width:28px;height:28px;color:var(--clay);margin-bottom:.9rem}
+.model h4{font-size:1.1rem;margin-bottom:.35rem}
+.model p{font-size:.86rem;color:var(--muted)}
+
+/* ---------- WHY / PROCESS ---------- */
+.process{background:var(--ink);color:#fff;padding:7rem 0;overflow:hidden}
+.process h2{font-size:clamp(2rem,4vw,3.4rem);max-width:18ch;margin-bottom:1rem}
+.process > .wrap > p{color:#aab7c0;max-width:36rem}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:4rem}
+.steps-line{position:absolute;top:27px;left:5%;right:5%;height:2px;background:#2a3d4b}
+.steps-line b{position:absolute;inset:0;background:var(--clay);transform-origin:left;transform:scaleX(0)}
+.step{position:relative}
+.step .circle{width:56px;height:56px;border-radius:50%;background:var(--ink-2);border:2px solid #2a3d4b;display:grid;place-items:center;margin-bottom:1.3rem;position:relative;z-index:1;transition:all .4s}
+.step.lit .circle{background:var(--clay);border-color:var(--clay)}
+.step .circle svg{width:22px}
+.step h4{font-size:1.15rem;margin-bottom:.4rem}
+.step p{font-size:.88rem;color:#aab7c0}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#2a3d4b;margin-top:5rem;border-radius:var(--r);overflow:hidden}
+.why div{background:var(--ink);padding:2rem}
+.why svg{width:26px;color:var(--clay);margin-bottom:1rem}
+.why h4{font-size:1.15rem;margin-bottom:.4rem}
+.why p{font-size:.9rem;color:#aab7c0}
+
+/* ---------- INDUSTRIES ---------- */
+.industries{padding:7rem 0 5rem;overflow:hidden}
+.ind-track{display:flex;gap:1.2rem;margin-top:3rem;width:max-content}
+.ind{width:330px;flex-shrink:0;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.ind .img{height:220px;overflow:hidden}
+.ind img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.ind:hover img{transform:scale(1.08)}
+.ind div.t{padding:1.2rem 1.3rem 1.4rem}
+.ind h4{font-size:1.2rem;margin-bottom:.25rem}
+.ind p{font-size:.86rem;color:var(--muted)}
+
+/* ---------- SOFTWARE ---------- */
+.software{padding:5rem 0;background:var(--sand)}
+.sw-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:2.5rem}
+.sw{background:var(--sand);padding:1.6rem 1.2rem;transition:background .3s}
+.sw:hover{background:#fff}
+.sw b{display:block;font-family:"Bricolage Grotesque";font-size:1.15rem;margin-bottom:.2rem}
+.sw span{font:400 .74rem "JetBrains Mono";color:var(--muted)}
+
+/* ---------- LIVE GCC PANEL ---------- */
+.gcc{padding:7rem 0;background:var(--paper)}
+.gcc-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center}
+.gcc h2{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:1rem}
+.gcc p{color:var(--muted)}
+.city-board{background:var(--ink);color:#fff;border-radius:18px;padding:1.6rem;font-family:"JetBrains Mono"}
+.city-board header{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:#8a99a4;padding-bottom:1rem;border-bottom:1px solid #2a3d4b;margin-bottom:.4rem}
+.city{display:grid;grid-template-columns:1.3fr .9fr .9fr 1.2fr;padding:.85rem 0;border-bottom:1px dashed #22333f;font-size:.88rem;align-items:center}
+.city:last-child{border:0}
+.city .nm{font-family:"Inter Tight";font-weight:600;font-size:.98rem}
+.city .nm small{display:block;font:400 .7rem "JetBrains Mono";color:#8a99a4}
+.city .tm{color:#fff;font-weight:600}
+.city .wx{color:#c9d3da}
+.status{font-size:.72rem;padding:.25rem .55rem;border-radius:999px;justify-self:start}
+.status.open{background:rgba(61,220,132,.14);color:#3ddc84}
+.status.closed{background:rgba(255,255,255,.07);color:#8a99a4}
+.status.ban{background:rgba(224,86,43,.18);color:#ff8a65}
+.board-foot{font-size:.7rem;color:#6b7b86;margin-top:1rem;line-height:1.5}
+
+/* ---------- TESTIMONIAL ---------- */
+.testi{padding:7rem 0;background:var(--sand);position:relative}
+.quote-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}
+.quote-photo{border-radius:6px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 30px 60px -30px rgba(15,28,38,.5);border:10px solid #fff;border-bottom-width:50px;position:relative}
+.quote-photo .hand{position:absolute;bottom:-44px;left:14px;font-size:1.4rem;color:var(--ink)}
+blockquote{font-family:"Bricolage Grotesque";font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.25;letter-spacing:-.015em}
+blockquote::before{content:"\201C";display:block;font-size:5rem;line-height:.6;color:var(--clay)}
+.cite{margin-top:1.6rem;color:var(--muted)}
+.cite b{color:var(--ink)}
+.sample{display:inline-block;font:600 .68rem "JetBrains Mono";border:1px dashed var(--muted);padding:.15rem .45rem;border-radius:4px;margin-left:.5rem;color:var(--muted)}
+
+/* ---------- FAQ ---------- */
+.faq{padding:7rem 0}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}
+.faq h2{font-size:clamp(2rem,3.6vw,3rem)}
+details{border-bottom:1px solid var(--line);padding:1.4rem 0}
+summary{list-style:none;display:flex;justify-content:space-between;gap:1rem;font-weight:600;font-size:1.1rem;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary span{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex-shrink:0;transition:transform .3s,background .3s}
+details[open] summary span{transform:rotate(45deg);background:var(--clay);border-color:var(--clay);color:#fff}
+details p{color:var(--muted);margin-top:.8rem;max-width:58ch}
+
+/* ---------- CTA + FOOTER ---------- */
+.cta{padding:0 0 6rem}
+.cta-box{position:relative;background:var(--clay);color:#fff;border-radius:24px;padding:5rem 4rem;overflow:hidden}
+.cta-box h2{font-size:clamp(2.2rem,5vw,4.2rem);max-width:15ch;position:relative}
+.cta-box p{max-width:34rem;margin:1.2rem 0 2.2rem;opacity:.92;position:relative}
+.cta-box .btn-primary{background:var(--ink);box-shadow:none}
+.cta-box .btn-ghost{color:#fff}
+.cta-lines{position:absolute;right:-60px;top:-40px;width:520px;opacity:.22}
+footer{background:var(--ink);color:#aab7c0;padding:5rem 0 2rem;font-size:.92rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:3rem;padding-bottom:3rem;border-bottom:1px solid #22333f}
+footer h5{color:#fff;font:600 .8rem "JetBrains Mono";text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.1rem}
+footer ul{list-style:none;display:grid;gap:.55rem}
+footer a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;padding-top:1.6rem;font-size:.8rem;flex-wrap:wrap;gap:1rem}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.7);transition:transform .25s}
+.wa:hover{transform:scale(1.08) rotate(-6deg)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px)}
+
+@media (max-width:980px){
+  .nav-links,.nav .btn{display:none}.burger{display:block}
+  .hero-inner,.about-grid,.hire-grid,.sec-head,.compare,.gcc-grid,.quote-wrap,.faq-grid{grid-template-columns:1fr}
+  #tower{height:420px}
+  .path-cards,.why{grid-template-columns:1fr}
+  .models{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:2rem}.steps-line{display:none}
+  .svc{grid-template-columns:50px 1fr 44px}.svc p{display:none}
+  .sw-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cta-box{padding:3rem 1.6rem}
+  .about-photos{height:420px}
+  .city{grid-template-columns:1.2fr .8fr 1fr;}.city .wx{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="BIM Ally home">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <path d="M6 30 20 8l14 22" stroke="#e0562b" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M12 30h16M15 24h10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      BIM&nbsp;Ally
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">BIM Services</a>
+      <a href="#hire">BIM Staffing</a>
+      <a href="#delivery">Project Delivery</a>
+      <a href="#industries">Industries</a>
+      <a href="#faq">FAQs</a>
+    </div>
+    <a href="#hire" class="btn btn-primary">Hire BIM Professionals <i data-lucide="arrow-up-right"></i></a>
+    <button class="burger" aria-label="Menu"><i data-lucide="menu"></i></button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="kicker hero-in"><i></i> Dubai-based &nbsp;·&nbsp; Working across the UAE &amp; GCC</div>
+      <h1 class="hero-in">Your extended <span class="u">BIM team.<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path id="scribble" d="M4 20 C 60 6, 140 4, 296 14 M20 26 C 110 16, 200 16, 280 22" stroke="#e0562b" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span><br>Your projects, delivered.</h1>
+      <p class="lead hero-in">BIM engineers who join your team on site or remotely, and full BIM delivery when you'd rather hand the work over. Architecture, structure, MEP and infrastructure, for consultants, contractors and developers.</p>
+      <div class="hero-ctas hero-in">
+        <a href="#hire" class="btn btn-primary">Hire BIM Professionals <i data-lucide="users"></i></a>
+        <a href="#delivery" class="btn btn-ghost">Request a BIM Proposal <i data-lucide="file-text"></i></a>
+      </div>
+      <div class="hero-proof hero-in">
+        <span><i data-lucide="map-pin"></i> Dubai-based</span>
+        <span><i data-lucide="hard-hat"></i> Onsite &amp; remote teams</span>
+        <span><i data-lucide="globe-2"></i> GCC project support</span>
+      </div>
+    </div>
+    <div id="tower" aria-label="Interactive 3D model of a building assembling floor by floor">
+      <div class="tower-note n1 hand">drag to rotate<br><svg viewBox="0 0 70 40"><path d="M60 4 C 40 10, 20 20, 8 34 M8 34 l2-10 M8 34 l10-2"/></svg></div>
+      <div class="tower-note n2 hand">clashes found<br>before site does ↓</div>
+      <div class="layer-toggle" role="group" aria-label="Model disciplines">
+        <button class="on" data-layer="arch"><i style="background:#f4efe6"></i>ARCH</button>
+        <button class="on" data-layer="str"><i style="background:#e0562b"></i>STR</button>
+        <button class="on" data-layer="mep"><i style="background:#4fb3ff"></i>MEP</button>
+      </div>
+    </div>
+  </div>
+  <div class="livebar" aria-label="Live GCC conditions">
+    <div class="livebar-track" id="ticker"><span><span class="dot"></span>Loading live conditions across the GCC…</span></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">SCROLL<b></b></div>
+</header>
+
+<!-- ============ HOW CAN WE SUPPORT ============ -->
+<section class="support">
+  <div class="wrap">
+    <h2 class="rv">How can we support your project?</h2>
+    <div class="chips rv">
+      <a class="chip" href="#hire"><i data-lucide="user-plus"></i>Hire BIM Engineers</a>
+      <a class="chip" href="#delivery"><i data-lucide="package-check"></i>Outsource BIM Projects</a>
+      <a class="chip" href="#services"><i data-lucide="box"></i>BIM Modeling</a>
+      <a class="chip" href="#services"><i data-lucide="git-merge"></i>BIM Coordination</a>
+      <a class="chip" href="#services"><i data-lucide="ruler"></i>Shop Drawings</a>
+      <a class="chip" href="#services"><i data-lucide="scan-line"></i>Scan-to-BIM</a>
+      <a class="chip" href="#hire"><i data-lucide="users-round"></i>Dedicated BIM Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos rv">
+      <figure class="p1"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1100&q=75" alt="Engineer marking up architectural drawings" loading="lazy"></figure>
+      <figure class="p2"><span class="tape"></span><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=75" alt="Site team walking a construction slab" loading="lazy"></figure>
+      <div class="stamp">Office to site.<small>// same team, same model</small></div>
+    </div>
+    <div class="rv">
+      <h2 class="eyebrowless">We're the extra people your project needs, without you having to hire them.</h2>
+      <p>BIM Ally is a Dubai-based BIM services and engineering outsourcing company. We work with architects, engineering consultants, contractors and developers who need more BIM capacity than they have in-house, whether that's for one tender or a whole tower.</p>
+      <p>Sometimes that means one Revit technician at your desk next Sunday. Sometimes it's a coordination team running weekly clash sessions until handover. You pick how much you hand over, and we work to your standards.</p>
+      <div class="signature">
+        <span class="hand">— the BIM Ally team</span>
+        <small>Dubai, UAE</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THREE PATHS ============ -->
+<section class="paths" id="delivery">
+  <div class="wrap">
+    <div class="paths-head">
+      <h2 class="rv">Three ways to work with us.</h2>
+      <p class="rv">One trusted partner, three ways to engage. Start with one engineer and grow into a full team, or hand us a defined scope from day one.</p>
+    </div>
+    <div class="path-cards">
+      <a href="#services" class="path tilt rv">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=75" alt="Rebar and MEP works on a construction deck" loading="lazy">
+        <span class="num">01 / SERVICES</span>
+        <h3>BIM Services &amp; Engineering Support</h3>
+        <p>Modeling, coordination and documentation across every discipline, with your templates and LOD requirements.</p>
+        <ul><li>Arch</li><li>Structural</li><li>MEP</li><li>Infra</li><li>Scan-to-BIM</li></ul>
+        <span class="go">Explore services <i data-lucide="arrow-right"></i></span>
+      </a>
+      <a href="#hire" class="path featured tilt rv">
+        <span class="flag">Most requested</span>
+        <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=900&q=75" alt="Construction crew working on scaffolding" loading="lazy">
+        <span class="num">02 / STAFFING</span>
+        <h3>BIM Staffing &amp; Dedicated Teams</h3>
+        <p>Onsite or remote BIM professionals who work inside your team, on your schedule, using your tools.</p>
+        <ul><li>BIM Managers</li><li>Coordinators</li><li>Modelers</li><li>CAD</li></ul>
+        <span class="go">Hire BIM engineers <i data-lucide="arrow-right"></i></span>
+      </a>
+      <a href="#contact" class="path tilt rv">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=75" alt="Glass high-rise towers seen from below" loading="lazy">
+        <span class="num">03 / DELIVERY</span>
+        <h3>BIM Project Delivery &amp; Outsourcing</h3>
+        <p>We run the scope: milestones, QA and deliverables, managed by BIM Ally from kickoff to final model.</p>
+        <ul><li>End-to-end</li><li>Shop drawings</li><li>4D/5D</li><li>QA audits</li></ul>
+        <span class="go">Request a proposal <i data-lucide="arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIRE ============ -->
+<section class="hire" id="hire">
+  <div class="wrap hire-grid">
+    <div>
+      <h2 class="rv">Hire BIM professionals who already speak Revit, Navisworks and your site's language.</h2>
+      <p class="rv">Tell us the discipline, the software and when you need them. We'll shortlist screened, anonymized profiles you can review before anyone joins.</p>
+      <div class="roles rv">
+        <div class="role">BIM Manager <small>lead</small></div>
+        <div class="role">BIM Coordinator <small>clash</small></div>
+        <div class="role">BIM Architect <small>arch</small></div>
+        <div class="role">Structural BIM Engineer <small>str</small></div>
+        <div class="role">MEP BIM Engineer <small>mep</small></div>
+        <div class="role">Infrastructure BIM Engineer <small>civil</small></div>
+        <div class="role">Revit Technician <small>model</small></div>
+        <div class="role">Civil 3D Modeler <small>civil</small></div>
+        <div class="role">CAD Draftsman <small>docs</small></div>
+        <div class="role">Rebar Detailer <small>str</small></div>
+      </div>
+      <div class="availability rv">
+        <i data-lucide="calendar-clock"></i>
+        <p><b>Short-term, long-term or by project phase.</b> Cover an urgent submission week, or build a team that stays through construction.</p>
+      </div>
+    </div>
+
+    <form class="mini-form rv" onsubmit="event.preventDefault();this.querySelector('.btn').innerHTML='Thanks, we\'ll be in touch ✓'">
+      <span class="form-note hand">takes ~60 seconds</span>
+      <h3>Request BIM resources</h3>
+      <p>Send us the basics. A real person will reply within one working day (Sun–Thu or Mon–Fri, whichever your project runs on).</p>
+      <div class="fgrid">
+        <div class="full"><label>Work arrangement</label>
+          <div class="seg" id="seg"><button type="button" class="on">Onsite</button><button type="button">Remote</button><button type="button">Hybrid</button></div></div>
+        <div><label for="disc">Discipline</label>
+          <select id="disc"><option>Architectural</option><option>Structural</option><option>MEP</option><option>Infrastructure</option><option>Coordination / BIM Mgmt</option></select></div>
+        <div><label for="role">Role</label>
+          <select id="role"><option>BIM Modeler</option><option>BIM Coordinator</option><option>BIM Manager</option><option>Revit Technician</option><option>CAD Draftsman</option><option>Rebar Detailer</option></select></div>
+        <div class="full"><label>Number of resources</label>
+          <div class="range-row"><input type="range" min="1" max="20" value="3" id="qty"><output id="qtyOut">3</output></div></div>
+        <div><label for="loc">Project location</label>
+          <select id="loc"><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Saudi Arabia</option><option>Qatar</option><option>Other GCC</option></select></div>
+        <div><label for="start">Expected start</label><input type="date" id="start"></div>
+        <div class="full"><label for="email">Work email</label><input type="email" id="email" placeholder="you@company.ae" required></div>
+      </div>
+      <label class="consent"><input type="checkbox" required> I agree BIM Ally may contact me about this request. No newsletters unless I ask.</label>
+      <button class="btn btn-primary" type="submit">Send requirement <i data-lucide="send"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Technical BIM services, discipline by discipline.</h2>
+      <p class="rv">Every package is modeled to your BEP, checked before it leaves us, and delivered in the formats your team actually opens: RVT, NWD, IFC, DWG, PDF.</p>
+    </div>
+    <div class="svc-list">
+      <div class="svc rv" data-img="photo-1600585154340-be6161a56a0c"><span class="n">01</span><h3>Architectural BIM</h3><p>Revit modeling, façade, interiors, landscape and full architectural documentation sets.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+      <div class="svc rv" data-img="photo-1504307651254-35680f356dfd"><span class="n">02</span><h3>Structural BIM</h3><p>Concrete and steel models, reinforcement modeling and structural shop drawings in Revit &amp; Tekla.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+      <div class="svc rv" data-img="photo-1513828583688-c52646db42da"><span class="n">03</span><h3>MEP BIM</h3><p>HVAC, electrical, plumbing and firefighting, modeled and coordinated as one system.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+      <div class="svc rv" data-img="photo-1512453979798-5ea266f8880c"><span class="n">04</span><h3>Infrastructure BIM</h3><p>Civil 3D roads, drainage, utilities and bridges, with infrastructure coordination.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+      <div class="svc rv" data-img="photo-1541888946425-d81bb19240f5"><span class="n">05</span><h3>BIM Coordination</h3><p>Federated models, clash detection, model reviews and coordination reports your team can act on.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+      <div class="svc rv" data-img="photo-1503387837-b154d5074bd2"><span class="n">06</span><h3>Shop Drawings</h3><p>Architectural, structural, MEP, rebar, fit-out and joinery drawings ready for approval.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+      <div class="svc rv" data-img="photo-1497366216548-37526070297c"><span class="n">07</span><h3>Scan-to-BIM</h3><p>Point cloud to model: existing conditions and as-built BIM for renovations and fit-outs.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+      <div class="svc rv" data-img="photo-1581094794329-c8112a89af12"><span class="n">08</span><h3>BIM Management &amp; 4D/5D</h3><p>BEPs, model audits, ISO 19650-aligned information management, sequencing and quantity takeoffs.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+    </div>
+  </div>
+  <div class="svc-preview" id="svcPreview"><img alt=""></div>
+</section>
+
+<!-- ============ ENGAGEMENT ============ -->
+<section class="engage">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Staffing or delivery? <span class="hand" style="font-size:.8em">here's the honest difference.</span></h2>
+      <p class="rv">Both get you BIM capacity. The difference is who manages the work day to day, and what you're actually paying for.</p>
+    </div>
+    <div class="compare">
+      <div class="cmp rv">
+        <h3>BIM Staffing</h3>
+        <p class="sub">You lead. We supply the people.</p>
+        <dl>
+          <dt>You get</dt><dd>Dedicated resource capacity</dd>
+          <dt>Managed by</dt><dd>Primarily your team</dd>
+          <dt>Pricing</dt><dd>Monthly or agreed resource fee</dd>
+          <dt>We're accountable for</dt><dd>Availability and agreed performance</dd>
+        </dl>
+        <a href="#hire" class="btn btn-primary">Hire BIM Engineers <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="cmp dark rv">
+        <h3>BIM Project Delivery</h3>
+        <p class="sub">We lead. You get the deliverables.</p>
+        <dl>
+          <dt>You get</dt><dd>Defined engineering deliverables</dd>
+          <dt>Managed by</dt><dd>BIM Ally</dd>
+          <dt>Pricing</dt><dd>Fixed-price, milestone, or time &amp; materials</dd>
+          <dt>We're accountable for</dt><dd>Scope, milestones and deliverable quality</dd>
+        </dl>
+        <a href="#contact" class="btn btn-ghost">Request Project Proposal <i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="models">
+      <div class="model rv"><i data-lucide="hard-hat"></i><h4>Onsite engineers</h4><p>At your office or on the construction site.</p></div>
+      <div class="model rv"><i data-lucide="monitor-smartphone"></i><h4>Remote engineers</h4><p>Dedicated to you, working on your servers or ACC.</p></div>
+      <div class="model rv"><i data-lucide="users-round"></i><h4>Dedicated teams</h4><p>Several professionals assigned to one client or project.</p></div>
+      <div class="model rv"><i data-lucide="layers-3"></i><h4>Team augmentation</h4><p>Extra capacity slotted into your existing workflow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS + WHY ============ -->
+<section class="process">
+  <div class="wrap">
+    <h2 class="rv">How a project moves through our hands.</h2>
+    <p class="rv">Same five steps whether it's one engineer or a full delivery team. Fewer surprises for everyone.</p>
+    <div class="steps" id="steps">
+      <div class="steps-line"><b id="stepsFill"></b></div>
+      <div class="step"><div class="circle"><i data-lucide="message-square-text"></i></div><h4>Brief</h4><p>A short call to understand scope, standards and deadlines.</p></div>
+      <div class="step"><div class="circle"><i data-lucide="clipboard-list"></i></div><h4>Plan</h4><p>Resource shortlist or a scoped proposal with milestones.</p></div>
+      <div class="step"><div class="circle"><i data-lucide="box"></i></div><h4>Model</h4><p>Production in your templates, with weekly progress you can see.</p></div>
+      <div class="step"><div class="circle"><i data-lucide="shield-check"></i></div><h4>Check</h4><p>Internal QA, clash runs and model audits before submission.</p></div>
+      <div class="step"><div class="circle"><i data-lucide="send"></i></div><h4>Deliver</h4><p>Agreed formats, issue logs and a clean handover.</p></div>
+    </div>
+    <div class="why">
+      <div class="rv"><i data-lucide="map-pin"></i><h4>Local to the UAE</h4><p>Dubai-based, familiar with how projects run in the UAE and the wider GCC.</p></div>
+      <div class="rv"><i data-lucide="sliders-horizontal"></i><h4>Flexible by design</h4><p>Scale up for a submission, scale down after. No long lock-ins you don't need.</p></div>
+      <div class="rv"><i data-lucide="handshake"></i><h4>Works the way you do</h4><p>Your BEP, your naming conventions, your CDE. We adapt, so your team doesn't have to.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<section class="industries" id="industries">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Industries we work in.</h2>
+      <p class="rv">From villa communities to hospitals and logistics hubs. Scroll on, the row moves with you.</p>
+    </div>
+  </div>
+  <div class="ind-track" id="indTrack">
+    <div class="ind"><div class="img"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=70" alt="Commercial high-rise towers" loading="lazy"></div><div class="t"><h4>Commercial &amp; High-Rise</h4><p>Office towers, mixed-use, commercial developments</p></div></div>
+    <div class="ind"><div class="img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=70" alt="Modern villa at dusk" loading="lazy"></div><div class="t"><h4>Residential</h4><p>Villas, residential towers and communities</p></div></div>
+    <div class="ind"><div class="img"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&q=70" alt="Dubai road interchange and skyline" loading="lazy"></div><div class="t"><h4>Infrastructure</h4><p>Roads, bridges, utilities and transportation</p></div></div>
+    <div class="ind"><div class="img"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=70" alt="Resort pool and lodge" loading="lazy"></div><div class="t"><h4>Hospitality &amp; Interiors</h4><p>Hotels, resorts and interior fit-out</p></div></div>
+    <div class="ind"><div class="img"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&q=70" alt="Hospital reception area" loading="lazy"></div><div class="t"><h4>Healthcare &amp; Education</h4><p>Hospitals, schools and universities</p></div></div>
+    <div class="ind"><div class="img"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=70" alt="Warehouse interior with racking" loading="lazy"></div><div class="t"><h4>Industrial &amp; Logistics</h4><p>Warehouses, factories and industrial buildings</p></div></div>
+  </div>
+</section>
+
+<!-- ============ SOFTWARE ============ -->
+<section class="software">
+  <div class="wrap">
+    <h2 class="rv" style="font-size:clamp(1.8rem,3vw,2.6rem)">The software we work in every day.</h2>
+    <div class="sw-grid rv">
+      <div class="sw"><b>Autodesk Revit</b><span>arch · str · mep</span></div>
+      <div class="sw"><b>Navisworks Manage</b><span>coordination</span></div>
+      <div class="sw"><b>Tekla Structures</b><span>steel · rebar</span></div>
+      <div class="sw"><b>Civil 3D</b><span>infrastructure</span></div>
+      <div class="sw"><b>AutoCAD</b><span>2D documentation</span></div>
+      <div class="sw"><b>Autodesk ACC</b><span>CDE · collaboration</span></div>
+      <div class="sw"><b>ReCap</b><span>point cloud</span></div>
+      <div class="sw"><b>Dynamo + Python</b><span>automation</span></div>
+      <div class="sw"><b>Enscape / Twinmotion</b><span>visualization</span></div>
+      <div class="sw"><b>IFC · ISO 19650</b><span>open standards</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE GCC BOARD ============ -->
+<section class="gcc">
+  <div class="wrap gcc-grid">
+    <div class="rv">
+      <h2>Right now, across the region.</h2>
+      <p>Our teams support projects in six countries with different weekends, time zones and summer rules. This board updates live, the same way we plan site cover.</p>
+      <p class="hand" style="font-size:1.6rem;margin-top:1.4rem">yes, we check the midday work ban too ☀</p>
+    </div>
+    <div class="city-board rv">
+      <header><span><span class="dot"></span>LIVE · GCC SITE BOARD</span><span id="boardStamp">--:--:--</span></header>
+      <div id="cities"></div>
+      <div class="board-foot">Weather: Open-Meteo, refreshed every 10 min. "Site hours" is a general guide (07:00–18:00 local, regional weekends). In the UAE, the outdoor midday break applies 15 Jun – 15 Sep, 12:30–15:00.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<section class="testi">
+  <div class="wrap quote-wrap">
+    <div class="quote-photo rv">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=75" alt="Two colleagues celebrating at a project review" loading="lazy">
+      <span class="hand">coordination sign-off day :)</span>
+    </div>
+    <div class="rv">
+      <!-- Replace with a verified client testimonial before launch (strategy §1 / §9: verified social proof only) -->
+      <blockquote>We needed two MEP coordinators on site within a fortnight. They arrived knowing our template and were running clash meetings by week two.</blockquote>
+      <p class="cite"><b>Project Manager</b>, MEP contractor, Dubai <span class="sample">SAMPLE · REPLACE BEFORE LAUNCH</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <h2 class="rv">Questions we hear a lot.</h2>
+      <p class="rv" style="color:var(--muted);margin-top:1rem">Something else? <a href="#contact" style="color:var(--clay);font-weight:600">Ask us directly →</a></p>
+    </div>
+    <div class="rv">
+      <details open><summary>How quickly can a BIM engineer start?<span><i data-lucide="plus"></i></span></summary><p>It depends on the role and location. Remote resources are usually the fastest to place. For onsite roles we'll confirm a realistic start date on our first call rather than promise one up front.</p></details>
+      <details><summary>Can I interview the engineers first?<span><i data-lucide="plus"></i></span></summary><p>Yes. You'll get anonymized profiles with skills and sample work, then you can interview your shortlist before anyone joins.</p></details>
+      <details><summary>Will you work in our templates and CDE?<span><i data-lucide="plus"></i></span></summary><p>That's the default. We follow your BEP, families, naming conventions and common data environment, whether that's ACC, a shared server or something else.</p></details>
+      <details><summary>What's the difference between staffing and project delivery?<span><i data-lucide="plus"></i></span></summary><p>With staffing, you manage the people and we guarantee their availability. With delivery, we manage the scope and are accountable for milestones and quality. See the comparison above.</p></details>
+      <details><summary>Do you support projects outside the UAE?<span><i data-lucide="plus"></i></span></summary><p>Yes, across the GCC: Saudi Arabia, Qatar, Bahrain, Oman and Kuwait, with onsite or remote support.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <svg class="cta-lines" viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="1.2"><path d="M80 360 200 40l120 320M120 260h160M150 180h100M200 40v320M80 360h240"/><circle cx="200" cy="40" r="6"/><circle cx="80" cy="360" r="6"/><circle cx="320" cy="360" r="6"/></svg>
+      <h2>Let's get your BIM team sorted.</h2>
+      <p>Tell us what you're building and where you're stretched. We'll come back with people or a plan, usually within one working day.</p>
+      <div class="hero-ctas">
+        <a href="#hire" class="btn btn-primary">Hire BIM Professionals <i data-lucide="users"></i></a>
+        <a href="mailto:info@bim-ally.com" class="btn btn-ghost">Request Project Proposal <i data-lucide="mail"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo" style="color:#fff;margin-bottom:1rem">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none"><path d="M6 30 20 8l14 22" stroke="#e0562b" stroke-width="3.2" stroke-linejoin="round"/><path d="M12 30h16M15 24h10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>BIM&nbsp;Ally</a>
+        <p style="max-width:28ch">Your BIM Ally. Every step of the way. BIM staffing, outsourcing and project delivery from Dubai.</p>
+        <p class="mono" style="margin-top:1rem;font-size:.8rem">Dubai: <span id="footClock">--:--</span> GST</p>
+      </div>
+      <div><h5>Services</h5><ul><li><a href="#">Architectural BIM</a></li><li><a href="#">Structural BIM</a></li><li><a href="#">MEP BIM</a></li><li><a href="#">BIM Coordination</a></li><li><a href="#">Scan-to-BIM</a></li></ul></div>
+      <div><h5>Staffing</h5><ul><li><a href="#">Onsite BIM Staffing</a></li><li><a href="#">Remote BIM Engineers</a></li><li><a href="#">Dedicated BIM Teams</a></li><li><a href="#">Team Augmentation</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#">About BIM Ally</a></li><li><a href="#">Projects</a></li><li><a href="#">BIM Insights</a></li><li><a href="#">Company Profile (PDF)</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr"></span> BIM Ally. Dubai, United Arab Emirates.</span><span><a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<!-- ============ SCRIPTS ============ -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
+<script type="module">
+/* ---------- 3D tower: assembles floor by floor, discipline layers, clash markers ---------- */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const box = document.getElementById('tower');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, box.clientWidth / box.clientHeight, .1, 200);
+camera.position.set(22, 16, 24);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(box.clientWidth, box.clientHeight);
+box.prepend(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableZoom = false; controls.enablePan = false;
+controls.autoRotate = true; controls.autoRotateSpeed = .8;
+controls.target.set(0, 7, 0);
+controls.minPolarAngle = .6; controls.maxPolarAngle = 1.45;
+
+scene.add(new THREE.AmbientLight(0xffffff, .55));
+const sun = new THREE.DirectionalLight(0xffe2c4, 1.3); sun.position.set(10, 20, 8); scene.add(sun);
+
+const layers = { arch: new THREE.Group(), str: new THREE.Group(), mep: new THREE.Group() };
+Object.values(layers).forEach(g => scene.add(g));
+
+// ground grid (blueprint feel)
+const grid = new THREE.GridHelper(40, 40, 0x2f7fb8, 0x1d3242);
+grid.material.transparent = true; grid.material.opacity = .45; scene.add(grid);
+
+const FLOORS = 14, H = 1, W = 6, D = 5;
+const floors = [];
+const edgeMat = new THREE.LineBasicMaterial({ color: 0xf4efe6, transparent: true, opacity: .55 });
+const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x9fc4dc, transparent: true, opacity: .14, roughness: .1, metalness: .2, side: THREE.DoubleSide });
+const slabMat = new THREE.MeshStandardMaterial({ color: 0xe0562b, roughness: .7, transparent: true, opacity: .8 });
+const colMat = new THREE.MeshStandardMaterial({ color: 0xc94a22 });
+const ductMat = new THREE.MeshStandardMaterial({ color: 0x4fb3ff, emissive: 0x0b3a5c, roughness: .4 });
+
+for (let i = 0; i < FLOORS; i++) {
+  const taper = 1 - i * .022, w = W * taper, d = D * taper, y = i * H;
+  const f = { str: new THREE.Group(), arch: new THREE.Group(), mep: new THREE.Group() };
+  // slab
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(w + .3, .12, d + .3), slabMat); slab.position.y = y; f.str.add(slab);
+  // columns
+  [[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1]].forEach(([cx, cz]) => {
+    const c = new THREE.Mesh(new THREE.BoxGeometry(.18, H, .18), colMat);
+    c.position.set(cx * w / 2.1, y + H / 2, cz * d / 2.1); f.str.add(c);
+  });
+  // facade
+  const shell = new THREE.Mesh(new THREE.BoxGeometry(w, H * .92, d), glassMat); shell.position.y = y + H / 2; f.arch.add(shell);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry), edgeMat); edges.position.copy(shell.position); f.arch.add(edges);
+  // mullions
+  for (let m = -2; m <= 2; m++) {
+    const ml = new THREE.Mesh(new THREE.BoxGeometry(.03, H * .92, .03), new THREE.MeshBasicMaterial({ color: 0xf4efe6, transparent: true, opacity: .35 }));
+    ml.position.set(m * w / 5, y + H / 2, d / 2 + .01); f.arch.add(ml);
+  }
+  // MEP: duct run + riser
+  const duct = new THREE.Mesh(new THREE.BoxGeometry(w * .8, .14, .22), ductMat); duct.position.set(0, y + H - .2, d * .15); f.mep.add(duct);
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, w * .7, 8), ductMat); pipe.rotation.z = Math.PI / 2; pipe.position.set(0, y + H - .38, -d * .2); f.mep.add(pipe);
+  const riser = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, H, 10), ductMat); riser.position.set(w * .3, y + H / 2, -d * .3); f.mep.add(riser);
+
+  for (const k in f) { f[k].position.y = 6; f[k].scale.setScalar(.001); layers[k].add(f[k]); }
+  floors.push(f);
+}
+
+// clash markers (pulsing)
+const clashes = [];
+[3, 7, 11].forEach(i => {
+  const s = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 16), new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true }));
+  s.position.set(0.4, i * H + H - .28, d0(i) * .15); s.visible = false; scene.add(s); clashes.push(s);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.28, .34, 32), new THREE.MeshBasicMaterial({ color: 0xff3b30, transparent: true, side: THREE.DoubleSide }));
+  s.add(ring); s.userData.ring = ring;
+});
+function d0(i) { return D * (1 - i * .022); }
+
+// assemble animation
+floors.forEach((f, i) => {
+  ['str', 'arch', 'mep'].forEach((k, j) => {
+    gsap.to(f[k].position, { y: 0, duration: 1.1, delay: .4 + i * .14 + j * .08, ease: 'power3.out' });
+    gsap.to(f[k].scale, { x: 1, y: 1, z: 1, duration: .9, delay: .4 + i * .14 + j * .08, ease: 'back.out(1.6)' });
+  });
+});
+setTimeout(() => clashes.forEach(c => c.visible = true), 3200);
+
+// scroll: tilt camera + grow as hero leaves
+ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
+  onUpdate: s => { scene.rotation.y = s.progress * 1.2; camera.position.y = 16 + s.progress * 10; } });
+
+// discipline toggles
+document.querySelectorAll('.layer-toggle button').forEach(b => b.addEventListener('click', () => {
+  b.classList.toggle('on'); layers[b.dataset.layer].visible = b.classList.contains('on');
+  if (b.dataset.layer === 'mep') clashes.forEach(c => c.visible = b.classList.contains('on'));
+}));
+
+const clock = new THREE.Clock();
+(function loop() {
+  const t = clock.getElapsedTime();
+  clashes.forEach((c, i) => { const k = (Math.sin(t * 3 + i) + 1) / 2; c.userData.ring.scale.setScalar(1 + k * .8); c.userData.ring.material.opacity = 1 - k; c.userData.ring.lookAt(camera.position); });
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop);
+})();
+addEventListener('resize', () => { camera.aspect = box.clientWidth / box.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(box.clientWidth, box.clientHeight); });
+</script>
+
+<script>
+lucide.createIcons();
+gsap.registerPlugin(ScrollTrigger);
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* nav */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), { passive: true });
+
+/* hero intro */
+gsap.from('.hero-in', { y: 40, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', delay: .15 });
+const sc = document.getElementById('scribble'); const L = sc.getTotalLength();
+sc.style.strokeDasharray = L; sc.style.strokeDashoffset = L;
+gsap.to(sc, { strokeDashoffset: 0, duration: 1.2, delay: 1.1, ease: 'power2.inOut' });
+
+/* reveal on scroll */
+gsap.utils.toArray('.rv').forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+
+/* parallax on about photos */
+gsap.to('.about-photos .p2', { yPercent: -18, scrollTrigger: { trigger: '.about', scrub: true } });
+gsap.to('.about-photos .p1 img', { scale: 1.12, scrollTrigger: { trigger: '.about', scrub: true } });
+
+/* 3D tilt cards */
+document.querySelectorAll('.tilt').forEach(c => {
+  c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
+  c.addEventListener('mouseleave', () => c.style.transform = '');
+});
+
+/* services hover preview */
+const pv = document.getElementById('svcPreview'), pvImg = pv.querySelector('img');
+document.querySelectorAll('.svc').forEach(s => {
+  s.addEventListener('mouseenter', () => { pvImg.src = `https://images.unsplash.com/${s.dataset.img}?w=600&q=70`; pv.classList.add('show'); });
+  s.addEventListener('mouseleave', () => pv.classList.remove('show'));
+  s.addEventListener('mousemove', e => { pv.style.left = e.clientX + 24 + 'px'; pv.style.top = e.clientY - 95 + 'px'; });
+});
+
+/* process line */
+const steps = document.querySelectorAll('.step');
+gsap.to('#stepsFill', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#steps', start: 'top 75%', end: 'bottom 45%', scrub: true,
+  onUpdate: s => steps.forEach((st, i) => st.classList.toggle('lit', s.progress >= i / (steps.length - 1) - .02)) } });
+
+/* industries horizontal drift */
+gsap.to('#indTrack', { x: () => -(document.getElementById('indTrack').scrollWidth - innerWidth + 60), ease: 'none',
+  scrollTrigger: { trigger: '.industries', start: 'top 70%', end: 'bottom 20%', scrub: 1, invalidateOnRefresh: true } });
+
+/* form bits */
+document.querySelectorAll('#seg button').forEach(b => b.onclick = () => { document.querySelectorAll('#seg button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+const qty = document.getElementById('qty'); qty.oninput = () => document.getElementById('qtyOut').textContent = qty.value;
+const st = document.getElementById('start'); const d = new Date(Date.now() + 14 * 864e5); st.value = d.toISOString().slice(0, 10);
+
+/* ---------- LIVE DATA: GCC clocks, site status, weather ---------- */
+const CITIES = [
+  { n: 'Dubai', c: 'UAE', tz: 'Asia/Dubai', lat: 25.20, lon: 55.27, wk: [6, 0], uae: true },
+  { n: 'Abu Dhabi', c: 'UAE', tz: 'Asia/Dubai', lat: 24.45, lon: 54.38, wk: [6, 0], uae: true },
+  { n: 'Riyadh', c: 'Saudi Arabia', tz: 'Asia/Riyadh', lat: 24.71, lon: 46.68, wk: [5, 6] },
+  { n: 'Doha', c: 'Qatar', tz: 'Asia/Qatar', lat: 25.29, lon: 51.53, wk: [5, 6] },
+  { n: 'Manama', c: 'Bahrain', tz: 'Asia/Bahrain', lat: 26.23, lon: 50.59, wk: [5, 6] },
+  { n: 'Muscat', c: 'Oman', tz: 'Asia/Muscat', lat: 23.59, lon: 58.41, wk: [5, 6] },
+  { n: 'Kuwait City', c: 'Kuwait', tz: 'Asia/Kuwait', lat: 29.38, lon: 47.99, wk: [5, 6] }
+];
+const WX = {};
+const wxIcon = c => c === 0 ? '☀' : c < 3 ? '🌤' : c < 4 ? '☁' : c < 50 ? '🌫' : c < 70 ? '🌧' : c < 80 ? '❄' : '⛈';
+
+function local(tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short', month: 'numeric', day: 'numeric', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const dayIdx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+  return { hm: `${p.hour}:${p.minute}`, hms: `${p.hour}:${p.minute}:${p.second}`, h: +p.hour, m: +p.minute, day: dayIdx, mon: +p.month, date: +p.day };
+}
+function siteStatus(city) {
+  const t = local(city.tz), mins = t.h * 60 + t.m;
+  if (city.wk.includes(t.day)) return ['closed', 'Weekend'];
+  if (city.uae) {
+    const summer = (t.mon > 6 && t.mon < 9) || (t.mon === 6 && t.date >= 15) || (t.mon === 9 && t.date <= 15);
+    if (summer && mins >= 750 && mins < 900) return ['ban', 'Midday break'];
+  }
+  return mins >= 420 && mins < 1080 ? ['open', 'Site hours'] : ['closed', 'After hours'];
+}
+function renderBoard() {
+  document.getElementById('boardStamp').textContent = local('Asia/Dubai').hms + ' GST';
+  document.getElementById('footClock').textContent = local('Asia/Dubai').hm;
+  document.getElementById('cities').innerHTML = CITIES.map(c => {
+    const t = local(c.tz), [cls, lbl] = siteStatus(c), w = WX[c.n];
+    return `<div class="city"><span class="nm">${c.n}<small>${c.c}</small></span><span class="tm">${t.hm}</span><span class="wx">${w ? wxIcon(w.code) + ' ' + Math.round(w.t) + '°C' : '—'}</span><span class="status ${cls}">${lbl}</span></div>`;
+  }).join('');
+}
+function renderTicker() {
+  const items = CITIES.map(c => { const w = WX[c.n]; return `<span><span class="dot"></span><b>${c.n}</b> ${local(c.tz).hm}${w ? ` · ${Math.round(w.t)}°C · wind ${Math.round(w.wind)} km/h · RH ${w.rh}%` : ''}</span>`; });
+  items.push(`<span><b>BIM Ally</b> · ${siteStatus(CITIES[0])[1] === 'Site hours' ? 'Dubai office open now' : 'Leave a message, we reply next working day'}</span>`);
+  document.getElementById('ticker').innerHTML = items.join('') + items.join('');
+}
+async function loadWeather() {
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${CITIES.map(c => c.lat).join(',')}&longitude=${CITIES.map(c => c.lon).join(',')}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`;
+    const r = await fetch(url); const j = await r.json(); const arr = Array.isArray(j) ? j : [j];
+    arr.forEach((x, i) => WX[CITIES[i].n] = { t: x.current.temperature_2m, rh: x.current.relative_humidity_2m, wind: x.current.wind_speed_10m, code: x.current.weather_code });
+  } catch (e) { console.warn('Weather unavailable', e); }
+  renderBoard(); renderTicker();
+}
+renderBoard(); renderTicker(); loadWeather();
+setInterval(renderBoard, 1000);
+setInterval(renderTicker, 60000);
+setInterval(loadWeather, 600000);
+</script>
+</body>
+</html>
