@@ -932,6 +932,11 @@ def build_css():
 
 MAIN_JS = r'''/* AEC7D shared UI: reveal, nav, forms, live Dubai time & weather */
 (function(){
+/* Local preview (file://): browsers don't open a folder's index.html, so point folder links at it. Servers keep clean URLs. */
+if(location.protocol==='file:'){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');
+ if(/^(https?:|mailto:|tel:|#|data:)/.test(h))return;var m=h.match(/^([^?#]*)(.*)$/);
+ if(m[1]===''||m[1].slice(-1)==='/')a.setAttribute('href',(m[1]||'./')+'index.html'+m[2]);
+ else if(m[1]==='..'||/\/\.\.$/.test(m[1]))a.setAttribute('href',m[1]+'/index.html'+m[2])});}
 var yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 var prog=document.getElementById('prog');
 if(prog)addEventListener('scroll',function(){prog.style.width=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
