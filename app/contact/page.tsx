@@ -7,14 +7,16 @@ import { ButtonLink } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
 import { Photo } from "@/components/sections/Photo";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "Contact CareerFlix | Talk to the Hiring Software Team",
   description: "Questions about CareerFlix, pricing or a demo? Send a message and the team will reply by email. Support is at support@careerflix.com.",
   path: "/contact/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 const help = [
   { icon: "calendar-check" as const, title: "Book a demo", body: "See CareerFlix with your own hiring process in mind.", href: "/request-demo/" },
@@ -25,6 +27,7 @@ const help = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo, "ContactPage")} />
       <PageHero
         eyebrow="Contact"
         title={["We would love", "to hear from you"]}

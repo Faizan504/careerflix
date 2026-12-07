@@ -9,18 +9,21 @@ import { Studio } from "@/components/home/Studio";
 import { HomePricing } from "@/components/home/HomePricing";
 import { HomeFaq } from "@/components/home/HomeFaq";
 import { RoleCta } from "@/components/home/RoleCta";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "CareerFlix | Candidate Screening & Hiring Software",
   description:
     "Video interviews, skills assessments, job forms, resume screening and AI-assisted scoring in one candidate workflow for hiring teams.",
   path: "/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo)} />
       <Hero />
       <Results />
       <Audiences />

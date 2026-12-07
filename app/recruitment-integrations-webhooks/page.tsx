@@ -7,14 +7,16 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { RelatedModules } from "@/components/sections/RelatedModules";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { integrationAvailability, integrationFaq, integrations, webhookSteps } from "@/lib/content/pages";
-import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "Recruitment Integrations and Webhooks | CareerFlix",
   description: "Connect CareerFlix to your tools with API keys and signed webhooks, so interview and assessment results reach your own systems.",
   path: "/recruitment-integrations-webhooks/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 const crumbs = [
   { name: "Home", path: "/" },
@@ -34,6 +36,7 @@ X-CareerFlix-Signature: t=1764320000,v1=5f2b…
 export default function IntegrationsPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo)} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <PageHero
         eyebrow="Integrations and API"

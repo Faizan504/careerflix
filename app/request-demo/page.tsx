@@ -6,13 +6,15 @@ import { DemoForm } from "@/components/forms/DemoForm";
 import { Photo } from "@/components/sections/Photo";
 import { WatchTour } from "@/components/home/WatchTour";
 import { demoFaq } from "@/lib/content/pages";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "Request a Demo | CareerFlix",
   description: "See CareerFlix in action. Book a short demo tailored to how your team hires and get answers on modules, setup and pricing.",
   path: "/request-demo/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 const expect = [
   { title: "Tell us about your hiring", body: "A few questions about your team, roles and volume." },
@@ -29,6 +31,7 @@ const inDemo = [
 export default function RequestDemoPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo)} />
       <PageHero eyebrow="Request a demo" title={["See CareerFlix", "in action"]} lead="A short walkthrough tailored to how your team hires. We will reply within one working day." />
       <section id="book" className="pb-24">
         <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">

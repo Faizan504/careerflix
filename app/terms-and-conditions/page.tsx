@@ -1,13 +1,20 @@
 import { LegalDocument } from "@/components/legal/LegalDocument";
 import { termsOfService } from "@/lib/content/pages";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "CareerFlix Terms of Service",
-  description: "Read the current terms that apply when using CareerFlix.",
+  description: "The terms for using CareerFlix hiring software: eligibility, accounts, acceptable use, candidate data responsibilities, liability and termination.",
   path: "/terms-and-conditions/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 export default function TermsPage() {
-  return <LegalDocument doc={termsOfService} />;
+  return (
+    <>
+      <JsonLd data={webPageJsonLd(seo)} />
+      <LegalDocument doc={termsOfService} />
+    </>
+  );
 }

@@ -21,6 +21,8 @@ Requires Node 20.9+. Deploys to Vercel as-is (set the env vars in the project se
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL used for metadata, sitemap and JSON-LD (default `https://careerflix.com`). |
 | `NEXT_PUBLIC_APP_URL` | The CareerFlix app. "Log in" → `/login/client`, "Start free" → `/signup/client` (default `https://hire.careerflix.com`). |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Search console verification codes (optional). |
+| `ALLOW_AI_TRAINING` | `true` lets AI training crawlers in; default keeps them out. |
 | `NEXT_PUBLIC_CANDIDATE_URL` | Candidate portal for the "Candidate login" link (default `https://candidate.careerflix.com`). |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Mail server login used to **email form submissions** (any SMTP provider). |
 | `FORMS_TO_EMAIL` | Inbox(es) that receive demo/contact submissions; comma-separate several. |
@@ -70,6 +72,32 @@ Each demo or contact submission is emailed to `FORMS_TO_EMAIL` as a formatted me
 | cPanel / hosting email | `mail.yourdomain.com` | `465` | The mailbox password |
 
 If `CAREERFLIX_API_URL` is also set, submissions go to both destinations. The visitor sees success if at least one of them receives the message.
+
+## SEO and GEO (search engines and AI assistants)
+
+Everything is generated from the content files, so it stays correct when copy or prices change.
+
+**Search engines (SEO)**
+- Every page: unique title and description, canonical URL, Open Graph and Twitter tags, and a **branded 1200×630 share image** (`opengraph-image.tsx` per route, rendered at build time with `lib/og.tsx`).
+- Structured data (JSON-LD), linked into one graph by stable `@id`s (`lib/seo.tsx`):
+  - site-wide: `Organization`, `WebSite`, and `SoftwareApplication` with real plans and prices;
+  - each page: `WebPage` (`AboutPage`, `ContactPage` or `CollectionPage` where they fit);
+  - product pages: the module as a `SoftwareApplication` with its features and price range, a `HowTo` for its steps, `BreadcrumbList` and `FAQPage`.
+- `sitemap.xml` with real last-modified dates and image entries; `robots.txt`; web manifest; PNG and Apple touch icons; rich-preview settings for Google (`max-image-preview: large`).
+- One `<h1>` per page, semantic headings, server-rendered HTML (crawlers see the full content without running JavaScript).
+
+**AI assistants (GEO, generative engine optimisation)**
+- [`/llms.txt`](https://llmstxt.org): a short markdown summary of CareerFlix with links to every page, for ChatGPT, Claude, Perplexity and others.
+- `/llms-full.txt`: the full product facts in one markdown file (every module's features, steps, limits and FAQs, the pricing table, security, integrations).
+- `robots.txt` explicitly allows AI answer engines (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot…). AI *training* crawlers stay blocked, matching careerflix.com today; set `ALLOW_AI_TRAINING=true` to allow them.
+- Answer-first copy: a clear definition of CareerFlix, concrete numbers (limits, prices, retention days) and FAQ answers on every product page, which assistants can quote.
+
+**When you go live**
+1. Set `NEXT_PUBLIC_SITE_URL` to the real domain (e.g. `https://careerflix.com`). Canonicals, the sitemap, share images and structured data all use it.
+2. **Cloudflare:** careerflix.com currently serves Cloudflare's managed robots.txt, which blocks AI crawlers before this site's rules apply. In Cloudflare, go to *Security → Bots* and turn off **Block AI bots** and the **managed robots.txt** (AI Crawl Control), or the GEO rules above have no effect.
+3. Verify the domain in Google Search Console and Bing Webmaster Tools (paste the codes into `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION`), then submit `https://your-domain/sitemap.xml` in both.
+4. Check a few pages with Google's Rich Results Test and a share preview (e.g. LinkedIn Post Inspector).
+5. When copy or prices change, bump `CONTENT_UPDATED` in `lib/seo.tsx`.
 
 ## Pages (all live careerflix.com URLs are kept, with trailing slashes)
 

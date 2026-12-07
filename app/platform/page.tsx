@@ -13,14 +13,16 @@ import { PlanTable } from "@/components/sections/PlanTable";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { linkedInModule, modules, type ModuleSlug } from "@/lib/content/modules";
 import { planColumns } from "@/lib/content/plans";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "CareerFlix Products | Hiring & Candidate Screening Tools",
   description: "Explore CareerFlix product modules for applications, resume screening, skills assessments, one-way video interviews and candidate review.",
   path: "/platform/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 const goals: [string, string, ModuleSlug | null][] = [
   ["Collect applications", "Job Forms", "job-application-form-software"],
@@ -48,6 +50,7 @@ const availability = [
 export default function PlatformPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo, "CollectionPage")} />
       <PageHero
         eyebrow="The platform"
         title={["The CareerFlix", "hiring platform"]}

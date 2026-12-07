@@ -13,7 +13,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { ProductScene } from "@/components/tour/ProductScene";
 import { WatchTour } from "@/components/home/WatchTour";
 import { modules, moduleBySlug, type ModuleSlug } from "@/lib/content/modules";
-import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, moduleJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -47,6 +47,10 @@ export default async function ModulePage({ params }: Props) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={webPageJsonLd({ ...m.meta, path: `/${m.slug}/` }, "WebPage", { breadcrumb: breadcrumbJsonLd(crumbs) })} />
+      {moduleJsonLd(m).map((d, i) => (
+        <JsonLd key={i} data={d} />
+      ))}
       <PageHero
         eyebrow={m.eyebrow}
         title={m.title}

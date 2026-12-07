@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Steps({ eyebrow = "How it works", title, accent, steps }: { eyebrow?: string; title: string; accent?: string; steps: { title: string; body: string }[] }) {
   return (
-    <section className="bg-canvas-2 py-24 sm:py-28">
+    <section id="how-it-works" className="scroll-mt-24 bg-canvas-2 py-24 sm:py-28">
       <div className="container-x grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading eyebrow={eyebrow} title={title} accent={accent} align="left" />

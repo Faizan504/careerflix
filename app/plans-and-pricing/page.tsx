@@ -6,31 +6,24 @@ import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { RelatedModules } from "@/components/sections/RelatedModules";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { compareRows, planColumns, plans } from "@/lib/content/plans";
+import { compareRows, planColumns } from "@/lib/content/plans";
 import { pricingFaq } from "@/lib/content/pages";
-import { JsonLd, pageMetadata } from "@/lib/seo";
-import { SITE_URL, site } from "@/lib/site";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "CareerFlix Pricing | Hiring Software Plans",
   description: "CareerFlix pricing for hiring teams. Simple plans for video interviews, assessments, resume screening and AI hiring — start free, upgrade when ready.",
   path: "/plans-and-pricing/",
-});
-
-const productLd = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: "CareerFlix",
-  description: "Hiring software with video interviews, assessments, job forms, resume screening, WhatsApp and an AI hiring flow.",
-  offers: plans
-    .filter((p) => p.monthly !== null)
-    .map((p) => ({ "@type": "Offer", name: p.name, price: String(p.monthly), priceCurrency: "USD", url: `${SITE_URL}/plans-and-pricing/` })),
 };
+
+export const metadata = pageMetadata(seo);
+
 
 export default function PricingPage() {
   return (
     <>
-      <JsonLd data={productLd} />
+      <JsonLd data={webPageJsonLd(seo)} />
       <PageHero
         eyebrow="Pricing"
         title={["Simple plans that", "grow with your hiring"]}

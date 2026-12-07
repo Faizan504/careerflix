@@ -5,20 +5,23 @@ import { PageHero } from "@/components/sections/PageHero";
 import { RelatedModules } from "@/components/sections/RelatedModules";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { faqGroups } from "@/lib/content/pages";
-import { JsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd, faqJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "Frequently Asked Questions | CareerFlix",
   description: "Answers about CareerFlix hiring software — video interviews, skills assessments, AI scoring, WhatsApp outreach, plans, billing and security.",
   path: "/faq/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, "-");
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo)} />
       <JsonLd data={faqJsonLd(faqGroups.flatMap((g) => g.items))} />
       <PageHero
         eyebrow="FAQ"

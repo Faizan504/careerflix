@@ -8,14 +8,16 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Photo } from "@/components/sections/Photo";
 import { solutions } from "@/lib/content/pages";
 import type { ModuleSlug } from "@/lib/content/modules";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "CareerFlix Solutions | Hiring Workflows by Team",
   description: "See how recruitment agencies, HR teams, hiring managers and high-volume recruiters run structured hiring with CareerFlix.",
   path: "/hiring-solutions/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 const photos: Record<string, { src: string; alt: string }> = {
   "recruitment-agencies": { src: "/images/interview-desk.jpg", alt: "A recruiter interviewing a candidate across a desk" },
@@ -27,6 +29,7 @@ const photos: Record<string, { src: string; alt: string }> = {
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo)} />
       <PageHero
         eyebrow="Solutions"
         title={["Hiring workflows", "for every team"]}

@@ -8,18 +8,21 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Photo } from "@/components/sections/Photo";
 import { modules } from "@/lib/content/modules";
 import { howWeWork, values } from "@/lib/content/pages";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "About CareerFlix | Clear, Fair and Fast Hiring Software",
   description: "CareerFlix helps hiring teams find, assess and hire people faster with video interviews, assessments, resume screening and an AI hiring workflow.",
   path: "/about-careerflix/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo, "AboutPage")} />
       <PageHero
         eyebrow="About CareerFlix"
         title={["Hiring should feel", "clear, fair and fast"]}

@@ -1,13 +1,20 @@
 import { LegalDocument } from "@/components/legal/LegalDocument";
 import { privacyPolicy } from "@/lib/content/pages";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "CareerFlix Privacy Policy",
-  description: "Read the current CareerFlix privacy policy and how personal information is handled.",
+  description: "How CareerFlix collects, uses, shares and protects personal data, including recorded interviews, assessment results, retention and your privacy rights.",
   path: "/privacy-policy/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 export default function PrivacyPage() {
-  return <LegalDocument doc={privacyPolicy} />;
+  return (
+    <>
+      <JsonLd data={webPageJsonLd(seo)} />
+      <LegalDocument doc={privacyPolicy} />
+    </>
+  );
 }

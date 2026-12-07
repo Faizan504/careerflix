@@ -7,18 +7,21 @@ import { FeatureGrid } from "@/components/sections/FeatureGrid";
 import { RelatedModules } from "@/components/sections/RelatedModules";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { retention, securityFeatures, securityHandling, securityStats } from "@/lib/content/pages";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata = pageMetadata({
+const seo = {
   title: "CareerFlix Security and Candidate Data",
   description: "How CareerFlix protects hiring data — encryption, access controls, retention and responsible handling of candidate files and interviews.",
   path: "/security/",
-});
+};
+
+export const metadata = pageMetadata(seo);
 
 export default function SecurityPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd(seo)} />
       <PageHero
         eyebrow="Security and data"
         title={["Built to protect", "candidate data"]}
