@@ -1,0 +1,40 @@
+# AEC7D
+
+> AEC7D is a Dubai-based BIM services, BIM staffing and digital engineering company supporting construction and infrastructure projects across the UAE and GCC (Saudi Arabia, Qatar, Bahrain, Oman, Kuwait). 13+ years experience, 267+ projects, 483+ customers.
+
+Contact: +971 55 180 4191 (Dubai) · info@aec7d.com · Careers: jobs@aec7d.com · Hours: Mon–Fri 9am–6pm GST
+
+## Core offerings
+- [BIM Services in Dubai](https://aec7d.com/bim-services-dubai/): all BIM service lines
+- [BIM Staffing](https://aec7d.com/bim-staffing-dubai/): onsite and remote BIM professionals
+- [Hire BIM Engineers UAE](https://aec7d.com/hire-bim-engineers-uae/): request BIM resources
+- [BIM Project Delivery](https://aec7d.com/bim-project-delivery/): AEC7D-managed delivery
+- [BIM Outsourcing UAE](https://aec7d.com/bim-outsourcing-uae/): outsourced BIM production
+
+## BIM services
+- [Architectural BIM](https://aec7d.com/architectural-bim-services/): Revit modelling, documentation, façade, interior and landscape BIM.
+- [Structural BIM](https://aec7d.com/structural-bim-services/): RC and steel modelling, reinforcement detailing and structural shop drawings.
+- [MEP BIM](https://aec7d.com/mep-bim-services/): HVAC, electrical, plumbing and firefighting models plus builder's work drawings.
+- [Infrastructure BIM](https://aec7d.com/infrastructure-bim-services/): Roads, bridges, utilities and drainage in Civil 3D, including corridor modelling.
+- [BIM Coordination](https://aec7d.com/bim-coordination-services/): Model federation, clash detection, coordination meetings and constructability reviews.
+- [BIM Shop Drawings](https://aec7d.com/bim-shop-drawings/): Architectural, structural, MEP, fit-out, joinery and reinforcement drawings.
+- [Scan-to-BIM](https://aec7d.com/scan-to-bim-services/): Point cloud conversion to existing-condition and as-built BIM models.
+- [BIM Management](https://aec7d.com/bim-management-services/): BIM execution plans, standards, model audits and ISO 19650 support.
+- [4D & 5D BIM](https://aec7d.com/4d-5d-bim-services/): Construction sequencing, model-linked scheduling and quantity take-offs.
+- [Digital Engineering](https://aec7d.com/digital-engineering-services/): Digital twin support, asset information modelling, automation and digital handover.
+
+## Markets
+- [BIM Services Dubai](https://aec7d.com/bim-services-dubai/)
+- [BIM Services Abu Dhabi](https://aec7d.com/bim-services-abu-dhabi/)
+- [BIM Services Saudi Arabia](https://aec7d.com/bim-services-saudi-arabia/)
+- [BIM Services Qatar](https://aec7d.com/bim-services-qatar/)
+- [GCC coverage](https://aec7d.com/gcc-locations/): markets served, not branch offices
+
+## Company
+- [About AEC7D](https://aec7d.com/about-aec7d/)
+- [Industries](https://aec7d.com/industries/)
+- [Projects](https://aec7d.com/projects/)
+- [Technology & Expertise](https://aec7d.com/technology-expertise/)
+- [Insights](https://aec7d.com/insights/): BEP, LOD, clash detection, staffing guides
+- [Careers](https://aec7d.com/careers/)
+- [Contact](https://aec7d.com/contact/)
