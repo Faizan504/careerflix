@@ -13,6 +13,7 @@
 /* Hallmark · v2.0.0 · theme: Blueprint (deal: manual) · genre: modern-minimal · posture: drenched · shape: Workbench (a federated model, then the platform at work) · job: join · hero: Stage, text on 5 columns, the model on 7 · nav: edge-aligned bar, wordmark left, five section links, sign in and an outlined join · footer: mast, the wordmark over four link columns from the real sitemap · signature: the federated BIM model in the hero, explodable by discipline, with a live clash check · imagery: none, product samples (profile, shortcut finder) and one diagram · surface: prussian sheet with one light print band */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a community page argues little; led with the clash check so the first screen says "this is where BIM problems get solved" */
 /* Hallmark · waive 80 · class="model" svg is a diagram of a real system, the four discipline layers of a federated BIM model · the layers are the community's discipline groups and the clash check is the Q&A's subject */
+/* Hallmark · answered loader · a 1.4 to 3s blueprint loader the user asked for; hidden without script, ends at once under reduced motion */
 /* Hallmark · waive 42 · four link columns hold the scope's real sitemap: community, career, learning, trust · the platform is a hub with that many destinations */
 
 /* ---------- tokens ---------- */
@@ -179,8 +180,74 @@ kbd, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; 
 .viz.has-clash .clash { opacity: 1; transform: none; transition-delay: calc(680ms + var(--i) * 90ms); }
 .model .clash-r { fill: var(--color-accent); fill-opacity: 0.22; stroke: var(--color-accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .model .clash-x { stroke: var(--color-accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
-@keyframes layer-in { from { opacity: 0; transform: translateY(-36px); } }
-.model .layer__in { animation: layer-in 640ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 90ms); }
+/* the model draws itself, layer by layer, once the loader lifts */
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fill-in { from { fill-opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+.js .model .layer__in [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1100ms var(--ease-in-out) forwards; animation-delay: calc(250ms + var(--i) * 320ms); }
+.js .model .layer__in :is(.fill-1, .fill-2, .fill-3, .glz) { animation: draw 1100ms var(--ease-in-out) forwards, fill-in 700ms var(--ease-out) backwards; animation-delay: calc(250ms + var(--i) * 320ms), calc(900ms + var(--i) * 320ms); }
+.js .model .layer__in :is(.ln-c, .ln-h, .ln-p2, .bub, .bub-t, .dim-t) { animation: fade-in 600ms var(--ease-out) backwards; animation-delay: calc(400ms + var(--i) * 320ms); }
+.js:not(.is-loaded) .model .layer__in * { animation-play-state: paused; }
+
+/* blueprint field behind the model */
+.viz__stage { position: relative; min-width: 0; }
+.viz__stage::before {
+  content: ""; position: absolute; inset: -6% -4%; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--color-rule) 1px, transparent 1px), linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+  background-size: 32px 32px; opacity: 0.35;
+  -webkit-mask-image: radial-gradient(closest-side, black 40%, transparent 100%); mask-image: radial-gradient(closest-side, black 40%, transparent 100%);
+}
+
+/* loader */
+.loader { display: none; }
+.js .loader {
+  position: fixed; inset: 0; z-index: var(--z-toast); display: grid; place-items: center; align-content: center; gap: var(--space-lg);
+  background: var(--color-paper); color: var(--color-ink);
+  transition: transform 800ms var(--ease-in-out), visibility 0s linear 800ms;
+}
+.js.is-loaded .loader { transform: translateY(-100%); visibility: hidden; }
+.loader__mark { width: 112px; height: 112px; overflow: visible; }
+.loader__mark .l { fill: none; stroke: var(--color-ink); stroke-width: 1.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 700ms var(--ease-in-out) forwards; animation-delay: calc(var(--d) * 110ms); }
+@keyframes top-in { to { opacity: 1; } }
+.loader__mark .top { fill: var(--color-accent); opacity: 0; animation: top-in 400ms var(--ease-out) 820ms forwards; }
+.loader__word { font: 600 1.0625rem/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.loader__step { min-height: 1lh; font: 400 var(--text-sm)/1.4 var(--font-mono); color: var(--color-ink-2); }
+.loader__bar { width: 200px; height: 2px; background: var(--color-rule); overflow: hidden; }
+.loader__bar span { display: block; height: 100%; background: var(--color-accent); transform-origin: left; animation: bar 1400ms var(--ease-in-out) infinite; }
+@keyframes bar { 0% { transform: translateX(-100%) scaleX(0.4); } 100% { transform: translateX(260%) scaleX(0.4); } }
+
+/* one reveal, used down the page */
+.js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* live strip, shown only when the site's feed answers */
+.live { border-block: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.live[hidden] { display: none; }
+.live__in { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; min-height: 96px; }
+.live__status { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); white-space: nowrap; }
+.live__status::before { content: ""; width: 8px; height: 8px; background: var(--color-accent); }
+.live__fig b { display: block; font: 600 2rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.live__fig span { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* resume score panel (sample) */
+.score { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+.score__total { display: flex; align-items: baseline; gap: var(--space-xs); }
+.score__total b { font: 600 3rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.score__total span { color: var(--color-muted); font-size: var(--text-sm); }
+.score ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
+.score li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-md); align-items: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.score i { display: block; height: 6px; background: var(--color-paper-3); }
+.score i::after { content: ""; display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--color-ink); transform-origin: left; transition: transform 900ms var(--ease-out) 200ms; }
+.js .score:not(.is-in) i::after { transform: scaleX(0); }
+
+/* live regional clocks */
+.clocks { margin: 0; padding: 0; list-style: none; }
+.clocks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); align-items: baseline; padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+.clocks .c-name { display: block; }
+.clocks .c-city { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+.clocks time { font: 500 1.25rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.clocks .c-state { display: block; margin-top: var(--space-2xs); font: 400 var(--text-sm)/1.2 var(--font-body); color: var(--color-muted); text-align: right; }
+.clocks .is-working .c-state { color: var(--color-accent); }
 
 .viz__controls { display: grid; gap: var(--space-lg); align-content: center; }
 .seg-wrap { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -314,12 +381,10 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .learn-facts dd { margin: 0; color: var(--color-ink-2); max-width: 48ch; }
 
 /* groups */
-.groups { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-3xl); align-items: start; }
+.groups { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
 .disciplines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap-columns); margin: 0; padding: 0; list-style: none; }
 .disciplines li { padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); font: 600 clamp(1.25rem, 1rem + 0.9vw, 2rem)/1.1 var(--font-display); text-transform: uppercase; }
 .regions h3 { font-size: var(--text-md); font-weight: 500; color: var(--color-ink-2); margin-bottom: var(--space-md); }
-.regions ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: var(--space-lg); }
-.regions li { padding-block: var(--space-xs); border-bottom: 1px solid var(--color-rule); break-inside: avoid; }
 .groups__h { font-size: var(--text-md); font-weight: 500; color: var(--color-ink-2); margin-bottom: var(--space-md); }
 
 /* join band */
@@ -354,6 +419,8 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   .readout { grid-column: 1 / -1; min-height: 3lh; }
 }
 @media (max-width: 60rem) {
+  .live__in { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: var(--space-lg); }
+  .live__status { grid-column: 1 / -1; }
   .hero { min-height: 0; padding-top: var(--space-2xl); }
   .hero__grid, .split, .qa, .tools, .groups, .join__grid, .head--split { grid-template-columns: minmax(0, 1fr); }
   .hero__grid { gap: var(--space-xl); }
@@ -383,7 +450,13 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .model .layer__in { animation: none; }
+  .model .layer__in *, .loader__mark *, .loader__bar span { animation: none !important; stroke-dashoffset: 0 !important; }
+  .loader__mark .top { opacity: 1; }
+  .js .loader { transition: visibility 0s linear 150ms, opacity 150ms linear; }
+  .js.is-loaded .loader { transform: none; opacity: 0; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .score i::after { transition: none; }
+  .js .score:not(.is-in) i::after { transform: none; }
   .model .layer, .model .clash { transition: opacity var(--dur-micro) linear; }
   .viz.has-clash .clash { transition-delay: 0ms; }
   .btn, .layer-btn, .seg label, .tab, .nav__links a { transition: background-color var(--dur-short) linear, color var(--dur-short) linear, border-color var(--dur-short) linear; }
@@ -392,6 +465,18 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 </style>
 </head>
 <body>
+<div class="loader" aria-hidden="true">
+  <svg class="loader__mark" viewBox="0 0 120 120">
+    <path class="top" d="M60 14 100 37 60 60 20 37z"/>
+    <path class="l" style="--d:0" pathLength="1" d="M60 14 100 37 60 60 20 37z"/>
+    <path class="l" style="--d:1" pathLength="1" d="M20 37v46l40 23"/>
+    <path class="l" style="--d:2" pathLength="1" d="M100 37v46l-40 23"/>
+    <path class="l" style="--d:3" pathLength="1" d="M60 60v46"/>
+  </svg>
+  <p class="loader__word">BIM Professionals Community</p>
+  <div class="loader__bar"><span></span></div>
+  <p class="loader__step">Setting out grids</p>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -440,14 +525,16 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
       </div>
 
       <figure class="viz" data-state="exploded" aria-label="Interactive federated model">
+        <div class="viz__stage">
 <svg class="model" viewBox="-249.8 -298 538.6 612" role="img" aria-labelledby="model-title">
 <title id="model-title">Diagram of a federated BIM model: a two-storey building split into four discipline layers, grid, structure, MEP and architecture</title>
-<g class="layer" data-layer="grid" style="--dy:70px;--i:0"><g class="layer__in"><polygon class="fill-1 ln" points="0,0 207.8,120 52,210 -155.9,90"/><line class="ln-c" x1="27.7" y1="-16" x2="-173.2" y2="100"/><circle class="bub" cx="38.1" cy="-22" r="8"/><text class="bub-t" x="38.1" y="-18.5">A</text><line class="ln-c" x1="79.7" y1="14" x2="-121.2" y2="130"/><circle class="bub" cx="90.1" cy="8" r="8"/><text class="bub-t" x="90.1" y="11.5">B</text><line class="ln-c" x1="131.6" y1="44" x2="-69.3" y2="160"/><circle class="bub" cx="142" cy="38" r="8"/><text class="bub-t" x="142" y="41.5">C</text><line class="ln-c" x1="183.6" y1="74" x2="-17.3" y2="190"/><circle class="bub" cx="194" cy="68" r="8"/><text class="bub-t" x="194" y="71.5">D</text><line class="ln-c" x1="235.6" y1="104" x2="34.6" y2="220"/><circle class="bub" cx="246" cy="98" r="8"/><text class="bub-t" x="246" y="101.5">E</text><line class="ln-c" x1="-27.7" y1="-16" x2="225.2" y2="130"/><circle class="bub" cx="-38.1" cy="-22" r="8"/><text class="bub-t" x="-38.1" y="-18.5">1</text><line class="ln-c" x1="-79.7" y1="14" x2="173.2" y2="160"/><circle class="bub" cx="-90.1" cy="8" r="8"/><text class="bub-t" x="-90.1" y="11.5">2</text><line class="ln-c" x1="-131.6" y1="44" x2="121.2" y2="190"/><circle class="bub" cx="-142" cy="38" r="8"/><text class="bub-t" x="-142" y="41.5">3</text><line class="ln-c" x1="-183.6" y1="74" x2="69.3" y2="220"/><circle class="bub" cx="-194" cy="68" r="8"/><text class="bub-t" x="-194" y="71.5">4</text><line class="ln-t" x1="-185.3" y1="107" x2="22.5" y2="227"/><line class="ln-t" x1="-178.4" y1="103" x2="-192.3" y2="111"/><line class="ln-t" x1="29.4" y1="223" x2="15.6" y2="231"/><text class="dim-t" x="-73.4" y="183">24 000</text></g></g>
-<g class="layer" data-layer="structure" style="--dy:0px;--i:1"><g class="layer__in"><polygon class="fill-2 ln" points="-155.9,53 52,173 52,170 -155.9,50"/><polygon class="fill-2 ln" points="207.8,83 52,173 52,170 207.8,80"/><polygon class="fill-1 ln" points="0,-40 207.8,80 52,170 -155.9,50"/><polygon class="fill-2 ln" points="-155.9,13 52,133 52,130 -155.9,10"/><polygon class="fill-2 ln" points="207.8,43 52,133 52,130 207.8,40"/><polygon class="fill-1 ln" points="0,-80 207.8,40 52,130 -155.9,10"/><line class="ln-k" x1="0" y1="0" x2="0" y2="-37"/><line class="ln-k" x1="0" y1="-40" x2="0" y2="-77"/><line class="ln-k" x1="-52" y1="30" x2="-52" y2="-7"/><line class="ln-k" x1="-52" y1="-10" x2="-52" y2="-47"/><line class="ln-k" x1="-103.9" y1="60" x2="-103.9" y2="23"/><line class="ln-k" x1="-103.9" y1="20" x2="-103.9" y2="-17"/><line class="ln-k" x1="-155.9" y1="90" x2="-155.9" y2="53"/><line class="ln-k" x1="-155.9" y1="50" x2="-155.9" y2="13"/><line class="ln-k" x1="52" y1="30" x2="52" y2="-7"/><line class="ln-k" x1="52" y1="-10" x2="52" y2="-47"/><line class="ln-k" x1="0" y1="60" x2="0" y2="23"/><line class="ln-k" x1="0" y1="20" x2="0" y2="-17"/><line class="ln-k" x1="-52" y1="90" x2="-52" y2="53"/><line class="ln-k" x1="-52" y1="50" x2="-52" y2="13"/><line class="ln-k" x1="-103.9" y1="120" x2="-103.9" y2="83"/><line class="ln-k" x1="-103.9" y1="80" x2="-103.9" y2="43"/><line class="ln-k" x1="103.9" y1="60" x2="103.9" y2="23"/><line class="ln-k" x1="103.9" y1="20" x2="103.9" y2="-17"/><line class="ln-k" x1="52" y1="90" x2="52" y2="53"/><line class="ln-k" x1="52" y1="50" x2="52" y2="13"/><line class="ln-k" x1="0" y1="120" x2="0" y2="83"/><line class="ln-k" x1="0" y1="80" x2="0" y2="43"/><line class="ln-k" x1="-52" y1="150" x2="-52" y2="113"/><line class="ln-k" x1="-52" y1="110" x2="-52" y2="73"/><line class="ln-k" x1="155.9" y1="90" x2="155.9" y2="53"/><line class="ln-k" x1="155.9" y1="50" x2="155.9" y2="13"/><line class="ln-k" x1="103.9" y1="120" x2="103.9" y2="83"/><line class="ln-k" x1="103.9" y1="80" x2="103.9" y2="43"/><line class="ln-k" x1="52" y1="150" x2="52" y2="113"/><line class="ln-k" x1="52" y1="110" x2="52" y2="73"/><line class="ln-k" x1="0" y1="180" x2="0" y2="143"/><line class="ln-k" x1="0" y1="140" x2="0" y2="103"/><line class="ln-k" x1="207.8" y1="120" x2="207.8" y2="83"/><line class="ln-k" x1="207.8" y1="80" x2="207.8" y2="43"/><line class="ln-k" x1="155.9" y1="150" x2="155.9" y2="113"/><line class="ln-k" x1="155.9" y1="110" x2="155.9" y2="73"/><line class="ln-k" x1="103.9" y1="180" x2="103.9" y2="143"/><line class="ln-k" x1="103.9" y1="140" x2="103.9" y2="103"/><line class="ln-k" x1="52" y1="210" x2="52" y2="173"/><line class="ln-k" x1="52" y1="170" x2="52" y2="133"/><line class="ln-t" x1="0" y1="-34" x2="-155.9" y2="56"/><line class="ln-t" x1="52" y1="-4" x2="-103.9" y2="86"/><line class="ln-t" x1="103.9" y1="26" x2="-52" y2="116"/><line class="ln-t" x1="155.9" y1="56" x2="0" y2="146"/><line class="ln-t" x1="207.8" y1="86" x2="52" y2="176"/><line class="ln-t" x1="0" y1="-34" x2="207.8" y2="86"/><line class="ln-t" x1="-52" y1="-4" x2="155.9" y2="116"/><line class="ln-t" x1="-103.9" y1="26" x2="103.9" y2="146"/><line class="ln-t" x1="-155.9" y1="56" x2="52" y2="176"/><line class="ln-t" x1="0" y1="-74" x2="-155.9" y2="16"/><line class="ln-t" x1="52" y1="-44" x2="-103.9" y2="46"/><line class="ln-t" x1="103.9" y1="-14" x2="-52" y2="76"/><line class="ln-t" x1="155.9" y1="16" x2="0" y2="106"/><line class="ln-t" x1="207.8" y1="46" x2="52" y2="136"/><line class="ln-t" x1="0" y1="-74" x2="207.8" y2="46"/><line class="ln-t" x1="-52" y1="-44" x2="155.9" y2="76"/><line class="ln-t" x1="-103.9" y1="-14" x2="103.9" y2="106"/><line class="ln-t" x1="-155.9" y1="16" x2="52" y2="136"/></g></g>
-<g class="layer" data-layer="mep" style="--dy:-96px;--i:2"><g class="layer__in"><polygon class="fill-2 ln" points="-110.4,63.3 -104.4,66.8 -104.4,61.8 -110.4,58.3"/><polygon class="fill-2 ln" points="-54.1,37.8 -104.4,66.8 -104.4,61.8 -54.1,32.8"/><polygon class="fill-3 ln" points="-60.2,29.3 -54.1,32.8 -104.4,61.8 -110.4,58.3"/><polygon class="fill-1 ln" points="-114.3,62 -100.5,70 -112.6,77 -126.4,69"/><polygon class="fill-2 ln" points="-58.5,93.3 -52.4,96.8 -52.4,91.8 -58.5,88.3"/><polygon class="fill-2 ln" points="-2.2,67.8 -52.4,96.8 -52.4,91.8 -2.2,62.8"/><polygon class="fill-3 ln" points="-8.2,59.3 -2.2,62.8 -52.4,91.8 -58.5,88.3"/><polygon class="fill-1 ln" points="-62.4,92 -48.5,100 -60.6,107 -74.5,99"/><polygon class="fill-2 ln" points="-6.5,123.3 -0.4,126.8 -0.4,121.8 -6.5,118.3"/><polygon class="fill-2 ln" points="49.8,97.8 -0.4,126.8 -0.4,121.8 49.8,92.8"/><polygon class="fill-3 ln" points="43.7,89.3 49.8,92.8 -0.4,121.8 -6.5,118.3"/><polygon class="fill-1 ln" points="-10.4,122 3.5,130 -8.7,137 -22.5,129"/><polygon class="fill-2 ln" points="45.5,153.3 51.5,156.8 51.5,151.8 45.5,148.3"/><polygon class="fill-2 ln" points="101.8,127.8 51.5,156.8 51.5,151.8 101.8,122.8"/><polygon class="fill-3 ln" points="95.7,119.3 101.8,122.8 51.5,151.8 45.5,148.3"/><polygon class="fill-1 ln" points="41.6,152 55.4,160 43.3,167 29.4,159"/><polygon class="fill-2 ln" points="-77.9,22 119.5,136 119.5,127.5 -77.9,13.5"/><polygon class="fill-2 ln" points="129.9,130 119.5,136 119.5,127.5 129.9,121.5"/><polygon class="fill-3 ln" points="-67.5,7.5 129.9,121.5 119.5,127.5 -77.9,13.5"/><line class="ln-p" x1="-20.8" y1="-12" x2="176.7" y2="102"/><line class="ln-p" x1="164.5" y1="125" x2="164.5" y2="95"/><line class="ln-p" x1="164.5" y1="95" x2="117.8" y2="122"/><line class="ln-p2" x1="-112.6" y1="63" x2="60.6" y2="163"/></g></g>
-<g class="layer" data-layer="arch" style="--dy:-196px;--i:3"><g class="layer__in"><line class="ln-h" x1="0" y1="0" x2="207.8" y2="120"/><line class="ln-h" x1="0" y1="0" x2="-155.9" y2="90"/><line class="ln-h" x1="0" y1="0" x2="0" y2="-88"/><polygon class="fill-2 ln" points="-155.9,90 52,210 52,122 -155.9,2"/><polygon class="fill-2 ln" points="207.8,120 52,210 52,122 207.8,32"/><polygon class="fill-1 ln" points="0,-88 207.8,32 52,122 -155.9,2"/><polygon class="ln-t none" points="0,-77 199.2,38 52,123 -147.2,8"/><polygon class="glz ln" points="-147.2,85 -77.9,125 -77.9,105 -147.2,65"/><line class="ln-t" x1="-129.9" y1="95" x2="-129.9" y2="75"/><line class="ln-t" x1="-112.6" y1="105" x2="-112.6" y2="85"/><line class="ln-t" x1="-95.3" y1="115" x2="-95.3" y2="95"/><polygon class="glz ln" points="-26,155 43.3,195 43.3,175 -26,135"/><line class="ln-t" x1="-8.7" y1="165" x2="-8.7" y2="145"/><line class="ln-t" x1="8.7" y1="175" x2="8.7" y2="155"/><line class="ln-t" x1="26" y1="185" x2="26" y2="165"/><polygon class="glz ln" points="199.2,115 60.6,195 60.6,175 199.2,95"/><line class="ln-t" x1="181.9" y1="125" x2="181.9" y2="105"/><line class="ln-t" x1="164.5" y1="135" x2="164.5" y2="115"/><line class="ln-t" x1="147.2" y1="145" x2="147.2" y2="125"/><line class="ln-t" x1="129.9" y1="155" x2="129.9" y2="135"/><line class="ln-t" x1="112.6" y1="165" x2="112.6" y2="145"/><line class="ln-t" x1="95.3" y1="175" x2="95.3" y2="155"/><line class="ln-t" x1="77.9" y1="185" x2="77.9" y2="165"/><polygon class="glz ln" points="-147.2,45 43.3,155 43.3,135 -147.2,25"/><line class="ln-t" x1="-129.9" y1="55" x2="-129.9" y2="35"/><line class="ln-t" x1="-112.6" y1="65" x2="-112.6" y2="45"/><line class="ln-t" x1="-95.3" y1="75" x2="-95.3" y2="55"/><line class="ln-t" x1="-77.9" y1="85" x2="-77.9" y2="65"/><line class="ln-t" x1="-60.6" y1="95" x2="-60.6" y2="75"/><line class="ln-t" x1="-43.3" y1="105" x2="-43.3" y2="85"/><line class="ln-t" x1="-26" y1="115" x2="-26" y2="95"/><line class="ln-t" x1="-8.7" y1="125" x2="-8.7" y2="105"/><line class="ln-t" x1="8.7" y1="135" x2="8.7" y2="115"/><line class="ln-t" x1="26" y1="145" x2="26" y2="125"/><polygon class="glz ln" points="199.2,75 60.6,155 60.6,135 199.2,55"/><line class="ln-t" x1="181.9" y1="85" x2="181.9" y2="65"/><line class="ln-t" x1="164.5" y1="95" x2="164.5" y2="75"/><line class="ln-t" x1="147.2" y1="105" x2="147.2" y2="85"/><line class="ln-t" x1="129.9" y1="115" x2="129.9" y2="95"/><line class="ln-t" x1="112.6" y1="125" x2="112.6" y2="105"/><line class="ln-t" x1="95.3" y1="135" x2="95.3" y2="115"/><line class="ln-t" x1="77.9" y1="145" x2="77.9" y2="125"/><polygon class="glz ln" points="-69.3,140 -34.6,160 -34.6,128 -69.3,108"/><line class="ln-t" x1="-52" y1="150" x2="-52" y2="118"/></g></g>
+<g class="layer" data-layer="grid" style="--dy:70px;--i:0"><g class="layer__in"><polygon class="fill-1 ln" pathLength="1" points="0,0 207.8,120 52,210 -155.9,90"/><line class="ln-c" x1="27.7" y1="-16" x2="-173.2" y2="100"/><circle class="bub" cx="38.1" cy="-22" r="8"/><text class="bub-t" x="38.1" y="-18.5">A</text><line class="ln-c" x1="79.7" y1="14" x2="-121.2" y2="130"/><circle class="bub" cx="90.1" cy="8" r="8"/><text class="bub-t" x="90.1" y="11.5">B</text><line class="ln-c" x1="131.6" y1="44" x2="-69.3" y2="160"/><circle class="bub" cx="142" cy="38" r="8"/><text class="bub-t" x="142" y="41.5">C</text><line class="ln-c" x1="183.6" y1="74" x2="-17.3" y2="190"/><circle class="bub" cx="194" cy="68" r="8"/><text class="bub-t" x="194" y="71.5">D</text><line class="ln-c" x1="235.6" y1="104" x2="34.6" y2="220"/><circle class="bub" cx="246" cy="98" r="8"/><text class="bub-t" x="246" y="101.5">E</text><line class="ln-c" x1="-27.7" y1="-16" x2="225.2" y2="130"/><circle class="bub" cx="-38.1" cy="-22" r="8"/><text class="bub-t" x="-38.1" y="-18.5">1</text><line class="ln-c" x1="-79.7" y1="14" x2="173.2" y2="160"/><circle class="bub" cx="-90.1" cy="8" r="8"/><text class="bub-t" x="-90.1" y="11.5">2</text><line class="ln-c" x1="-131.6" y1="44" x2="121.2" y2="190"/><circle class="bub" cx="-142" cy="38" r="8"/><text class="bub-t" x="-142" y="41.5">3</text><line class="ln-c" x1="-183.6" y1="74" x2="69.3" y2="220"/><circle class="bub" cx="-194" cy="68" r="8"/><text class="bub-t" x="-194" y="71.5">4</text><line class="ln-t" pathLength="1" x1="-185.3" y1="107" x2="22.5" y2="227"/><line class="ln-t" pathLength="1" x1="-178.4" y1="103" x2="-192.3" y2="111"/><line class="ln-t" pathLength="1" x1="29.4" y1="223" x2="15.6" y2="231"/><text class="dim-t" x="-73.4" y="183">24 000</text></g></g>
+<g class="layer" data-layer="structure" style="--dy:0px;--i:1"><g class="layer__in"><polygon class="fill-2 ln" pathLength="1" points="-155.9,53 52,173 52,170 -155.9,50"/><polygon class="fill-2 ln" pathLength="1" points="207.8,83 52,173 52,170 207.8,80"/><polygon class="fill-1 ln" pathLength="1" points="0,-40 207.8,80 52,170 -155.9,50"/><polygon class="fill-2 ln" pathLength="1" points="-155.9,13 52,133 52,130 -155.9,10"/><polygon class="fill-2 ln" pathLength="1" points="207.8,43 52,133 52,130 207.8,40"/><polygon class="fill-1 ln" pathLength="1" points="0,-80 207.8,40 52,130 -155.9,10"/><line class="ln-k" pathLength="1" x1="0" y1="0" x2="0" y2="-37"/><line class="ln-k" pathLength="1" x1="0" y1="-40" x2="0" y2="-77"/><line class="ln-k" pathLength="1" x1="-52" y1="30" x2="-52" y2="-7"/><line class="ln-k" pathLength="1" x1="-52" y1="-10" x2="-52" y2="-47"/><line class="ln-k" pathLength="1" x1="-103.9" y1="60" x2="-103.9" y2="23"/><line class="ln-k" pathLength="1" x1="-103.9" y1="20" x2="-103.9" y2="-17"/><line class="ln-k" pathLength="1" x1="-155.9" y1="90" x2="-155.9" y2="53"/><line class="ln-k" pathLength="1" x1="-155.9" y1="50" x2="-155.9" y2="13"/><line class="ln-k" pathLength="1" x1="52" y1="30" x2="52" y2="-7"/><line class="ln-k" pathLength="1" x1="52" y1="-10" x2="52" y2="-47"/><line class="ln-k" pathLength="1" x1="0" y1="60" x2="0" y2="23"/><line class="ln-k" pathLength="1" x1="0" y1="20" x2="0" y2="-17"/><line class="ln-k" pathLength="1" x1="-52" y1="90" x2="-52" y2="53"/><line class="ln-k" pathLength="1" x1="-52" y1="50" x2="-52" y2="13"/><line class="ln-k" pathLength="1" x1="-103.9" y1="120" x2="-103.9" y2="83"/><line class="ln-k" pathLength="1" x1="-103.9" y1="80" x2="-103.9" y2="43"/><line class="ln-k" pathLength="1" x1="103.9" y1="60" x2="103.9" y2="23"/><line class="ln-k" pathLength="1" x1="103.9" y1="20" x2="103.9" y2="-17"/><line class="ln-k" pathLength="1" x1="52" y1="90" x2="52" y2="53"/><line class="ln-k" pathLength="1" x1="52" y1="50" x2="52" y2="13"/><line class="ln-k" pathLength="1" x1="0" y1="120" x2="0" y2="83"/><line class="ln-k" pathLength="1" x1="0" y1="80" x2="0" y2="43"/><line class="ln-k" pathLength="1" x1="-52" y1="150" x2="-52" y2="113"/><line class="ln-k" pathLength="1" x1="-52" y1="110" x2="-52" y2="73"/><line class="ln-k" pathLength="1" x1="155.9" y1="90" x2="155.9" y2="53"/><line class="ln-k" pathLength="1" x1="155.9" y1="50" x2="155.9" y2="13"/><line class="ln-k" pathLength="1" x1="103.9" y1="120" x2="103.9" y2="83"/><line class="ln-k" pathLength="1" x1="103.9" y1="80" x2="103.9" y2="43"/><line class="ln-k" pathLength="1" x1="52" y1="150" x2="52" y2="113"/><line class="ln-k" pathLength="1" x1="52" y1="110" x2="52" y2="73"/><line class="ln-k" pathLength="1" x1="0" y1="180" x2="0" y2="143"/><line class="ln-k" pathLength="1" x1="0" y1="140" x2="0" y2="103"/><line class="ln-k" pathLength="1" x1="207.8" y1="120" x2="207.8" y2="83"/><line class="ln-k" pathLength="1" x1="207.8" y1="80" x2="207.8" y2="43"/><line class="ln-k" pathLength="1" x1="155.9" y1="150" x2="155.9" y2="113"/><line class="ln-k" pathLength="1" x1="155.9" y1="110" x2="155.9" y2="73"/><line class="ln-k" pathLength="1" x1="103.9" y1="180" x2="103.9" y2="143"/><line class="ln-k" pathLength="1" x1="103.9" y1="140" x2="103.9" y2="103"/><line class="ln-k" pathLength="1" x1="52" y1="210" x2="52" y2="173"/><line class="ln-k" pathLength="1" x1="52" y1="170" x2="52" y2="133"/><line class="ln-t" pathLength="1" x1="0" y1="-34" x2="-155.9" y2="56"/><line class="ln-t" pathLength="1" x1="52" y1="-4" x2="-103.9" y2="86"/><line class="ln-t" pathLength="1" x1="103.9" y1="26" x2="-52" y2="116"/><line class="ln-t" pathLength="1" x1="155.9" y1="56" x2="0" y2="146"/><line class="ln-t" pathLength="1" x1="207.8" y1="86" x2="52" y2="176"/><line class="ln-t" pathLength="1" x1="0" y1="-34" x2="207.8" y2="86"/><line class="ln-t" pathLength="1" x1="-52" y1="-4" x2="155.9" y2="116"/><line class="ln-t" pathLength="1" x1="-103.9" y1="26" x2="103.9" y2="146"/><line class="ln-t" pathLength="1" x1="-155.9" y1="56" x2="52" y2="176"/><line class="ln-t" pathLength="1" x1="0" y1="-74" x2="-155.9" y2="16"/><line class="ln-t" pathLength="1" x1="52" y1="-44" x2="-103.9" y2="46"/><line class="ln-t" pathLength="1" x1="103.9" y1="-14" x2="-52" y2="76"/><line class="ln-t" pathLength="1" x1="155.9" y1="16" x2="0" y2="106"/><line class="ln-t" pathLength="1" x1="207.8" y1="46" x2="52" y2="136"/><line class="ln-t" pathLength="1" x1="0" y1="-74" x2="207.8" y2="46"/><line class="ln-t" pathLength="1" x1="-52" y1="-44" x2="155.9" y2="76"/><line class="ln-t" pathLength="1" x1="-103.9" y1="-14" x2="103.9" y2="106"/><line class="ln-t" pathLength="1" x1="-155.9" y1="16" x2="52" y2="136"/></g></g>
+<g class="layer" data-layer="mep" style="--dy:-96px;--i:2"><g class="layer__in"><polygon class="fill-2 ln" pathLength="1" points="-110.4,63.3 -104.4,66.8 -104.4,61.8 -110.4,58.3"/><polygon class="fill-2 ln" pathLength="1" points="-54.1,37.8 -104.4,66.8 -104.4,61.8 -54.1,32.8"/><polygon class="fill-3 ln" pathLength="1" points="-60.2,29.3 -54.1,32.8 -104.4,61.8 -110.4,58.3"/><polygon class="fill-1 ln" pathLength="1" points="-114.3,62 -100.5,70 -112.6,77 -126.4,69"/><polygon class="fill-2 ln" pathLength="1" points="-58.5,93.3 -52.4,96.8 -52.4,91.8 -58.5,88.3"/><polygon class="fill-2 ln" pathLength="1" points="-2.2,67.8 -52.4,96.8 -52.4,91.8 -2.2,62.8"/><polygon class="fill-3 ln" pathLength="1" points="-8.2,59.3 -2.2,62.8 -52.4,91.8 -58.5,88.3"/><polygon class="fill-1 ln" pathLength="1" points="-62.4,92 -48.5,100 -60.6,107 -74.5,99"/><polygon class="fill-2 ln" pathLength="1" points="-6.5,123.3 -0.4,126.8 -0.4,121.8 -6.5,118.3"/><polygon class="fill-2 ln" pathLength="1" points="49.8,97.8 -0.4,126.8 -0.4,121.8 49.8,92.8"/><polygon class="fill-3 ln" pathLength="1" points="43.7,89.3 49.8,92.8 -0.4,121.8 -6.5,118.3"/><polygon class="fill-1 ln" pathLength="1" points="-10.4,122 3.5,130 -8.7,137 -22.5,129"/><polygon class="fill-2 ln" pathLength="1" points="45.5,153.3 51.5,156.8 51.5,151.8 45.5,148.3"/><polygon class="fill-2 ln" pathLength="1" points="101.8,127.8 51.5,156.8 51.5,151.8 101.8,122.8"/><polygon class="fill-3 ln" pathLength="1" points="95.7,119.3 101.8,122.8 51.5,151.8 45.5,148.3"/><polygon class="fill-1 ln" pathLength="1" points="41.6,152 55.4,160 43.3,167 29.4,159"/><polygon class="fill-2 ln" pathLength="1" points="-77.9,22 119.5,136 119.5,127.5 -77.9,13.5"/><polygon class="fill-2 ln" pathLength="1" points="129.9,130 119.5,136 119.5,127.5 129.9,121.5"/><polygon class="fill-3 ln" pathLength="1" points="-67.5,7.5 129.9,121.5 119.5,127.5 -77.9,13.5"/><line class="ln-p" pathLength="1" x1="-20.8" y1="-12" x2="176.7" y2="102"/><line class="ln-p" pathLength="1" x1="164.5" y1="125" x2="164.5" y2="95"/><line class="ln-p" pathLength="1" x1="164.5" y1="95" x2="117.8" y2="122"/><line class="ln-p2" x1="-112.6" y1="63" x2="60.6" y2="163"/></g></g>
+<g class="layer" data-layer="arch" style="--dy:-196px;--i:3"><g class="layer__in"><line class="ln-h" x1="0" y1="0" x2="207.8" y2="120"/><line class="ln-h" x1="0" y1="0" x2="-155.9" y2="90"/><line class="ln-h" x1="0" y1="0" x2="0" y2="-88"/><polygon class="fill-2 ln" pathLength="1" points="-155.9,90 52,210 52,122 -155.9,2"/><polygon class="fill-2 ln" pathLength="1" points="207.8,120 52,210 52,122 207.8,32"/><polygon class="fill-1 ln" pathLength="1" points="0,-88 207.8,32 52,122 -155.9,2"/><polygon class="ln-t none" pathLength="1" points="0,-77 199.2,38 52,123 -147.2,8"/><polygon class="glz ln" pathLength="1" points="-147.2,85 -77.9,125 -77.9,105 -147.2,65"/><line class="ln-t" pathLength="1" x1="-129.9" y1="95" x2="-129.9" y2="75"/><line class="ln-t" pathLength="1" x1="-112.6" y1="105" x2="-112.6" y2="85"/><line class="ln-t" pathLength="1" x1="-95.3" y1="115" x2="-95.3" y2="95"/><polygon class="glz ln" pathLength="1" points="-26,155 43.3,195 43.3,175 -26,135"/><line class="ln-t" pathLength="1" x1="-8.7" y1="165" x2="-8.7" y2="145"/><line class="ln-t" pathLength="1" x1="8.7" y1="175" x2="8.7" y2="155"/><line class="ln-t" pathLength="1" x1="26" y1="185" x2="26" y2="165"/><polygon class="glz ln" pathLength="1" points="199.2,115 60.6,195 60.6,175 199.2,95"/><line class="ln-t" pathLength="1" x1="181.9" y1="125" x2="181.9" y2="105"/><line class="ln-t" pathLength="1" x1="164.5" y1="135" x2="164.5" y2="115"/><line class="ln-t" pathLength="1" x1="147.2" y1="145" x2="147.2" y2="125"/><line class="ln-t" pathLength="1" x1="129.9" y1="155" x2="129.9" y2="135"/><line class="ln-t" pathLength="1" x1="112.6" y1="165" x2="112.6" y2="145"/><line class="ln-t" pathLength="1" x1="95.3" y1="175" x2="95.3" y2="155"/><line class="ln-t" pathLength="1" x1="77.9" y1="185" x2="77.9" y2="165"/><polygon class="glz ln" pathLength="1" points="-147.2,45 43.3,155 43.3,135 -147.2,25"/><line class="ln-t" pathLength="1" x1="-129.9" y1="55" x2="-129.9" y2="35"/><line class="ln-t" pathLength="1" x1="-112.6" y1="65" x2="-112.6" y2="45"/><line class="ln-t" pathLength="1" x1="-95.3" y1="75" x2="-95.3" y2="55"/><line class="ln-t" pathLength="1" x1="-77.9" y1="85" x2="-77.9" y2="65"/><line class="ln-t" pathLength="1" x1="-60.6" y1="95" x2="-60.6" y2="75"/><line class="ln-t" pathLength="1" x1="-43.3" y1="105" x2="-43.3" y2="85"/><line class="ln-t" pathLength="1" x1="-26" y1="115" x2="-26" y2="95"/><line class="ln-t" pathLength="1" x1="-8.7" y1="125" x2="-8.7" y2="105"/><line class="ln-t" pathLength="1" x1="8.7" y1="135" x2="8.7" y2="115"/><line class="ln-t" pathLength="1" x1="26" y1="145" x2="26" y2="125"/><polygon class="glz ln" pathLength="1" points="199.2,75 60.6,155 60.6,135 199.2,55"/><line class="ln-t" pathLength="1" x1="181.9" y1="85" x2="181.9" y2="65"/><line class="ln-t" pathLength="1" x1="164.5" y1="95" x2="164.5" y2="75"/><line class="ln-t" pathLength="1" x1="147.2" y1="105" x2="147.2" y2="85"/><line class="ln-t" pathLength="1" x1="129.9" y1="115" x2="129.9" y2="95"/><line class="ln-t" pathLength="1" x1="112.6" y1="125" x2="112.6" y2="105"/><line class="ln-t" pathLength="1" x1="95.3" y1="135" x2="95.3" y2="115"/><line class="ln-t" pathLength="1" x1="77.9" y1="145" x2="77.9" y2="125"/><polygon class="glz ln" pathLength="1" points="-69.3,140 -34.6,160 -34.6,128 -69.3,108"/><line class="ln-t" pathLength="1" x1="-52" y1="150" x2="-52" y2="118"/></g></g>
 <g class="clashes" aria-hidden="true"><g class="clash" style="--i:0"><circle class="clash-r" cx="-26" cy="39.5" r="11"/><line class="clash-x" x1="-31" y1="34.5" x2="-21" y2="44.5"/><line class="clash-x" x1="-31" y1="44.5" x2="-21" y2="34.5"/></g><g class="clash" style="--i:1"><circle class="clash-r" cx="26" cy="69.5" r="11"/><line class="clash-x" x1="21" y1="64.5" x2="31" y2="74.5"/><line class="clash-x" x1="21" y1="74.5" x2="31" y2="64.5"/></g><g class="clash" style="--i:2"><circle class="clash-r" cx="77.9" cy="99.5" r="11"/><line class="clash-x" x1="72.9" y1="94.5" x2="82.9" y2="104.5"/><line class="clash-x" x1="72.9" y1="104.5" x2="82.9" y2="94.5"/></g></g>
 </svg>
+        </div>
         <div class="viz__controls">
           <fieldset class="seg-wrap">
             <legend>Model view</legend>
@@ -471,16 +558,26 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
     </div>
   </section>
 
+  <!-- Live strip: hidden until the site's public feed answers -->
+  <section class="live" id="live" aria-label="Live from the community" hidden>
+    <div class="container live__in">
+      <p class="live__status" role="status">Live</p>
+      <div class="live__fig"><b data-live="members"></b><span>members</span></div>
+      <div class="live__fig"><b data-live="jobs"></b><span>open BIM jobs</span></div>
+      <div class="live__fig"><b data-live="questions"></b><span>questions answered</span></div>
+    </div>
+  </section>
+
   <!-- Profile -->
   <section class="section" id="profile" aria-labelledby="profile-h">
     <div class="container">
-      <div class="head head--split">
+      <div data-reveal class="head head--split">
         <h2 id="profile-h">One profile runs your BIM career</h2>
         <p class="lead">Build it once. It feeds your resume, your portfolio and every job match.</p>
       </div>
       <div class="split">
         <figure style="margin:0">
-          <div class="frame profile" data-slot="profile" data-kind="product" data-alt="Screenshot of a member's public profile page on the live platform">
+          <div data-reveal class="frame profile" data-slot="profile" data-kind="product" data-alt="Screenshot of a member's public profile page on the live platform">
             <div class="profile__top">
               <div class="avatar" aria-hidden="true">SB</div>
               <div>
@@ -509,7 +606,20 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
         </figure>
         <dl class="points">
           <div><dt>BIM resume builder</dt><dd>Generate a resume straight from your profile, in a format recruiters can parse.</dd></div>
-          <div><dt>Resume score</dt><dd>A 100-point rubric across eight areas, with every point explained.</dd></div>
+          <div><dt>Resume score</dt><dd>A 100-point rubric across eight areas, with every point explained.
+            <div class="score" data-reveal aria-label="Sample resume score">
+              <p class="score__total"><b>82</b><span>out of 100, sample</span></p>
+              <ul>
+                <li>BIM experience<i style="--v:90"></i></li>
+                <li>ATS structure<i style="--v:85"></i></li>
+                <li>Software evidence<i style="--v:95"></i></li>
+                <li>Project evidence<i style="--v:70"></i></li>
+                <li>Achievements<i style="--v:60"></i></li>
+                <li>Terminology<i style="--v:88"></i></li>
+                <li>Education<i style="--v:80"></i></li>
+                <li>Portfolio<i style="--v:75"></i></li>
+              </ul>
+            </div></dd></div>
           <div><dt>Job matching</dt><dd>Each BIM role shows which of your skills match, and which are missing.</dd></div>
         </dl>
       </div>
@@ -525,7 +635,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
         <a class="btn" href="#join">Ask a question</a>
       </div>
       <div>
-        <ul class="rows" aria-label="Example questions">
+        <ul class="rows" data-reveal aria-label="Example questions">
           <li><h3>How do I fix a Revit shared coordinates issue?</h3><ul class="tags"><li class="tag">Revit</li><li class="tag">Coordination</li></ul></li>
           <li><h3>How should MEP clashes be prioritised?</h3><ul class="tags"><li class="tag">MEP</li><li class="tag">Navisworks</li></ul></li>
           <li><h3>How should IFC exports be validated?</h3><ul class="tags"><li class="tag">IFC</li><li class="tag">Interoperability</li></ul></li>
@@ -540,7 +650,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   <!-- Tools, on the light print -->
   <section class="sheet band" id="tools" aria-labelledby="tools-h">
     <div class="container">
-      <div class="head head--split">
+      <div data-reveal class="head head--split">
         <h2 id="tools-h">Free BIM tools for daily work</h2>
         <p class="lead">Career tools and technical references, free for every member.</p>
       </div>
@@ -572,7 +682,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
           </div>
         </div>
 
-        <div class="finder">
+        <div class="finder" data-reveal style="--i:1">
           <h3 id="finder-h">Try one: Revit shortcuts</h3>
           <div class="field">
             <label for="key-q">Search by command or key</label>
@@ -620,7 +730,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   <!-- Learning -->
   <section class="section" id="learn" aria-labelledby="learn-h">
     <div class="container">
-      <div class="head head--split">
+      <div data-reveal class="head head--split">
         <h2 id="learn-h">Learning paths for every discipline</h2>
         <p class="lead">Free courses that record progress on your profile.</p>
       </div>
@@ -650,7 +760,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
   <!-- Groups -->
   <section class="section section--l" id="groups" aria-labelledby="groups-h">
     <div class="container">
-      <div class="head">
+      <div data-reveal class="head">
         <h2 id="groups-h">Groups by discipline and by country</h2>
       </div>
       <div class="groups">
@@ -666,10 +776,19 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
           </ul>
         </div>
         <div class="regions">
-          <h3>Regional groups</h3>
-          <ul>
-            <li>UAE</li><li>Saudi Arabia</li><li>Qatar</li><li>Bahrain</li><li>India</li><li>Pakistan</li>
-            <li>Egypt</li><li>Philippines</li><li>United Kingdom</li><li>United States</li><li>Australia</li>
+          <h3>Regional groups, and the time there now</h3>
+          <ul class="clocks">
+            <li data-tz="Asia/Dubai"><span><span class="c-name">UAE</span><span class="c-city">Dubai</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Asia/Riyadh"><span><span class="c-name">Saudi Arabia</span><span class="c-city">Riyadh</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Asia/Qatar"><span><span class="c-name">Qatar</span><span class="c-city">Doha</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Asia/Bahrain"><span><span class="c-name">Bahrain</span><span class="c-city">Manama</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Asia/Kolkata"><span><span class="c-name">India</span><span class="c-city">Mumbai</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Asia/Karachi"><span><span class="c-name">Pakistan</span><span class="c-city">Karachi</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Africa/Cairo"><span><span class="c-name">Egypt</span><span class="c-city">Cairo</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Asia/Manila"><span><span class="c-name">Philippines</span><span class="c-city">Manila</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Europe/London"><span><span class="c-name">United Kingdom</span><span class="c-city">London</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="America/New_York"><span><span class="c-name">United States</span><span class="c-city">New York</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
+            <li data-tz="Australia/Sydney"><span><span class="c-name">Australia</span><span class="c-city">Sydney</span></span><span><time>--:--</time><span class="c-state"></span></span></li>
           </ul>
           <p class="caption">Each regional group opens as members in that country join.</p>
         </div>
@@ -739,6 +858,74 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 
 <script>
 (() => {
+  /* Loader: lifts when the page and fonts are ready, never before 1.4s, never after 3s */
+  const root = document.documentElement;
+  const step = document.querySelector('.loader__step');
+  const steps = ['Setting out grids', 'Placing structure', 'Routing MEP', 'Closing the envelope', 'Federating the model'];
+  let si = 0;
+  const ticker = setInterval(() => { si = Math.min(si + 1, steps.length - 1); if (step) step.textContent = steps[si]; }, 260);
+  const t0 = performance.now();
+  let done = false;
+  const lift = () => {
+    if (done) return; done = true;
+    setTimeout(() => { clearInterval(ticker); root.classList.add('is-loaded'); }, Math.max(0, 1400 - (performance.now() - t0)));
+  };
+  Promise.all([
+    new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))),
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+  ]).then(lift);
+  setTimeout(lift, 3000);
+
+  /* One reveal down the page */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); e.target.querySelectorAll('.score').forEach((x) => x.classList.add('is-in')); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+  }
+
+  /* Live local time for each regional group, from the visitor's own clock */
+  const clocks = [...document.querySelectorAll('.clocks [data-tz]')];
+  const tick = () => {
+    const now = new Date();
+    clocks.forEach((li) => {
+      const tz = li.dataset.tz;
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', weekday: 'short', hourCycle: 'h23' }).formatToParts(now).map((p) => [p.type, p.value]));
+      const t = li.querySelector('time');
+      t.textContent = `${parts.hour}:${parts.minute}`;
+      t.dateTime = now.toISOString();
+      const h = Number(parts.hour);
+      const working = h >= 9 && h < 18;
+      li.classList.toggle('is-working', working);
+      li.querySelector('.c-state').textContent = `${parts.weekday}, ${working ? 'working hours' : h >= 6 && h < 9 ? 'early' : h >= 18 && h < 23 ? 'evening' : 'night'}`;
+    });
+  };
+  if (clocks.length) { tick(); setInterval(tick, 15000); }
+
+  /* Live figures from the site's public feed.
+     Set LIVE_FEED to the JSON endpoint, e.g. 'https://bimprofessionals.community/api/public/stats',
+     returning { "members": 1234, "jobs": 56, "questions": 789 }. Until it answers, the strip stays hidden. */
+  const LIVE_FEED = '';
+  const live = document.getElementById('live');
+  const fmt = new Intl.NumberFormat('en');
+  const pull = () => fetch(LIVE_FEED, { headers: { accept: 'application/json' }, cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      let any = false;
+      live.querySelectorAll('[data-live]').forEach((el) => {
+        const v = d[el.dataset.live];
+        el.parentElement.hidden = typeof v !== 'number';
+        if (typeof v === 'number') { el.textContent = fmt.format(v); any = true; }
+      });
+      live.hidden = !any;
+      const at = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(new Date());
+      live.querySelector('.live__status').textContent = `Live, updated ${at}`;
+    })
+    .catch(() => { /* feed unreachable: keep the strip hidden, invent nothing */ });
+  if (LIVE_FEED && live) { pull(); setInterval(pull, 60000); }
+
   /* Federated model */
   const viz = document.querySelector('.viz');
   if (viz) {
