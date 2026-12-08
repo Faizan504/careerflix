@@ -20,7 +20,7 @@ body{font-family:Hind,system-ui,sans-serif;font-size:17px;color:var(--blk);backg
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.w{max-width:1280px;margin:0 auto;padding:0 32px}
+.w{max-width:1440px;margin:0 auto;padding:0 32px}
 h1,h2,h3,h4{font-family:Sora,sans-serif;line-height:1.1;letter-spacing:-.025em}
 h2{font-size:clamp(2.1rem,4.2vw,3.4rem);font-weight:700}
 h2 em,h1 em{font-style:normal;color:var(--or)}
@@ -347,6 +347,7 @@ footer a:hover{color:var(--or)}
 
 /* ===== shared additions: inner pages ===== */
 .burger{width:44px;height:44px;place-items:center;border-radius:8px}@media(max-width:1200px){.burger{display:grid!important}.menu.open{max-height:calc(100vh - 120px);overflow-y:auto}}
+.nav .logo{flex:none;display:flex;align-items:center}.nav .logo img{height:44px;width:auto;max-width:none;display:block}.menu{flex:1;justify-content:center}
 .skip{position:absolute;left:-999px;top:0;background:var(--or);color:#fff;padding:10px 16px;z-index:999}.skip:focus{left:10px}
 .dd-p.sm{width:300px;grid-template-columns:1fr}
 .dd-p .all{grid-column:1/-1;border-top:1px solid var(--ln);margin-top:4px}

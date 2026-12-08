@@ -24,6 +24,7 @@ IMG = dict(plans='1503387762-592deb58ef4e', screens='1581094794329-c8112a89af12'
 def I(k, w=1200): return U(IMG[k], w)
 
 esc = html.escape
+LOGO_W = 'data:image/png;base64,' + base64.b64encode(open(LOGO_DIR + '/logo-white-small.png', 'rb').read()).decode()
 
 # ------------------------------------------------------------------ navigation
 SERVICES = [  # slug, name, icon, short
@@ -58,7 +59,7 @@ def header(depth, active=''):
   <div class="r"><a href="tel:{PHONE_T}"><i class="ph ph-phone"></i> {PHONE}</a><a href="mailto:{EMAIL}" class="hm"><i class="ph ph-envelope-simple"></i> {EMAIL}</a><a href="{L('careers')}" class="hm">Careers</a></div>
 </div></div>
 <header><div class="w nav">
-  <a href="{L('')}" class="logo" aria-label="AEC7D home"><img src="{r}assets/img/aec7d-logo-white.webp" alt="AEC7D logo" width="160" height="44"></a>
+  <a href="{L('')}" class="logo" aria-label="AEC7D home"><img src="{LOGO_W}" alt="AEC7D logo" width="128" height="44"></a>
   <nav class="menu" id="menu" aria-label="Main">
     {a('about-aec7d','About')}
     <div class="dd"><span>BIM Services <i class="ph ph-caret-down"></i></span><div class="dd-p">{svc}<a href="{L('bim-services-dubai')}" class="all"><i class="ph ph-squares-four"></i>All BIM services</a></div></div>
@@ -80,7 +81,7 @@ def footer(depth):
     soc = ''.join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}"><i class="ph ph-{n.lower()}-logo"></i></a>' for u, n in zip(SOCIAL, ['LinkedIn','Instagram','Facebook']))
     return f'''<footer><div class="w">
   <div class="ft">
-    <div><img src="{r}assets/img/aec7d-logo-white.webp" alt="AEC7D" width="168" height="46" loading="lazy" style="height:46px;width:auto"><p style="margin-top:18px;max-width:320px">AEC7D is a Dubai-based BIM services, BIM staffing and digital engineering company supporting construction and infrastructure projects across the UAE and GCC.</p><div class="soc">{soc}</div></div>
+    <div><img src="{LOGO_W}" alt="AEC7D" width="134" height="46" style="height:46px;width:auto"><p style="margin-top:18px;max-width:320px">AEC7D is a Dubai-based BIM services, BIM staffing and digital engineering company supporting construction and infrastructure projects across the UAE and GCC.</p><div class="soc">{soc}</div></div>
     <div><h5>BIM Services</h5><ul>{svc}<li><a href="{L('bim-services-dubai')}">All services</a></li></ul></div>
     <div><h5>Company</h5><ul><li><a href="{L('about-aec7d')}">About AEC7D</a></li><li><a href="{L('bim-staffing-dubai')}">BIM Staffing</a></li><li><a href="{L('bim-project-delivery')}">Project Delivery</a></li><li><a href="{L('industries')}">Industries</a></li><li><a href="{L('projects')}">Projects</a></li><li><a href="{L('technology-expertise')}">Technology</a></li><li><a href="{L('insights')}">Insights</a></li><li><a href="{L('careers')}">Careers</a></li></ul></div>
     <div><h5>GCC</h5><ul>{gcc}<li><a href="{L('gcc-locations')}">GCC coverage</a></li></ul></div>
@@ -764,7 +765,7 @@ FORM_CV = f'''<form class="fp on" data-form="careers" onsubmit="return aecSubmit
 def build_home():
     s = open(SRC_HOME, encoding='utf-8').read()
     # strip embedded base64 logos -> asset files
-    s = re.sub(r'src="data:image/webp;base64,[^"]+"', 'src="assets/img/aec7d-logo-white.webp"', s)
+    s = re.sub(r'src="data:image/webp;base64,[^"]+"', 'src="' + LOGO_W + '"', s)
     s = re.sub(r'<link rel="icon" href="data:image/webp;base64,[^"]+">', '<link rel="icon" href="assets/img/aec7d-logo-dark.webp" type="image/webp">', s)
     # SEO head
     s = s.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', f'''<link rel="canonical" href="{SITE}/">
@@ -821,16 +822,17 @@ def build_home():
     # load shared stylesheet additions + main.js (header/footer/nav styles live there too)
     s = s.replace('</head>', '<link rel="stylesheet" href="assets/css/site.css">\n</head>', 1)
     s = s.replace('</body>', '<script src="assets/js/main.js" defer></script>\n</body>', 1)
-    s = s.replace('<html class="no-js" lang="zxx">', '<html lang="en">')
+    s = s.replace('<html class="no-js" lang="zxx">', '<html lang="en">').replace('max-width:1280px', 'max-width:1440px')
     return s
 
 # ================================================================== CSS / JS
 def build_css():
     s = open(SRC_HOME, encoding='utf-8').read()
-    base = re.search(r'<style>(.*?)</style>', s, re.S).group(1)
+    base = re.search(r'<style>(.*?)</style>', s, re.S).group(1).replace('max-width:1280px','max-width:1440px')
     extra = r'''
 /* ===== shared additions: inner pages ===== */
 .burger{width:44px;height:44px;place-items:center;border-radius:8px}@media(max-width:1200px){.burger{display:grid!important}.menu.open{max-height:calc(100vh - 120px);overflow-y:auto}}
+.nav .logo{flex:none;display:flex;align-items:center}.nav .logo img{height:44px;width:auto;max-width:none;display:block}.menu{flex:1;justify-content:center}
 .skip{position:absolute;left:-999px;top:0;background:var(--or);color:#fff;padding:10px 16px;z-index:999}.skip:focus{left:10px}
 .dd-p.sm{width:300px;grid-template-columns:1fr}
 .dd-p .all{grid-column:1/-1;border-top:1px solid var(--ln);margin-top:4px}
