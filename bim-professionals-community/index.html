@@ -3,1023 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIM Professionals Community: learn, connect, collaborate and grow</title>
-<meta name="description" content="A free global community for BIM and AEC professionals. Ask and answer technical questions, join discipline and country groups, find BIM jobs, learn, take assessments and use free BIM tools, all in one place.">
-<script>document.documentElement.classList.add('js');</script>
+<title>BIM Professionals Community: Learn. Connect. Collaborate. Grow.</title>
+<meta name="description" content="A professional community for BIM knowledge sharing, networking, career development and collaboration.">
+<meta name="theme-color" content="#f8f9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-/* Hallmark · v2.0.0 · theme: custom · idea: "the homepage is the community itself: its people, their questions and everything BIM they share, organised by the tagline" · vibe: "warm, busy, generous, global, professional" · genre: playful (community) · posture: full-palette, navy field, orange signal, five discipline tints for people · shape: Ecosystem Index (feed, then the four pillars, then each surface) · job: join · hero: Stage, text and search on 6 columns, a live-looking member feed on 6 · nav: search-led bar, wordmark, six links, sign in, join · footer: mast, wordmark over four link columns from the real sitemap · signature: the hero feed of real BIM conversations, and a working search across everything on the site · imagery: none, the product built (feed, thread, profile, job match, shortcut finder), photos absent · axes: light/grotesk-heavy/warm */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, the user asked for everything in the scope on one page; each section holds one idea and the four pillars carry the full index */
-/* Hallmark · waive 42 · four link columns carry the scope's real sitemap: community, career, learning, trust · the platform is a hub with that many destinations */
-/* Hallmark · answered loader · a 1.4 to 3s loader the user asked for; hidden without script, a fade under reduced motion */
-/* Hallmark · answered 58 · the user asked for everything the scope offers on one page; screens are dense lists by request, never paragraphs */
-
-:root {
-  --color-paper: oklch(98.4% 0.005 250);
-  --color-paper-2: oklch(96.2% 0.009 250);
-  --color-paper-3: oklch(92.8% 0.014 250);
-  --color-ink: oklch(23% 0.055 258);
-  --color-ink-2: oklch(37% 0.045 256);
-  --color-muted: oklch(48% 0.035 255);
-  --color-rule: oklch(89.5% 0.014 250);
-  --color-rule-2: oklch(80% 0.022 250);
-  --color-accent: oklch(70% 0.17 47);
-  --color-accent-ink: oklch(21% 0.05 45);
-  --color-accent-hover: oklch(74% 0.16 50);
-  --color-focus: oklch(60% 0.19 44);
-  --color-ok: oklch(46% 0.12 155);
-  --color-ok-bg: oklch(94% 0.045 155);
-  --color-error: oklch(52% 0.19 28);
-  --color-field: oklch(25% 0.06 258);
-  --color-shadow: oklch(25% 0.06 258 / 0.10);
-
-  --tint-arc: oklch(89% 0.06 250);
-  --tint-str: oklch(89% 0.07 160);
-  --tint-mep: oklch(89.5% 0.075 75);
-  --tint-inf: oklch(88.5% 0.06 20);
-  --tint-crd: oklch(89% 0.05 205);
-
-  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
-  --font-body: "Hanken Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-
-  --text-display: clamp(2.5rem, 1rem + 3.9vw, 4.4rem);
-  --text-section: clamp(2rem, 1.1rem + 2.3vw, 3.3rem);
-  --text-title: clamp(1.2rem, 1.08rem + 0.35vw, 1.5rem);
-  --text-lead: clamp(1.1rem, 1.04rem + 0.25vw, 1.3rem);
-  --text-md: 1rem;
-  --text-sm: 0.875rem;
-
-  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
-  --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --section-gap-s: 112px; --section-gap: 136px; --section-gap-l: 168px;
-  --container: 1400px; --gutter: clamp(20px, 4.4vw, 64px); --gap-columns: clamp(16px, 2.2vw, 28px);
-  --radius-card: 16px; --radius-sm: 10px; --radius-pill: 999px;
-
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --z-dropdown: 100; --z-sticky-nav: 300; --z-toast: 500;
-}
-/* the navy field: every token swapped together */
-.dark {
-  --color-paper: oklch(25% 0.06 258);
-  --color-paper-2: oklch(29% 0.062 258);
-  --color-paper-3: oklch(34% 0.065 257);
-  --color-ink: oklch(97% 0.008 250);
-  --color-ink-2: oklch(87% 0.025 250);
-  --color-muted: oklch(78% 0.03 250);
-  --color-rule: oklch(37% 0.06 257);
-  --color-rule-2: oklch(48% 0.06 255);
-  --color-focus: oklch(76% 0.16 52);
-  --color-error: oklch(76% 0.14 28);
-  background: var(--color-paper); color: var(--color-ink);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html, body { overflow-x: clip; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.6 var(--font-body); font-synthesis: none; -webkit-font-smoothing: antialiased; }
-::selection { background: var(--color-accent); color: var(--color-accent-ink); }
-html { scrollbar-color: var(--color-rule-2) var(--color-paper-2); }
-input, select { caret-color: var(--color-accent); }
-img, svg { display: block; max-width: 100%; }
-h1, h2, h3, h4 { margin: 0; overflow-wrap: break-word; min-width: 0; }
-h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
-h1 { font-size: var(--text-display); line-height: 1.02; max-width: 14ch; }
-h2 { font-size: var(--text-section); line-height: 1.05; max-width: 20ch; }
-h3 { font: 600 var(--text-title)/1.25 var(--font-body); letter-spacing: -0.01em; text-wrap: balance; }
-p { margin: 0; text-wrap: pretty; }
-ul, ol { margin: 0; padding: 0; list-style: none; }
-.lead { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 48ch; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
-.skip:focus-visible { top: var(--space-md); }
-kbd, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-
-/* controls */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
-.btn:active { transform: translateY(1px); }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
-.btn[aria-busy="true"] { cursor: progress; }
-.btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule-2); }
-.btn--quiet:hover { background: var(--color-paper-2); border-color: var(--color-ink-2); }
-.btn--sm { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
-.link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
-.link:hover { text-decoration-color: var(--color-ink); }
-
-/* people */
-.av { display: inline-grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--t, var(--tint-arc)); color: var(--color-ink); font: 600 0.75rem/1 var(--font-body); box-shadow: 0 0 0 2px var(--color-paper); }
-.av--lg { width: 64px; height: 64px; font-size: 1rem; }
-.av--sm { width: 34px; height: 34px; font-size: 0.5625rem; letter-spacing: -0.01em; }
-.t-arc { --t: var(--tint-arc); } .t-str { --t: var(--tint-str); } .t-mep { --t: var(--tint-mep); } .t-inf { --t: var(--tint-inf); } .t-crd { --t: var(--tint-crd); }
-.stack { display: inline-flex; }
-.stack .av + .av { margin-left: -8px; }
-.tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-.tag { display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-sm); white-space: nowrap; }
-.solved { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 26px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); background: var(--color-ok-bg); color: var(--color-ok); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
-.solved svg { width: 14px; height: 14px; }
-.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-/* nav */
-.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
-.nav__in { display: flex; align-items: center; gap: var(--space-lg); min-height: 72px; }
-.wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; font: 700 1.125rem/1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
-.wordmark svg { width: 32px; height: 32px; }
-.wordmark .m-o { fill: none; stroke: var(--color-ink); stroke-width: 1.6; stroke-linejoin: round; }
-.wordmark .m-a { fill: var(--color-accent); }
-.nav__links { display: flex; gap: var(--space-lg); margin-left: auto; }
-.nav__links a { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); text-decoration: none; white-space: nowrap; padding: var(--space-xs) 0; transition: color var(--dur-short) var(--ease-out); }
-.nav__links a:hover { color: var(--color-ink); text-decoration: underline; }
-.nav__act { display: flex; align-items: center; gap: var(--space-md); }
-.nav__signin { font-size: var(--text-sm); font-weight: 500; white-space: nowrap; }
-.menu { display: none; position: relative; margin-left: auto; }
-.menu summary { list-style: none; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 0 var(--space-md); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 500; }
-.menu summary::-webkit-details-marker { display: none; }
-.menu ul { position: absolute; right: 0; top: calc(100% + var(--space-xs)); min-width: 230px; padding: var(--space-xs); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-sm); box-shadow: 0 12px 24px -8px var(--color-shadow); }
-.menu a { display: block; padding: var(--space-sm); border-radius: 6px; text-decoration: none; }
-.menu a:hover { background: var(--color-paper-2); }
-
-/* hero */
-.hero { padding-block: var(--space-2xl) var(--space-3xl); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; min-height: calc(100svh - 72px - 160px); }
-.hero__text { display: grid; gap: var(--space-lg); justify-items: start; }
-.search { position: relative; width: 100%; max-width: 560px; }
-.search__box { display: flex; align-items: center; gap: var(--space-sm); min-height: 60px; padding: 0 var(--space-xs) 0 var(--space-lg); border: 1.5px solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-paper); box-shadow: 0 6px 20px -10px var(--color-shadow); }
-.search__box:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.search__box .ic { color: var(--color-muted); }
-.search input { flex: 1; min-width: 0; height: 56px; border: 0; background: transparent; color: var(--color-ink); font: 400 var(--text-md)/1 var(--font-body); outline: none; }
-.search input::placeholder { color: var(--color-muted); }
-.search__results { position: absolute; left: 0; right: 0; top: calc(100% + var(--space-xs)); z-index: var(--z-dropdown); max-height: 360px; overflow-y: auto; padding: var(--space-xs); background: var(--color-paper); border: 1px solid var(--color-rule-2); border-radius: var(--radius-sm); box-shadow: 0 16px 32px -12px var(--color-shadow); }
-.search__results[hidden] { display: none; }
-.search__results a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md); align-items: baseline; padding: var(--space-sm); border-radius: 8px; text-decoration: none; }
-.search__results a:hover, .search__results a:focus-visible { background: var(--color-paper-2); }
-.search__results small { color: var(--color-muted); font-size: var(--text-sm); white-space: nowrap; }
-.search__none { padding: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
-.popular { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
-.chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-md); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.chip:hover { background: var(--color-paper-3); border-color: var(--color-ink-2); }
-.chip:active { transform: translateY(1px); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-
-.feed { position: relative; display: grid; gap: var(--space-md); }
-.post { position: relative; display: grid; gap: var(--space-sm); padding: var(--space-lg); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: 0 10px 30px -18px var(--color-shadow); }
-.feed .post:nth-child(2) { margin-left: var(--space-2xl); }
-.feed .post:nth-child(3) { margin-right: var(--space-2xl); }
-.post__by { display: flex; align-items: center; gap: var(--space-sm); }
-.post__by b { display: block; font-weight: 600; line-height: 1.3; }
-.post__where { display: block; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.3; }
-.post__title { font: 600 1.0625rem/1.4 var(--font-body); letter-spacing: 0; max-width: none; }
-.post__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
-.file { display: inline-flex; align-items: center; gap: var(--space-xs); justify-self: start; padding: var(--space-xs) var(--space-sm); border: 1px dashed var(--color-rule-2); border-radius: var(--radius-sm); font: 400 var(--text-sm)/1.3 var(--font-mono); color: var(--color-ink-2); }
-.match { display: grid; gap: var(--space-2xs); }
-.match__bar { height: 8px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; }
-.match__bar span { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--color-ok); border-radius: inherit; }
-.match p { font-size: var(--text-sm); color: var(--color-ink-2); }
-.js .feed .post { animation: rise 700ms var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 140ms + 150ms); }
-.js:not(.is-loaded) .feed .post { animation-play-state: paused; }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-
-/* live strip */
-.live { border-block: 1px solid var(--color-rule); background: var(--color-paper-2); }
-.live[hidden] { display: none; }
-.live__in { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; min-height: 96px; }
-.live__status { font-size: var(--text-sm); color: var(--color-ink-2); white-space: nowrap; }
-.live__fig b { display: block; font: 700 2rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
-.live__fig span { font-size: var(--text-sm); color: var(--color-muted); }
-
-/* sections */
-.section { padding-top: var(--section-gap); }
-.section--l { padding-top: var(--section-gap-l); }
-.band { margin-top: var(--section-gap); padding-block: var(--section-gap-s); }
-.head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
-.head--split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
-
-/* pillars: the tagline as the site map */
-.pillars-h { font-size: clamp(2.4rem, 1rem + 4.2vw, 5rem); line-height: 1; max-width: none; }
-.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
-.pillar { display: grid; align-content: start; gap: var(--space-md); padding-top: var(--space-lg); border-top: 3px solid var(--color-ink); }
-.pillar:nth-child(2) { border-top-color: var(--color-accent); }
-.pillar h3 { font: 700 1.75rem/1.1 var(--font-display); letter-spacing: -0.02em; }
-.pillar > p { color: var(--color-muted); font-size: var(--text-sm); min-height: 2lh; }
-.pillar ul { display: grid; }
-.pillar li a { display: grid; gap: var(--space-2xs); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
-.pillar li a b { font-weight: 600; }
-.pillar li a span { font-size: var(--text-sm); color: var(--color-muted); }
-.pillar li a:hover b { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
-
-/* Q&A thread */
-.qa { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
-.thread { display: grid; gap: var(--space-md); }
-.thread .post { box-shadow: none; }
-.answer { border-color: var(--color-ok); border-width: 1.5px; }
-.answer ol { counter-reset: s; display: grid; gap: var(--space-sm); }
-.answer li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-xs); color: var(--color-ink-2); }
-.answer li::before { content: counter(s); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-paper-3); color: var(--color-ink); font-size: 0.75rem; font-weight: 600; }
-.reply { margin-left: var(--space-2xl); }
-.reply p { color: var(--color-ink-2); }
-.path { font: 400 0.8125rem/1.4 var(--font-mono); color: var(--color-ink); background: var(--color-paper-2); padding: 1px 6px; border-radius: 6px; }
-.how { display: grid; gap: 0; position: sticky; top: 112px; }
-.how h2 { margin-bottom: var(--space-md); }
-.how .lead { margin-bottom: var(--space-xl); }
-.how dl { margin: 0 0 var(--space-xl); }
-.how dl div { padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
-.how dt { font-weight: 600; }
-.how dd { margin: 0; color: var(--color-ink-2); }
-
-/* groups */
-.groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
-.group { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm) var(--space-md); align-items: start; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
-.group:hover { background: var(--color-paper-3); }
-.group b { display: block; font-weight: 600; line-height: 1.3; }
-.group span { display: block; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; margin-top: var(--space-2xs); }
-.world { margin-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gap-columns); align-items: start; }
-.world h3 { font-size: var(--text-title); }
-.world > div > p { margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); max-width: 32ch; }
-.clocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--color-rule); }
-.clocks li { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 1px solid var(--color-rule); }
-.clocks .c-name { display: block; font-weight: 600; }
-.clocks time { display: block; margin-top: var(--space-2xs); font: 700 1.6rem/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.clocks .c-state { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
-.clocks .is-working .c-state { color: var(--color-ok); font-weight: 600; }
-
-/* events and challenges */
-.events { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
-.events .head { margin-bottom: 0; }
-.rows { border-top: 2px solid var(--color-ink); }
-.rows > li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 7rem; gap: var(--space-lg); align-items: center; min-height: 104px; padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
-.rows h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; font-size: 1.6rem; }
-.rows p { color: var(--color-ink-2); }
-.rows .tags { justify-content: flex-end; }
-
-/* career */
-.career { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
-.cards2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); align-items: start; }
-.cards2 .post:nth-child(2) { margin-top: var(--space-2xl); }
-.profile__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: var(--space-sm); border-block: 1px solid var(--color-rule); }
-.profile__stats div + div { padding-left: var(--space-sm); border-left: 1px solid var(--color-rule); }
-.profile__stats b { display: block; font: 700 1.5rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
-.profile__stats span { font-size: 0.8125rem; color: var(--color-muted); }
-.privacy div { display: flex; justify-content: space-between; gap: var(--space-sm); padding-block: 6px; border-bottom: 1px solid var(--color-rule); font-size: var(--text-sm); }
-.privacy dt { color: var(--color-ink-2); }
-.privacy dd { margin: 0; font-weight: 600; }
-.privacy dl { margin: 0; }
-.skills { display: grid; gap: 6px; font-size: var(--text-sm); }
-.skills li { display: flex; justify-content: space-between; gap: var(--space-sm); padding-bottom: 6px; border-bottom: 1px solid var(--color-rule); }
-.skills .y { color: var(--color-ok); font-weight: 600; }
-.skills .n { color: var(--color-error); font-weight: 600; }
-.points { margin: 0; }
-.points div { padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
-.points div:last-child { border-bottom: 1px solid var(--color-rule); }
-.points dt { font: 600 var(--text-title)/1.25 var(--font-body); margin-bottom: var(--space-2xs); }
-.points dd { margin: 0; color: var(--color-ink-2); max-width: 44ch; }
-.caption { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
-
-/* tools band */
-.tools-band { background: var(--color-paper-2); }
-.tools { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
-.toolcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); }
-.toolcols h3 { font-size: var(--text-md); color: var(--color-muted); font-weight: 600; margin-bottom: var(--space-sm); }
-.toollist li { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule-2); }
-.toollist b { display: block; font-weight: 600; }
-.toollist span { display: block; font-size: var(--text-sm); color: var(--color-ink-2); }
-.finder { display: grid; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper); border-radius: var(--radius-card); box-shadow: 0 16px 40px -24px var(--color-shadow); }
-.finder h3 { font: 700 1.5rem/1.1 var(--font-display); letter-spacing: -0.02em; }
-.field { display: grid; gap: var(--space-2xs); }
-.field label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
-.input { width: 100%; min-height: 48px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-sm); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.2 var(--font-body); outline: 2px solid transparent; outline-offset: -3px; }
-.input:focus-visible { outline-color: var(--color-focus); }
-.input[aria-invalid="true"] { border-color: var(--color-error); }
-.input:disabled { opacity: 0.55; cursor: not-allowed; }
-select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--color-ink) 50%), linear-gradient(135deg, var(--color-ink) 50%, transparent 50%); background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: var(--space-2xl); }
-.keys { height: 300px; overflow-y: auto; border-top: 1px solid var(--color-rule); overscroll-behavior: contain; }
-.keys li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-md); align-items: center; min-height: 46px; border-bottom: 1px solid var(--color-rule); }
-.keys li[hidden] { display: none; }
-.keys kbd { justify-self: start; min-width: 40px; padding: 3px var(--space-xs); border: 1px solid var(--color-rule-2); border-bottom-width: 3px; border-radius: 6px; background: var(--color-paper-2); font-size: var(--text-sm); text-align: center; }
-.keys__empty { min-height: 1lh; font-size: var(--text-sm); color: var(--color-muted); }
-
-/* learning rail */
-.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 23%); gap: var(--space-md); max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter) var(--space-lg); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; }
-.rail > li { scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-md); min-height: 240px; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--t, var(--tint-arc)); }
-.rail h3 { align-self: end; font: 700 1.5rem/1.1 var(--font-display); letter-spacing: -0.02em; }
-.rail p { font-size: var(--text-sm); color: var(--color-ink-2); }
-.rail:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-.learn-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-xl); }
-.learn-facts div { padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
-.learn-facts dt { font: 600 var(--text-title)/1.25 var(--font-body); margin-bottom: var(--space-xs); }
-.learn-facts dd { margin: 0; color: var(--color-ink-2); max-width: 50ch; }
-.learn-facts dl, dl.learn-facts { margin-block: var(--space-xl) 0; margin-inline: 0; }
-
-/* value of membership */
-.value { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
-.compare { width: 100%; border-collapse: collapse; }
-.compare th, .compare td { padding: var(--space-md) var(--space-sm); border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: middle; }
-.compare thead th { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); white-space: nowrap; border-bottom: 2px solid var(--color-ink); }
-.compare thead th:last-child { color: var(--color-ink); }
-.compare td { width: 9rem; }
-.compare tbody th { font-weight: 500; }
-.compare .yes, .compare .no { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); white-space: nowrap; }
-.compare .yes { color: var(--color-ok); font-weight: 600; }
-.compare .no { color: var(--color-muted); }
-.compare .yes svg, .compare .no svg { width: 18px; height: 18px; }
-.promises { display: grid; gap: var(--space-md); }
-.promise { padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); }
-.promise h3 { font: 700 1.5rem/1.15 var(--font-display); letter-spacing: -0.02em; margin-bottom: var(--space-xs); }
-.promise p { color: var(--color-ink-2); }
-.principle { margin-top: var(--section-gap-s); padding-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
-.principle p { font: 700 clamp(1.7rem, 1rem + 2vw, 2.75rem)/1.15 var(--font-display); letter-spacing: -0.02em; max-width: 30ch; }
-
-/* join */
-.join { margin-top: var(--section-gap); padding-block: var(--section-gap-s); }
-.join__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
-.firstweek { margin-top: var(--space-xl); counter-reset: s; }
-.firstweek li { counter-increment: s; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; padding-block: var(--space-md); border-top: 1px solid var(--color-rule); font-size: var(--text-lead); }
-.firstweek li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-sm)/1 var(--font-body); }
-.form { display: grid; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper-2); border-radius: var(--radius-card); }
-.form .btn { width: 100%; margin-top: var(--space-xs); }
-.form__help { min-height: 1lh; font-size: var(--text-sm); color: var(--color-ink-2); }
-.form__fine { font-size: var(--text-sm); color: var(--color-muted); }
-
-/* footer */
-.foot { padding-block: var(--space-3xl) var(--space-xl); }
-.foot__mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xl); align-items: end; padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--color-rule); }
-.foot__word { margin: 0; font: 700 clamp(2.2rem, 1rem + 4vw, 4.6rem)/0.98 var(--font-display); letter-spacing: -0.03em; overflow-wrap: break-word; min-width: 0; }
-.foot__tag { font-size: var(--text-lead); color: var(--color-ink-2); white-space: nowrap; }
-.foot__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); padding-block: var(--space-xl); }
-.foot__cols h3 { font: 600 var(--text-sm)/1.4 var(--font-body); color: var(--color-muted); margin-bottom: var(--space-sm); }
-.foot__cols ul { display: grid; gap: var(--space-2xs); }
-.foot__cols a { display: inline-block; padding-block: var(--space-2xs); text-decoration: none; }
-.foot__cols a:hover { text-decoration: underline; }
-.foot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
-
-/* loader */
-.loader { display: none; }
-.js .loader { position: fixed; inset: 0; z-index: var(--z-toast); display: grid; place-items: center; align-content: center; gap: var(--space-lg); background: var(--color-paper); transition: transform 800ms var(--ease-in-out), visibility 0s linear 800ms; }
-.js.is-loaded .loader { transform: translateY(-100%); visibility: hidden; }
-.loader__mark { width: 96px; height: 96px; overflow: visible; }
-.loader__mark .l { fill: none; stroke: var(--color-ink); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 700ms var(--ease-in-out) forwards; animation-delay: calc(var(--d) * 110ms); }
-.loader__mark .top { fill: var(--color-accent); opacity: 0; animation: top-in 400ms var(--ease-out) 820ms forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes top-in { to { opacity: 1; } }
-.loader__word { font: 700 1.25rem/1 var(--font-display); letter-spacing: -0.02em; }
-.loader__step { min-height: 1lh; font-size: var(--text-sm); color: var(--color-muted); }
-.loader__people { display: flex; }
-.loader__people .av { opacity: 0; animation: top-in 300ms var(--ease-out) forwards; animation-delay: calc(500ms + var(--d) * 140ms); }
-.loader__people .av + .av { margin-left: -8px; }
-
-/* one reveal */
-.js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
-
-/* responsive */
-@media (max-width: 78rem) {
-  .nav__links { display: none; }
-  .menu { display: block; }
-  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-2xl); }
-  .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 60rem) {
-  .hero__grid, .qa, .career, .tools, .value, .join__grid, .events, .world, .head--split { grid-template-columns: minmax(0, 1fr); }
-  .hero__grid { min-height: 0; gap: var(--space-2xl); }
-  .qa, .career, .tools, .value, .join__grid { gap: var(--space-2xl); }
-  .how { position: static; }
-  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rows > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
-  .rows .tags { justify-content: flex-start; }
-  .rail { grid-auto-columns: minmax(15rem, 72%); }
-  .foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .foot__mast { grid-template-columns: minmax(0, 1fr); }
-  .live__in { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: var(--space-lg); }
-  .live__status { grid-column: 1 / -1; }
-  .section { padding-top: var(--space-3xl); }
-  .section--l { padding-top: var(--space-4xl); }
-  .band, .join { margin-top: var(--space-3xl); padding-block: var(--space-3xl); }
-}
-@media (max-width: 40rem) {
-  .nav__signin, .nav__act .btn { display: none; }
-  .wordmark__long { display: none; }
-  .feed .post:nth-child(2), .feed .post:nth-child(3), .reply { margin-inline: 0; }
-  .pillars, .groups, .cards2, .toolcols, .learn-facts { grid-template-columns: minmax(0, 1fr); }
-  .cards2 .post:nth-child(2) { margin-top: 0; }
-  .post, .finder, .form { padding: var(--space-md); }
-  .compare td { width: auto; }
-  .compare .yes span, .compare .no span { display: none; }
-  .foot__tag { white-space: normal; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .js .feed .post, .loader__mark *, .loader__people .av { animation: none !important; opacity: 1; stroke-dashoffset: 0; }
-  .js .loader { transition: visibility 0s linear 150ms, opacity 150ms linear; }
-  .js.is-loaded .loader { transform: none; opacity: 0; }
-  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .btn, .chip, .group, .pillar li a, .nav__links a { transition: background-color var(--dur-short) linear, color var(--dur-short) linear, border-color var(--dur-short) linear; }
-  .btn:active, .chip:active { transform: none; }
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="loader" aria-hidden="true">
-  <svg class="loader__mark" viewBox="0 0 120 120">
-    <path class="top" d="M60 14 100 37 60 60 20 37z"/>
-    <path class="l" style="--d:0" pathLength="1" d="M60 14 100 37 60 60 20 37z"/>
-    <path class="l" style="--d:1" pathLength="1" d="M20 37v46l40 23"/>
-    <path class="l" style="--d:2" pathLength="1" d="M100 37v46l-40 23"/>
-    <path class="l" style="--d:3" pathLength="1" d="M60 60v46"/>
-  </svg>
-  <p class="loader__word">BIM Professionals Community</p>
-  <div class="loader__people">
-    <span class="av av--sm t-arc" style="--d:0">ARC</span><span class="av av--sm t-str" style="--d:1">STR</span><span class="av av--sm t-mep" style="--d:2">MEP</span><span class="av av--sm t-inf" style="--d:3">INF</span><span class="av av--sm t-crd" style="--d:4">CRD</span>
-  </div>
-  <p class="loader__step">Bringing the community together</p>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.7-6-11a6 6 0 0 1 12 0c0 5.3-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.6M17.5 14.5A5 5 0 0 1 21 19"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__mark" viewBox="0 0 96 96"><path class="top" d="M48 12 81 30 48 48 15 30z"/><path class="l" pathLength="1" style="--d:0" d="M15 30v36l33 18"/><path class="l" pathLength="1" style="--d:1" d="M81 30v36L48 84"/><path class="l" pathLength="1" style="--d:2" d="M48 48v36"/><path class="l" pathLength="1" style="--d:3" d="M15 30 48 12l33 18-33 18z"/></svg>
+  <span class="loader__word">BIM Professionals Community</span>
+  <span class="loader__people"><span class="av t-arc" style="--d:0">ARC</span><span class="av t-str" style="--d:1">STR</span><span class="av t-mep" style="--d:2">MEP</span><span class="av t-inf" style="--d:3">INF</span><span class="av t-crd" style="--d:4">CRD</span></span>
+  <span class="loader__step"></span>
+  <span hidden data-step>Opening the community</span><span hidden data-step>Loading questions and groups</span><span hidden data-step>Checking this week's events</span><span hidden data-step>Finding people in your field</span>
+</div>
 <header class="nav">
   <div class="container nav__in">
-    <a class="wordmark" href="#main" aria-label="BIM Professionals Community, home">
-      <svg viewBox="0 0 30 30" aria-hidden="true"><path class="m-a" d="M15 2 27 9 15 16 3 9z"/><path class="m-o" d="M15 2 27 9v12l-12 7L3 21V9z"/><path class="m-o" d="M3 9l12 7 12-7M15 16v12"/></svg>
-      <span>BIM Professionals<span class="wordmark__long"> Community</span></span>
-    </a>
-    <nav class="nav__links" aria-label="Main">
-      <a href="#feed">Community</a>
-      <a href="#qa">BIM Q&amp;A</a>
-      <a href="#groups">Groups</a>
-      <a href="#career">Jobs</a>
-      <a href="#learn">Learning</a>
-      <a href="#tools">Free tools</a>
+    <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
+    <nav class="nav__links" aria-label="Main"><a href="feed.html">Discover</a><a href="questions.html">Q&amp;A</a><a href="groups.html">Groups</a><a href="events.html">Events</a><a href="jobs.html">Jobs</a><a href="learning.html">Learning</a><a href="tools.html">Tools</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="professionals.html">Professionals</a><a href="companies.html">Companies</a><a href="challenges.html">Challenges</a><a href="resources.html">Resource library</a><a href="resume-builder.html">Resume builder</a><a href="cv-score.html">Check resume score</a><a href="employers.html">For employers</a><a href="about.html">About us</a></div></details>
     </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <ul>
-        <li><a href="#feed">Community</a></li>
-        <li><a href="#qa">BIM Q&amp;A</a></li>
-        <li><a href="#groups">Groups</a></li>
-        <li><a href="#events">Events and challenges</a></li>
-        <li><a href="#career">Jobs and career</a></li>
-        <li><a href="#learn">Learning</a></li>
-        <li><a href="#tools">Free tools</a></li>
-        <li><a href="#join">Sign in</a></li>
-      </ul>
-    </details>
     <div class="nav__act">
-      <a class="nav__signin" href="#join">Sign in</a>
-      <a class="btn btn--quiet btn--sm" href="#join">Join free</a>
+      <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <div class="nav__act" id="account"><a class="signin" href="join.html#signin">Sign in</a><a class="btn btn--sm btn--join" href="join.html">Join free</a></div>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="feed.html">Discover</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="groups.html">Groups</a></li><li><a href="events.html">Events</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="learning.html">Learning</a></li><li><a href="tools.html">Tools</a></li><li><a href="professionals.html">Professionals</a></li><li><a href="companies.html">Companies</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="resources.html">Resource library</a></li><li><a href="resume-builder.html">Resume builder</a></li><li><a href="cv-score.html">Check resume score</a></li><li><a href="employers.html">For employers</a></li><li><a href="about.html">About us</a></li></ul></nav>
 </header>
-
 <main id="main">
-
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="container hero__grid">
-      <div class="hero__text">
-        <h1 id="hero-h">Where BIM professionals grow together</h1>
-        <p class="lead">Ask questions, share your work, find jobs and learn with BIM people in every discipline and country.</p>
-        <form class="search" role="search" action="#" autocomplete="off">
-          <label class="visually-hidden" for="q">Search the community</label>
-          <div class="search__box">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="q" type="search" name="q" placeholder="Search questions, groups, tools, jobs" aria-controls="q-results" aria-expanded="false">
-            <button class="btn btn--sm" type="submit">Search</button>
-          </div>
-          <div class="search__results" id="q-results" hidden></div>
-        </form>
-        <div class="popular" aria-label="Popular topics">
-          <span>Popular:</span>
-          <button class="chip" type="button" data-q="Revit">Revit</button>
-          <button class="chip" type="button" data-q="Navisworks">Navisworks</button>
-          <button class="chip" type="button" data-q="ISO 19650">ISO 19650</button>
-          <button class="chip" type="button" data-q="Dynamo">Dynamo</button>
-          <button class="chip" type="button" data-q="Civil 3D">Civil 3D</button>
-        </div>
-        <div class="hero__actions">
-          <a class="btn" href="#join">Join free</a>
-          <a class="btn btn--quiet" href="#feed">See what members share</a>
-        </div>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 class="display" id="hero-h">Where BIM professionals grow together</h1>
+      <p class="lead">Ask questions, share your work, find jobs and learn with BIM people in every discipline and country.</p>
+      <button class="hsearch" type="button" data-open-search><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Search questions, people, jobs and tools</span><kbd>Ctrl K</kbd></button>
+      <div class="popular"><span>Popular:</span>
+        <a class="chip" href="questions.html?cat=Revit">Revit</a><a class="chip" href="questions.html?cat=Navisworks">Navisworks</a><a class="chip" href="questions.html?cat=ISO%2019650">ISO 19650</a><a class="chip" href="questions.html?cat=Dynamo">Dynamo</a><a class="chip" href="questions.html?cat=Civil%203D">Civil 3D</a>
       </div>
+      <div class="row"><a class="btn" href="join.html">Join free</a><a class="btn btn--quiet" href="feed.html">See what members share</a></div>
+    </div>
+    <div class="feedpre" aria-label="Latest from the community feed" id="home-feed"></div>
+  </div>
+</section>
 
-      <div class="feed" data-slot="feed" data-kind="product" data-alt="Screenshot of the live member feed" aria-label="Preview of the member feed">
-        <article class="post" style="--i:0">
-          <header class="post__by"><span class="av t-mep" aria-hidden="true">MEP</span><span><b>MEP BIM modeller</b><span class="post__where">Riyadh, in BIM coordination</span></span></header>
-          <h2 class="post__title">Main duct clashes with beams on every level. Reroute, or ask structure for openings?</h2>
-          <footer class="post__foot"><span class="solved"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Solved</span><span>Accepted answer from a structural engineer in Doha</span></footer>
-        </article>
-        <article class="post" style="--i:1">
-          <header class="post__by"><span class="av t-str" aria-hidden="true">STR</span><span><b>Structural BIM engineer</b><span class="post__where">London, in Revit and Dynamo</span></span></header>
-          <p class="post__title">Sharing the Dynamo graph I use to number rebar marks by level. Free to reuse.</p>
-          <span class="file">rebar-marks-by-level.dyn</span>
-          <footer class="post__foot"><span class="stack" aria-hidden="true"><span class="av av--sm t-arc">ARC</span><span class="av av--sm t-mep">MEP</span><span class="av av--sm t-crd">CRD</span></span><span>Replies from architects, MEP and coordinators</span></footer>
-        </article>
-        <article class="post" style="--i:2">
-          <header class="post__by"><span class="av t-inf" aria-hidden="true">INF</span><span><b>BIM Manager, infrastructure</b><span class="post__where">Doha, onsite, posted by a verified employer</span></span></header>
-          <div class="match"><div class="match__bar"><span style="--v:78"></span></div><p>Your profile matches 7 of 9 skills. Missing: Civil 3D, IFC validation.</p></div>
-        </article>
+<section class="live" id="live" aria-label="Live from the platform" hidden>
+  <div class="container row"><span class="livebar"><span class="pulse"></span>Live</span><span><b data-live="members"></b> members</span><span><b data-live="jobs"></b> open BIM jobs</span><span><b data-live="questions"></b> questions answered</span></div>
+</section>
+
+<section class="section" aria-labelledby="pillars-h">
+  <div class="container">
+    <div class="head head--split" data-reveal>
+      <h2 class="pillars-h" id="pillars-h">Learn. Connect. Collaborate. Grow.</h2>
+      <p class="lead">Everything a BIM professional needs, in one free community. Each part has its own place.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar" data-reveal style="--i:0"><h3>Learn</h3><p>Get better at the work, at your own pace.</p><ul>
+        <li><a href="learning.html"><b>Learning hub</b><span>Paths in 11 categories, from Revit to IFC</span></a></li>
+        <li><a href="learning.html#assessments"><b>Skill assessments</b><span>Short checks that score themselves</span></a></li>
+        <li><a href="resources.html"><b>Resource library</b><span>Families, scripts, templates and checklists</span></a></li>
+        <li><a href="tools.html"><b>BIM tools</b><span>Naming, BEP, QA/QC, LOD, RACI and more</span></a></li></ul></div>
+      <div class="pillar" data-reveal style="--i:1"><h3>Connect</h3><p>Meet the people who do what you do.</p><ul>
+        <li><a href="feed.html"><b>Discover feed</b><span>Wins, insights, hiring and referrals</span></a></li>
+        <li><a href="questions.html"><b>BIM Q&amp;A</b><span>Technical answers, voted and accepted</span></a></li>
+        <li><a href="groups.html"><b>Groups</b><span>By discipline, software, region and stage</span></a></li>
+        <li><a href="professionals.html"><b>Professionals</b><span>Public profiles, contact details never shown</span></a></li></ul></div>
+      <div class="pillar" data-reveal style="--i:2"><h3>Collaborate</h3><p>Solve problems and share what works.</p><ul>
+        <li><a href="events.html"><b>Events</b><span>Webinars, workshops, clinics and meetups</span></a></li>
+        <li><a href="challenges.html"><b>Challenges</b><span>Enter, collect votes, earn badges</span></a></li>
+        <li><a href="messages.html"><b>Messages</b><span>Talk directly, with privacy controls</span></a></li>
+        <li><a href="companies.html"><b>Companies</b><span>Follow firms that hire BIM people</span></a></li></ul></div>
+      <div class="pillar" data-reveal style="--i:3"><h3>Grow</h3><p>Turn your work into your next role.</p><ul>
+        <li><a href="jobs.html"><b>BIM jobs</b><span>Screened for BIM, matched to your skills</span></a></li>
+        <li><a href="resume-builder.html"><b>Resume builder</b><span>Templates for every BIM career stage</span></a></li>
+        <li><a href="cv-score.html"><b>Resume score</b><span>The 100-point BIM CV check</span></a></li>
+        <li><a href="dashboard.html"><b>Your dashboard</b><span>Applications, progress and saved items</span></a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--l" aria-labelledby="week-h">
+  <div class="container">
+    <div class="head head--split" data-reveal><h2 id="week-h">Happening this week</h2><p class="lead">The next session to join, the challenge that is open and a question waiting for its first answer.</p></div>
+    <div class="week" id="home-week"></div>
+  </div>
+</section>
+
+<section class="section section--l" aria-labelledby="found-h">
+  <div class="container photo-band">
+    <figure class="photo "><img src="assets/img/site-team.jpg" alt="Site engineers in hard hats and high-visibility vests checking reinforcement on a concrete slab" width="1280" height="960" loading="lazy" decoding="async"></figure>
+    <div class="stack-lg" data-reveal>
+      <h2 id="found-h">Early days. Your answer could be the first.</h2>
+      <p class="lead">The platform opened its Q&amp;A, challenges, learning hub and library recently. These are the real counts today, so founding contributors are seen by everyone who arrives next.</p>
+      <div class="stats stats--3" style="--n:3" id="home-counts"></div>
+      <p class="small muted">Copied from bimprofessionals.community on 14 December 2026. Your own activity in this preview is added as you go.</p>
+      <div class="row"><a class="btn" href="questions.html#ask">Ask the first question</a><a class="btn btn--quiet" href="resources.html#upload">Share a resource</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--l" aria-labelledby="clock-h">
+  <div class="container">
+    <div class="head head--split" data-reveal><h2 id="clock-h">Somebody in your field is at work right now</h2><p class="lead">Members ask from the Gulf in the morning and get answers from Manila, London and New York by evening. Live local times:</p></div>
+    <ul class="clocks" id="clocks" data-reveal></ul>
+  </div>
+</section>
+
+<section class="section section--l" aria-labelledby="value-h">
+  <div class="container">
+    <div class="head head--split" data-reveal><h2 id="value-h">Free to join. Worth coming back to.</h2><p class="lead">Anyone can read. Members take part, and it costs professionals nothing.</p></div>
+    <div class="value">
+      <table class="compare" data-reveal>
+        <caption class="visually-hidden">What visitors and members can do</caption>
+        <thead><tr><th scope="col">What you can do</th><th scope="col">Visitor</th><th scope="col">Member, free</th></tr></thead>
+        <tbody id="compare-rows"></tbody>
+      </table>
+      <div class="promises" data-reveal style="--i:1">
+        <div class="promise"><h3>Free for professionals</h3><p>No paid tiers for members, in any country.</p></div>
+        <div class="promise"><h3>Private by default</h3><p>Your resume, phone, email and salary expectations stay private until you share them.</p></div>
+        <div class="promise"><h3>Moderated and screened</h3><p>Listings link to their source, and members can report anything that looks wrong.</p></div>
       </div>
     </div>
-  </section>
+    <p class="principle" data-reveal>A practical reason to join, a useful reason to return, and a community worth contributing to.</p>
+  </div>
+</section>
 
-  <!-- Live strip: hidden until the site's public feed answers -->
-  <section class="live" id="live" aria-label="Live from the community" hidden>
-    <div class="container live__in">
-      <p class="live__status" role="status">Live</p>
-      <div class="live__fig"><b data-live="members"></b><span>members</span></div>
-      <div class="live__fig"><b data-live="jobs"></b><span>open BIM jobs</span></div>
-      <div class="live__fig"><b data-live="questions"></b><span>questions answered</span></div>
+<section class="band dark joinband" aria-labelledby="join-h">
+  <div class="container join-grid">
+    <div>
+      <h2 id="join-h">Join the global BIM community</h2>
+      <ol class="firstweek"><li>Build your BIM profile</li><li>Join your discipline and region groups</li><li>Introduce yourself in the feed</li><li>Ask or answer your first question</li></ol>
     </div>
-  </section>
+    <form class="formcard" id="home-join" novalidate>
+      <div class="field"><label for="h-name">Full name</label><input class="input" id="h-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="h-email">Email address</label><input class="input" id="h-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="form-grid">
+        <div class="field"><label for="h-disc">Discipline</label><select class="input" id="h-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd" selected>Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
+        <div class="field"><label for="h-country">Country</label><input class="input" id="h-country" name="country" autocomplete="country-name" required></div>
+      </div>
+      <button class="btn" type="submit">Join free</button>
+      <p class="status" id="home-join-status" role="status"></p>
+      <p class="small muted">Preview build: your account is saved in this browser so you can try every feature. Nothing is sent.</p>
+    </form>
+  </div>
+</section>
 
-  <!-- Everything in one place: the tagline is the map -->
-  <section class="section" id="feed" aria-labelledby="pillars-h">
-    <div class="container">
-      <div class="head head--split" data-reveal>
-        <h2 class="pillars-h" id="pillars-h">Learn. Connect. Collaborate. Grow.</h2>
-        <p class="lead">Everything a BIM professional needs, in one free community.</p>
-      </div>
-      <div class="pillars">
-        <div class="pillar" data-reveal style="--i:0">
-          <h3>Learn</h3>
-          <p>Get better at the work, at your own pace.</p>
-          <ul>
-            <li><a href="#learn" data-find="Learning hub: courses, tutorials and learning paths"><b>Learning hub</b><span>Courses and learning paths by discipline</span></a></li>
-            <li><a href="#learn" data-find="Skill assessments: software, scenario and practical tests"><b>Skill assessments</b><span>Software, scenario and practical tests</span></a></li>
-            <li><a href="#events" data-find="Community challenges: Revit, coordination and Dynamo, with leaderboards"><b>Challenges</b><span>Revit, coordination and Dynamo, with leaderboards</span></a></li>
-            <li><a href="#tools" data-find="BIM resources: BEP templates, checklists, LOD and LOIN guides"><b>BIM resources</b><span>BEP templates, checklists, LOD and LOIN guides</span></a></li>
-          </ul>
-        </div>
-        <div class="pillar" data-reveal style="--i:1">
-          <h3>Connect</h3>
-          <p>Meet the people who do what you do.</p>
-          <ul>
-            <li><a href="#qa" data-find="Community feed: insights, projects, tutorials and career stories"><b>Community feed</b><span>Insights, projects and career stories</span></a></li>
-            <li><a href="#qa" data-find="BIM Q&amp;A: technical questions, voted and accepted answers"><b>BIM Q&amp;A</b><span>Technical answers, voted and accepted</span></a></li>
-            <li><a href="#groups" data-find="Groups by discipline, software and country"><b>Groups</b><span>By discipline, software and country</span></a></li>
-            <li><a href="#join" data-find="Direct messages with privacy controls"><b>Messages</b><span>Talk directly, with privacy controls</span></a></li>
-          </ul>
-        </div>
-        <div class="pillar" data-reveal style="--i:2">
-          <h3>Collaborate</h3>
-          <p>Solve problems and share what works.</p>
-          <ul>
-            <li><a href="#events" data-find="Events and webinars, workshops and community sessions"><b>Events and webinars</b><span>Workshops and live community sessions</span></a></li>
-            <li><a href="#groups" data-find="Project collaboration groups"><b>Project collaboration</b><span>Work through real problems together</span></a></li>
-            <li><a href="#qa" data-find="Knowledge sharing: publish tutorials and guides"><b>Knowledge sharing</b><span>Publish tutorials, scripts and guides</span></a></li>
-            <li><a href="#career" data-find="Professional directory: find BIM people by discipline and country"><b>Professional directory</b><span>Find BIM people by discipline and country</span></a></li>
-          </ul>
-        </div>
-        <div class="pillar" data-reveal style="--i:3">
-          <h3>Grow</h3>
-          <p>Turn your work into your next role.</p>
-          <ul>
-            <li><a href="#career" data-find="BIM jobs by discipline, role, country and work model"><b>BIM jobs</b><span>By discipline, role, country and work model</span></a></li>
-            <li><a href="#career" data-find="Professional profile and public portfolio"><b>Profile and portfolio</b><span>One profile, one shareable link</span></a></li>
-            <li><a href="#tools" data-find="Career tools: resume builder, resume score, ATS checker, interview preparation"><b>Career tools</b><span>Resume builder, resume score, ATS checker</span></a></li>
-            <li><a href="#tools" data-find="Career roadmap and skill gap analysis"><b>Career roadmap</b><span>Role-based progression and skill gaps</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Q&A thread -->
-  <section class="section section--l" id="qa" aria-labelledby="qa-h">
-    <div class="container qa">
-      <div class="thread" data-reveal aria-label="Example question and answers">
-        <article class="post">
-          <header class="post__by"><span class="av t-crd" aria-hidden="true">CRD</span><span><b>BIM coordinator</b><span class="post__where">Dubai, asked in BIM Q&amp;A</span></span></header>
-          <h3 class="post__title">The architectural link lands two kilometres from our model. How do we fix shared coordinates?</h3>
-          <ul class="tags"><li class="tag">Revit</li><li class="tag">Coordination</li><li class="tag">Shared coordinates</li></ul>
-        </article>
-        <article class="post answer">
-          <header class="post__by"><span class="av t-arc" aria-hidden="true">MGR</span><span><b>BIM manager</b><span class="post__where">London, answered</span></span><span class="solved" style="margin-left:auto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Accepted</span></header>
-          <ol>
-            <li><span>Agree one coordinate model, usually the site or survey model, and set its survey point to the project coordinates.</span></li>
-            <li><span>In each discipline model, use <span class="path">Manage, Coordinates, Acquire Coordinates</span> and pick that model.</span></li>
-            <li><span>Link every model with positioning set to <span class="path">Auto, By Shared Coordinates</span>.</span></li>
-            <li><span>Record the setup in your BEP, so nobody moves a survey point again.</span></li>
-          </ol>
-        </article>
-        <article class="post reply">
-          <header class="post__by"><span class="av av--sm t-mep" aria-hidden="true">MEP</span><span><b>MEP engineer</b><span class="post__where">Riyadh, replied</span></span></header>
-          <p>Same on our hospital job. Agreeing the coordinate model in week one saved us weeks later.</p>
-        </article>
-      </div>
-      <div class="how" data-reveal style="--i:1">
-        <h2 id="qa-h">Real answers from people who do the work</h2>
-        <p class="lead">Stuck on a model at 6pm? Someone in your discipline has fixed it before.</p>
-        <dl>
-          <div><dt>Tagged by discipline and software version</dt><dd>So the right people see your question.</dd></div>
-          <div><dt>Voted and accepted</dt><dd>The fix that worked rises to the top.</dd></div>
-          <div><dt>Public and searchable</dt><dd>Every problem gets solved once, for everyone.</dd></div>
-        </dl>
-        <a class="btn" href="#join">Ask your first question</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Groups and the world -->
-  <section class="section section--l" id="groups" aria-labelledby="groups-h">
-    <div class="container">
-      <div class="head head--split" data-reveal>
-        <h2 id="groups-h">Find your people</h2>
-        <p class="lead">Join groups for your discipline, your software and your country.</p>
-      </div>
-      <ul class="groups">
-        <li><a class="group" href="#join" data-find="Architectural BIM group"><span class="av t-arc" aria-hidden="true">ARC</span><span><b>Architectural BIM</b><span>Families, detailing, design models</span></span></a></li>
-        <li><a class="group" href="#join" data-find="Structural BIM group"><span class="av t-str" aria-hidden="true">STR</span><span><b>Structural BIM</b><span>Rebar, analytical models, steel</span></span></a></li>
-        <li><a class="group" href="#join" data-find="MEP BIM group"><span class="av t-mep" aria-hidden="true">MEP</span><span><b>MEP BIM</b><span>Services routing, fabrication, sizing</span></span></a></li>
-        <li><a class="group" href="#join" data-find="Infrastructure BIM group"><span class="av t-inf" aria-hidden="true">INF</span><span><b>Infrastructure BIM</b><span>Roads, rail, utilities, corridors</span></span></a></li>
-        <li><a class="group" href="#join" data-find="BIM coordination group, clash detection"><span class="av t-crd" aria-hidden="true">CRD</span><span><b>BIM coordination</b><span>Clash reviews, Navisworks, meetings</span></span></a></li>
-        <li><a class="group" href="#join" data-find="BIM management group"><span class="av t-arc" aria-hidden="true">MGR</span><span><b>BIM management</b><span>BEPs, EIRs, teams, delivery</span></span></a></li>
-        <li><a class="group" href="#join" data-find="Revit and Dynamo group"><span class="av t-str" aria-hidden="true">RVT</span><span><b>Revit and Dynamo</b><span>Workflows, scripts, add-ins</span></span></a></li>
-        <li><a class="group" href="#join" data-find="Civil 3D and Tekla group"><span class="av t-mep" aria-hidden="true">C3D</span><span><b>Civil 3D and Tekla</b><span>Infrastructure and steel tools</span></span></a></li>
-        <li><a class="group" href="#join" data-find="ISO 19650 and standards group"><span class="av t-inf" aria-hidden="true">ISO</span><span><b>ISO 19650 and standards</b><span>Information management, naming</span></span></a></li>
-        <li><a class="group" href="#join" data-find="Digital twins and AI group"><span class="av t-crd" aria-hidden="true">AI</span><span><b>Digital twins and AI</b><span>Operations data, automation</span></span></a></li>
-        <li><a class="group" href="#join" data-find="BIM careers and jobs group"><span class="av t-arc" aria-hidden="true">JOB</span><span><b>BIM careers and jobs</b><span>Moves, salaries, interviews</span></span></a></li>
-        <li><a class="group" href="#join" data-find="Students and graduates group, mentorship"><span class="av t-str" aria-hidden="true">STU</span><span><b>Students and graduates</b><span>First roles, portfolios, mentoring</span></span></a></li>
-      </ul>
-      <div class="world" data-reveal>
-        <div>
-          <h3>Someone is always at work</h3>
-          <p>Regional groups, and the local time there now. Each opens as members in that country join.</p>
-        </div>
-        <ul class="clocks" data-find-group="Regional groups">
-          <li data-tz="Asia/Dubai"><span class="c-name">UAE</span><time>--:--</time><span class="c-state">Dubai</span></li>
-          <li data-tz="Asia/Riyadh"><span class="c-name">Saudi Arabia</span><time>--:--</time><span class="c-state">Riyadh</span></li>
-          <li data-tz="Asia/Qatar"><span class="c-name">Qatar</span><time>--:--</time><span class="c-state">Doha</span></li>
-          <li data-tz="Asia/Bahrain"><span class="c-name">Bahrain</span><time>--:--</time><span class="c-state">Manama</span></li>
-          <li data-tz="Asia/Kolkata"><span class="c-name">India</span><time>--:--</time><span class="c-state">Mumbai</span></li>
-          <li data-tz="Asia/Karachi"><span class="c-name">Pakistan</span><time>--:--</time><span class="c-state">Karachi</span></li>
-          <li data-tz="Africa/Cairo"><span class="c-name">Egypt</span><time>--:--</time><span class="c-state">Cairo</span></li>
-          <li data-tz="Asia/Manila"><span class="c-name">Philippines</span><time>--:--</time><span class="c-state">Manila</span></li>
-          <li data-tz="Europe/London"><span class="c-name">United Kingdom</span><time>--:--</time><span class="c-state">London</span></li>
-          <li data-tz="America/New_York"><span class="c-name">United States</span><time>--:--</time><span class="c-state">New York</span></li>
-          <li data-tz="Australia/Sydney"><span class="c-name">Australia</span><time>--:--</time><span class="c-state">Sydney</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Events and challenges -->
-  <section class="section" id="events" aria-labelledby="events-h">
-    <div class="container events">
-      <div class="head" data-reveal>
-        <h2 id="events-h">Learn together, live</h2>
-        <p class="lead">Sessions and challenges run by members, for members.</p>
-      </div>
-      <ul class="rows" data-reveal style="--i:1">
-        <li data-find="Webinars on software, standards and workflows"><h3>Webinars</h3><p>Software, standards and workflows, with time for your questions.</p><ul class="tags"><li class="tag">Live</li></ul></li>
-        <li data-find="Workshops, hands-on in your own model"><h3>Workshops</h3><p>Hands-on sessions you follow in your own model.</p><ul class="tags"><li class="tag">Hands-on</li></ul></li>
-        <li data-find="Community sessions and coordination clinics"><h3>Community clinics</h3><p>Bring a clash report or a BEP, leave with a plan.</p><ul class="tags"><li class="tag">Open</li></ul></li>
-        <li data-find="Challenges: Revit modelling, coordination exercises, Dynamo automation, portfolio competitions"><h3>Challenges</h3><p>Revit modelling, coordination, Dynamo automation and portfolio rounds, with leaderboards.</p><ul class="tags"><li class="tag">Compete</li></ul></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Career -->
-  <section class="section section--l" id="career" aria-labelledby="career-h">
-    <div class="container">
-      <div class="head head--split" data-reveal>
-        <h2 id="career-h">One profile, every opportunity</h2>
-        <p class="lead">Build your BIM profile once. It powers your resume, your portfolio and every job match.</p>
-      </div>
-      <div class="career">
-        <div class="cards2" data-reveal aria-label="Example profile and job match">
-          <article class="post">
-            <header class="post__by"><span class="av av--lg t-crd" aria-hidden="true">CRD</span><span><b>BIM coordinator</b><span class="post__where">Architecture and MEP, Dubai, 7 years</span></span></header>
-            <ul class="tags"><li class="tag">Revit</li><li class="tag">Navisworks</li><li class="tag">ACC</li><li class="tag">ISO 19650</li></ul>
-            <div class="profile__stats"><div><b>8</b><span>projects</span></div><div><b>12</b><span>answers</span></div><div><b>4</b><span>assessed</span></div></div>
-            <div class="privacy"><dl>
-              <div><dt>Portfolio</dt><dd>Public</dd></div>
-              <div><dt>Resume</dt><dd>Private</dd></div>
-              <div><dt>Phone and salary</dt><dd>Private</dd></div>
-            </dl></div>
-          </article>
-          <article class="post">
-            <header class="post__by"><span class="av t-inf" aria-hidden="true">INF</span><span><b>BIM Manager</b><span class="post__where">Infrastructure, Doha, onsite</span></span></header>
-            <div class="match"><div class="match__bar"><span style="--v:78"></span></div><p>Matches 7 of 9 skills</p></div>
-            <ul class="skills">
-              <li><span>ISO 19650</span><span class="y">You have it</span></li>
-              <li><span>Navisworks</span><span class="y">You have it</span></li>
-              <li><span>Civil 3D</span><span class="n">Missing</span></li>
-              <li><span>IFC validation</span><span class="n">Missing</span></li>
-            </ul>
-            <a class="link" href="#learn">Close the gap: Civil 3D path</a>
-          </article>
-        </div>
-        <dl class="points" data-reveal style="--i:1">
-          <div><dt>Jobs that explain themselves</dt><dd>Every match shows the skills you have and the ones to learn next.</dd></div>
-          <div><dt>Verified employers</dt><dd>Jobs and companies are moderated, so listings are real.</dd></div>
-          <div><dt>Track every application</dt><dd>Applied, shortlisted, interview, offer, all in one place.</dd></div>
-          <div><dt>A public portfolio</dt><dd>One link to your projects. You choose what shows.</dd></div>
-        </dl>
-      </div>
-      <p class="caption">Example profile and job. Your private details stay private unless you share them.</p>
-    </div>
-  </section>
-
-  <!-- Tools -->
-  <section class="band tools-band" id="tools" aria-labelledby="tools-h">
-    <div class="container">
-      <div class="head head--split" data-reveal>
-        <h2 id="tools-h">Free tools you will use every week</h2>
-        <p class="lead">Career tools and technical references, free for every member.</p>
-      </div>
-      <div class="tools">
-        <div class="toolcols" data-reveal>
-          <div>
-            <h3>For your career</h3>
-            <ul class="toollist">
-              <li data-find="BIM resume builder"><b>BIM resume builder</b><span>Resumes from your profile data</span></li>
-              <li data-find="Resume score, 100-point rubric"><b>Resume score</b><span>A 100-point rubric, every point explained</span></li>
-              <li data-find="ATS resume checker"><b>ATS resume checker</b><span>Finds formatting and parsing issues</span></li>
-              <li data-find="BIM portfolio builder"><b>Portfolio builder</b><span>Shareable project portfolios</span></li>
-              <li data-find="Skill gap analyzer"><b>Skill gap analyzer</b><span>What your target role still needs</span></li>
-              <li data-find="BIM interview preparation questions"><b>Interview preparation</b><span>Technical and behavioural practice</span></li>
-            </ul>
-          </div>
-          <div>
-            <h3>For your models</h3>
-            <ul class="toollist">
-              <li data-find="BIM execution plan template, BEP"><b>BEP template</b><span>Downloadable, with guidance</span></li>
-              <li data-find="BIM model QA checklist"><b>Model QA checklist</b><span>Review lists by discipline</span></li>
-              <li data-find="BIM coordination checklist, clash review"><b>Coordination checklist</b><span>For clash review meetings</span></li>
-              <li data-find="LOD and LOIN reference guide"><b>LOD and LOIN guide</b><span>Information needs by stage</span></li>
-              <li data-find="IFC export checklist"><b>IFC export checklist</b><span>Interoperability checks</span></li>
-              <li data-find="BIM terminology dictionary"><b>BIM dictionary</b><span>Concepts, standards, definitions</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="finder" data-reveal style="--i:1">
-          <h3 id="finder-h">Try one now: Revit shortcuts</h3>
-          <div class="field">
-            <label for="key-q">Search by command or key</label>
-            <input class="input" id="key-q" type="search" name="k" autocomplete="off" spellcheck="false" placeholder="wall, align, HI" aria-controls="keys">
-          </div>
-          <ul class="keys" id="keys" aria-labelledby="finder-h" tabindex="0">
-            <li><kbd>WA</kbd><span>Wall</span></li><li><kbd>DR</kbd><span>Door</span></li><li><kbd>WN</kbd><span>Window</span></li>
-            <li><kbd>CM</kbd><span>Place a component</span></li><li><kbd>GR</kbd><span>Grid</span></li><li><kbd>LL</kbd><span>Level</span></li>
-            <li><kbd>RP</kbd><span>Reference plane</span></li><li><kbd>RM</kbd><span>Room</span></li><li><kbd>DI</kbd><span>Aligned dimension</span></li>
-            <li><kbd>TX</kbd><span>Text</span></li><li><kbd>TG</kbd><span>Tag by category</span></li><li><kbd>AL</kbd><span>Align</span></li>
-            <li><kbd>MV</kbd><span>Move</span></li><li><kbd>CO</kbd><span>Copy</span></li><li><kbd>RO</kbd><span>Rotate</span></li>
-            <li><kbd>MM</kbd><span>Mirror, pick axis</span></li><li><kbd>DM</kbd><span>Mirror, draw axis</span></li><li><kbd>TR</kbd><span>Trim or extend to corner</span></li>
-            <li><kbd>SL</kbd><span>Split element</span></li><li><kbd>OF</kbd><span>Offset</span></li><li><kbd>PN</kbd><span>Pin</span></li>
-            <li><kbd>CS</kbd><span>Create similar</span></li><li><kbd>MA</kbd><span>Match type properties</span></li><li><kbd>VV</kbd><span>Visibility and graphics</span></li>
-            <li><kbd>HH</kbd><span>Hide element temporarily</span></li><li><kbd>HI</kbd><span>Isolate element temporarily</span></li><li><kbd>HR</kbd><span>Reset temporary hide and isolate</span></li>
-            <li><kbd>TL</kbd><span>Thin lines</span></li><li><kbd>WF</kbd><span>Wireframe</span></li><li><kbd>HL</kbd><span>Hidden line</span></li><li><kbd>ZF</kbd><span>Zoom to fit</span></li>
-          </ul>
-          <p class="keys__empty" aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Learning -->
-  <section class="section" id="learn" aria-labelledby="learn-h">
-    <div class="container">
-      <div class="head head--split" data-reveal>
-        <h2 id="learn-h">Learning paths for every discipline</h2>
-        <p class="lead">Free courses that record your progress on your profile.</p>
-      </div>
-    </div>
-    <ul class="rail" tabindex="0" aria-label="Learning paths, scroll sideways for more">
-      <li class="t-arc" data-find="BIM fundamentals learning path"><span class="av av--sm t-crd" aria-hidden="true">101</span><h3>BIM fundamentals</h3><p>For students and beginners</p></li>
-      <li class="t-arc" data-find="Revit architecture learning path"><span class="av av--sm t-arc" aria-hidden="true">ARC</span><h3>Revit architecture</h3><p>For architectural BIM professionals</p></li>
-      <li class="t-str" data-find="Revit structure learning path"><span class="av av--sm t-str" aria-hidden="true">STR</span><h3>Revit structure</h3><p>For structural BIM professionals</p></li>
-      <li class="t-mep" data-find="Revit MEP learning path"><span class="av av--sm t-mep" aria-hidden="true">MEP</span><h3>Revit MEP</h3><p>For MEP BIM professionals</p></li>
-      <li class="t-crd" data-find="BIM coordination and Navisworks learning path"><span class="av av--sm t-crd" aria-hidden="true">CRD</span><h3>Coordination and Navisworks</h3><p>For BIM coordinators</p></li>
-      <li class="t-inf" data-find="Civil 3D and infrastructure BIM learning path"><span class="av av--sm t-inf" aria-hidden="true">INF</span><h3>Civil 3D and infrastructure</h3><p>For infrastructure professionals</p></li>
-      <li class="t-arc" data-find="BIM management and ISO 19650 learning path"><span class="av av--sm t-arc" aria-hidden="true">ISO</span><h3>BIM management and ISO 19650</h3><p>For senior engineers and BIM managers</p></li>
-      <li class="t-str" data-find="Dynamo and BIM automation learning path"><span class="av av--sm t-str" aria-hidden="true">DYN</span><h3>Dynamo and automation</h3><p>For advanced BIM users</p></li>
-      <li class="t-mep" data-find="BIM career preparation learning path"><span class="av av--sm t-mep" aria-hidden="true">JOB</span><h3>BIM career preparation</h3><p>For job seekers</p></li>
-      <li class="t-inf" data-find="BIM portfolio development learning path"><span class="av av--sm t-inf" aria-hidden="true">PRT</span><h3>Portfolio development</h3><p>For every professional</p></li>
-    </ul>
-    <div class="container">
-      <dl class="learn-facts" data-reveal>
-        <div><dt>Skill assessments</dt><dd>Multiple choice, scenario and practical tests for architects, engineers, coordinators, managers and CAD professionals. Results are platform assessments, not certifications.</dd></div>
-        <div><dt>Progress that counts</dt><dd>Lessons, assessment attempts and achievements show on your dashboard and, if you choose, on your profile.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- The worth of joining -->
-  <section class="section section--l" id="membership" aria-labelledby="value-h">
-    <div class="container">
-      <div class="head head--split" data-reveal>
-        <h2 id="value-h">Free to join. Worth coming back to.</h2>
-        <p class="lead">Anyone can read. Members take part, and it costs professionals nothing.</p>
-      </div>
-      <div class="value">
-        <table class="compare" data-reveal>
-          <caption class="visually-hidden">What visitors and members can do</caption>
-          <thead><tr><th scope="col">What you can do</th><th scope="col">Visitor</th><th scope="col">Member, free</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Read public discussions and answers</th><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td></tr>
-            <tr><th scope="row">Browse jobs, learning and public portfolios</th><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td></tr>
-            <tr><th scope="row">Ask, answer, post and share files</th><td><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg><span>No</span></span></td><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td></tr>
-            <tr><th scope="row">Join groups and message professionals</th><td><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg><span>No</span></span></td><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td></tr>
-            <tr><th scope="row">Apply to jobs with your profile</th><td><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg><span>No</span></span></td><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td></tr>
-            <tr><th scope="row">Resume, portfolio and career tools</th><td><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg><span>No</span></span></td><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td></tr>
-            <tr><th scope="row">Assessments, challenges and saved progress</th><td><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg><span>No</span></span></td><td><span class="yes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Yes</span></span></td></tr>
-          </tbody>
-        </table>
-        <div class="promises" data-reveal style="--i:1">
-          <div class="promise"><h3>Free for professionals</h3><p>No paid tiers for members, in any country.</p></div>
-          <div class="promise"><h3>Private by default</h3><p>Resumes, phone numbers, emails and salary expectations stay private until you share them.</p></div>
-          <div class="promise"><h3>Moderated and verified</h3><p>Spam and fake jobs are removed, and employers are verified.</p></div>
-        </div>
-      </div>
-      <div class="principle" data-reveal>
-        <p>A practical reason to join, a useful reason to return, and a community worth contributing to.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Join -->
-  <section class="join dark" id="join" aria-labelledby="join-h">
-    <div class="container join__grid">
-      <div>
-        <h2 id="join-h">Join the global BIM community</h2>
-        <ol class="firstweek">
-          <li>Build your BIM profile</li>
-          <li>Join your discipline and country groups</li>
-          <li>Introduce yourself in the feed</li>
-          <li>Ask or answer your first question</li>
-        </ol>
-      </div>
-      <form class="form" data-endpoint="" novalidate>
-        <div class="field"><label for="j-name">Full name</label><input class="input" id="j-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="j-email">Email address</label><input class="input" id="j-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-        <div class="field"><label for="j-disc">Your discipline</label>
-          <select class="input" id="j-disc" name="discipline" required>
-            <option value="">Choose one</option><option>Architecture</option><option>Structure</option><option>MEP</option><option>Infrastructure</option><option>Coordination</option><option>BIM management</option><option>Student or graduate</option>
-          </select>
-        </div>
-        <div class="field"><label for="j-country">Country</label><input class="input" id="j-country" name="country" type="text" autocomplete="country-name" required></div>
-        <button class="btn" type="submit">Join free</button>
-        <p class="form__help" id="join-help" aria-live="polite"></p>
-        <p class="form__fine">Free for every BIM professional. Your details stay private unless you choose to share them.</p>
-      </form>
-    </div>
-  </section>
 </main>
-
 <footer class="foot">
   <div class="container">
-    <div class="foot__mast">
-      <p class="foot__word">BIM Professionals Community</p>
-      <p class="foot__tag">Learn. Connect. Collaborate. Grow.</p>
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Learn. Connect. Collaborate. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Learn</h3><ul><li><a href="learning.html" data-k="courses paths">Learning hub</a></li><li><a href="learning.html#assessments" data-k="quiz test">Skill assessments</a></li><li><a href="resources.html" data-k="families scripts templates">Resource library</a></li><li><a href="tools.html" data-k="utilities">BIM tools</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li></ul></div><div><h3>Connect</h3><ul><li><a href="feed.html" data-k="posts community">Discover feed</a></li><li><a href="questions.html" data-k="questions answers">Q&amp;A</a></li><li><a href="groups.html" data-k="communities">Groups</a></li><li><a href="events.html" data-k="webinars workshops meetups">Events</a></li><li><a href="professionals.html" data-k="directory people">Professionals</a></li><li><a href="messages.html" data-k="inbox chat">Messages</a></li></ul></div><div><h3>Collaborate</h3><ul><li><a href="challenges.html" data-k="competition leaderboard">Challenges</a></li><li><a href="companies.html" data-k="employers firms">Companies</a></li><li><a href="tool-clash.html" data-k="navisworks">Clash report template</a></li><li><a href="tool-raci.html" data-k="raci">Responsibility matrix</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP checklist</a></li></ul></div><div><h3>Grow</h3><ul><li><a href="jobs.html" data-k="careers vacancies">Jobs</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv score ats">Check resume score</a></li><li><a href="dashboard.html" data-k="account">Your dashboard</a></li><li><a href="employers.html" data-k="hiring post a job">For employers</a></li></ul></div></nav>
+    <div class="foot__legal">
+      <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
+      <span><a href="about.html">About</a> &nbsp; <a href="trust.html#guidelines">Guidelines</a> &nbsp; <a href="trust.html#privacy">Privacy</a> &nbsp; <a href="trust.html#terms">Terms</a></span>
     </div>
-    <nav class="foot__cols" aria-label="Footer">
-      <div><h3>Community</h3><ul><li><a href="#feed">Community feed</a></li><li><a href="#qa">BIM Q&amp;A</a></li><li><a href="#groups">Groups</a></li><li><a href="#events">Events and challenges</a></li></ul></div>
-      <div><h3>Career</h3><ul><li><a href="#career">BIM jobs</a></li><li><a href="#career">Explore professionals</a></li><li><a href="#tools">Resume and career tools</a></li><li><a href="#join">For employers</a></li></ul></div>
-      <div><h3>Learn</h3><ul><li><a href="#learn">Learning hub</a></li><li><a href="#learn">Assessments</a></li><li><a href="#tools">BIM resources</a></li><li><a href="#tools">Revit shortcuts</a></li></ul></div>
-      <div><h3>Trust</h3><ul><li><a href="#membership">About membership</a></li><li><a href="#membership">Community guidelines</a></li><li><a href="#membership">Privacy policy</a></li><li><a href="#membership">Terms</a></li></ul></div>
-    </nav>
-    <div class="foot__legal"><span>© 2026 BIM Professionals Community. Free membership, worldwide.</span><span>bimprofessionals.community</span></div>
+    <p class="foot__credits">Photo: <a href="https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_01.jpg">Building construction Moira Close Broadwater Farm Haringey 2025 01</a> by Acabashi, CC BY-SA 4.0, cropped and resized.</p>
   </div>
 </footer>
+<div class="preview-pill" id="preview-pill"><span>Showing example content for design review</span><button type="button">Hide examples</button></div>
+<dialog class="modal gsearch" id="search-dialog" aria-label="Search">
+  <div class="modal__in">
+    <div class="gsearch__box"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="gsearch-input" type="search" placeholder="Search questions, people, jobs, tools, terms" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div>
+    <div class="gresults" id="gsearch-results" role="listbox" aria-label="Results"></div>
+  </div>
+</dialog>
+<dialog class="modal" id="join-dialog" aria-labelledby="join-title">
+  <form class="modal__in" id="join-quick" novalidate>
+    <div class="modal__head"><h2 id="join-title">Join the community</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="muted" id="join-why">Join to take part. It is free for professionals.</p>
+    <div class="form-grid">
+      <div class="field full"><label for="jq-name">Full name</label><input class="input" id="jq-name" name="name" autocomplete="name" required></div>
+      <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
+      <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+    </div>
+    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
+  </form>
+</dialog>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
 
 <script>
-(() => {
-  const root = document.documentElement;
-
-  /* Loader: lifts when the page and fonts are ready, never before 1.4s, never after 3s */
-  const step = document.querySelector('.loader__step');
-  const steps = ['Bringing the community together', 'Opening the feed', 'Finding your groups', 'Loading free tools'];
-  let si = 0;
-  const ticker = setInterval(() => { si = Math.min(si + 1, steps.length - 1); if (step) step.textContent = steps[si]; }, 340);
-  const t0 = performance.now();
-  let done = false;
-  const lift = () => {
-    if (done) return; done = true;
-    setTimeout(() => { clearInterval(ticker); root.classList.add('is-loaded'); }, Math.max(0, 1400 - (performance.now() - t0)));
-  };
-  Promise.all([
-    new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))),
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-  ]).then(lift);
-  setTimeout(lift, 3000);
-
-  /* One reveal down the page */
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-  } else document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
-
-  /* Search across everything on the site */
-  const form = document.querySelector('form.search');
-  const q = document.getElementById('q');
-  const out = document.getElementById('q-results');
-  const sectionOf = (el) => { const s = el.closest('section[id]'); return s ? s.id : 'main'; };
-  const label = { feed: 'Community', qa: 'BIM Q&A', groups: 'Groups', events: 'Events', career: 'Career', tools: 'Free tools', learn: 'Learning', membership: 'Membership' };
-  const index = [...document.querySelectorAll('[data-find]')].map((el) => ({
-    text: el.dataset.find,
-    href: el.tagName === 'A' && (el.getAttribute('href') || '').startsWith('#') ? el.getAttribute('href') : '#' + sectionOf(el),
-  })).map((i) => ({ ...i, where: label[i.href.slice(1)] || 'Community' }));
-  document.querySelectorAll('.clocks [data-tz]').forEach((li) => index.push({ text: li.querySelector('.c-name').textContent + ' regional group, ' + li.querySelector('.c-state').textContent, href: '#groups', where: 'Groups' }));
-  document.querySelectorAll('#keys li').forEach((li) => index.push({ text: 'Revit shortcut ' + li.querySelector('kbd').textContent + ': ' + li.querySelector('span').textContent, href: '#tools', where: 'Free tools' }));
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const render = () => {
-    const v = q.value.trim().toLowerCase();
-    if (!v) { out.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
-    const words = v.split(/\s+/);
-    const hits = index.filter((i) => words.every((w) => i.text.toLowerCase().includes(w))).slice(0, 8);
-    out.innerHTML = hits.length
-      ? hits.map((h) => `<a href="${h.href}"><span>${esc(h.text)}</span><small>${h.where}</small></a>`).join('')
-      : `<p class="search__none">Nothing on this page matches "${esc(q.value.trim())}". Members can ask it in BIM Q&amp;A.</p>`;
-    out.hidden = false; q.setAttribute('aria-expanded', 'true');
-  };
-  if (form) {
-    q.addEventListener('input', render);
-    q.addEventListener('focus', render);
-    form.addEventListener('submit', (e) => { e.preventDefault(); render(); const first = out.querySelector('a'); if (first) first.focus(); });
-    out.addEventListener('click', (e) => { if (e.target.closest('a')) out.hidden = true; });
-    document.addEventListener('click', (e) => { if (!form.contains(e.target) && !e.target.closest('.popular')) out.hidden = true; });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !out.hidden) { out.hidden = true; q.focus(); } });
-    document.querySelectorAll('.chip[data-q]').forEach((c) => c.addEventListener('click', () => { q.value = c.dataset.q; q.focus(); render(); }));
+(function () {
+  const B = BPC, D = B.D;
+  function feed() {
+    const posts = B.list('posts').sort((a, b) => B.tsOf(b) - B.tsOf(a)).slice(0, 3);
+    const el = B.$('#home-feed');
+    if (!posts.length) { el.innerHTML = '<div class="empty"><h3>The feed is quiet</h3><p>Examples are hidden and nobody has posted from this browser yet.</p><a class="btn btn--sm" href="feed.html">Write the first post</a></div>'; return; }
+    el.innerHTML = '<p class="livebar"><span class="pulse"></span>Latest in the feed, updated as members post</p>' + posts.map((p, i) => '<article class="post post--lift" style="--i:' + i + '">' + B.byline(p.by, (p.kind || 'Post') + ', ' + B.timeAgo(B.tsOf(p))) + '<p class="post__title">' + B.esc(p.body.length > 150 ? p.body.slice(0, 147) + '...' : p.body) + '</p>' + (p.file ? '<span class="file">' + B.esc(p.file) + '</span>' : '') + '</article>').join('') + '<a class="link" href="feed.html">Open the feed</a>';
   }
-
-  /* Live local time for each regional group, from the visitor's own clock */
-  const clocks = [...document.querySelectorAll('.clocks [data-tz]')];
-  clocks.forEach((li) => { li.dataset.city = li.querySelector('.c-state').textContent; });
-  const tick = () => {
-    const now = new Date();
-    clocks.forEach((li) => {
-      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: li.dataset.tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map((x) => [x.type, x.value]));
-      const t = li.querySelector('time');
-      t.textContent = `${p.hour}:${p.minute}`;
-      t.dateTime = now.toISOString();
-      const h = Number(p.hour);
-      const working = h >= 9 && h < 18;
-      li.classList.toggle('is-working', working);
-      li.querySelector('.c-state').textContent = `${li.dataset.city}, ${working ? 'working now' : h >= 6 && h < 9 ? 'morning' : h >= 18 && h < 23 ? 'evening' : 'night'}`;
-    });
-  };
-  if (clocks.length) { tick(); setInterval(tick, 15000); }
-
-  /* Live figures from the site's public feed.
-     Set LIVE_FEED to the JSON endpoint, e.g. 'https://bimprofessionals.community/api/public/stats',
-     returning { "members": 1234, "jobs": 56, "questions": 789 }. Until it answers, the strip stays hidden. */
-  const LIVE_FEED = '';
-  const live = document.getElementById('live');
-  const fmt = new Intl.NumberFormat('en');
-  const pull = () => fetch(LIVE_FEED, { headers: { accept: 'application/json' }, cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((d) => {
-      let any = false;
-      live.querySelectorAll('[data-live]').forEach((el) => {
-        const v = d[el.dataset.live];
-        el.parentElement.hidden = typeof v !== 'number';
-        if (typeof v === 'number') { el.textContent = fmt.format(v); any = true; }
-      });
-      live.hidden = !any;
-      live.querySelector('.live__status').textContent = `Live, updated ${new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(new Date())}`;
-    })
-    .catch(() => {});
-  if (LIVE_FEED && live) { pull(); setInterval(pull, 60000); }
-
-  /* Revit shortcut finder */
-  const kq = document.getElementById('key-q');
-  if (kq) {
-    const items = [...document.querySelectorAll('#keys li')];
-    const empty = document.querySelector('.keys__empty');
-    kq.addEventListener('input', () => {
-      const v = kq.value.trim().toLowerCase();
-      let n = 0;
-      items.forEach((li) => { const hit = !v || li.textContent.toLowerCase().includes(v); li.hidden = !hit; if (hit) n++; });
-      empty.textContent = n ? '' : `No shortcut matches "${kq.value.trim()}". Try a command, like wall or align.`;
-    });
+  function week() {
+    const t = B.now();
+    const ev = B.list('events').filter(e => B.eventStart(e) > t).sort((a, b) => B.eventStart(a) - B.eventStart(b))[0];
+    const ch = B.list('challenges').find(c => { const s = t + c.start * B.DAY, e = t + c.end * B.DAY; return s <= t && e > t; });
+    const q = B.list('questions').filter(q => !B.list('answers').some(a => a.q === q.id)).sort((a, b) => B.tsOf(b) - B.tsOf(a))[0];
+    const card = (k, title, meta, href, cta) => '<a class="card card--link" href="' + href + '"><span class="badge badge--accent">' + k + '</span><h3 class="card__title">' + B.esc(title) + '</h3><p class="card__meta">' + meta + '</p><span class="link small">' + cta + '</span></a>';
+    B.$('#home-week').innerHTML = [
+      ev ? card('Next event', ev.title, B.fmtDay(B.eventStart(ev)) + ' at ' + B.fmtTime(B.eventStart(ev)) + ' your time, ' + B.esc(ev.where), 'events.html#' + ev.id, 'Save a seat') : card('Events', 'No sessions scheduled yet', 'Hosts publish webinars and clinics here.', 'events.html', 'See events'),
+      ch ? card('Open challenge', ch.title, B.esc(ch.cat) + ', closes in ' + B.plural(ch.end, 'day'), 'challenges.html#' + ch.id, 'Enter or vote') : card('Challenges', 'No active challenges right now', 'New challenges are announced on the challenges page.', 'challenges.html', 'See challenges'),
+      q ? card('Needs an answer', q.title, B.esc(q.cat) + ', asked ' + B.timeAgo(B.tsOf(q)), 'question.html?id=' + q.id, 'Answer it') : card('Q&A', 'No questions yet', 'The live Q&A has 0 questions. Ask the first one.', 'questions.html#ask', 'Ask a question')
+    ].join('');
   }
-
-  /* Join form: not connected yet, so it says so */
-  document.querySelectorAll('form[data-endpoint]').forEach((f) => {
-    const help = f.querySelector('[aria-live]');
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let first = null;
-      f.querySelectorAll('input, select').forEach((el) => {
-        const ok = el.checkValidity();
-        el.setAttribute('aria-invalid', String(!ok));
-        if (!ok) { el.setAttribute('aria-describedby', help.id); first = first || el; } else el.removeAttribute('aria-describedby');
-      });
-      if (first) { help.textContent = 'Please fill in your name, a full email address, your discipline and your country.'; first.focus(); return; }
-      if (!f.dataset.endpoint) { help.textContent = 'Nothing was sent: this form is not connected yet.'; return; }
-      const btn = f.querySelector('button[type="submit"]');
-      btn.setAttribute('aria-busy', 'true');
-      fetch(f.dataset.endpoint, { method: 'POST', body: new FormData(f) })
-        .then((r) => { help.textContent = r.ok ? 'Welcome in. Check your inbox to confirm your email.' : 'That did not go through. Try again in a minute.'; })
-        .catch(() => { help.textContent = 'That did not go through. Try again in a minute.'; })
-        .finally(() => btn.removeAttribute('aria-busy'));
-    });
+  function counts() {
+    const L = D.LIVE.counts;
+    const mine = k => B.get('my:' + k, []).length;
+    const items = [['Questions', L.questions + mine('questions')], ['Challenges', L.challenges], ['Learning paths', L.paths], ['Library resources', L.resources + mine('resources')], ['Public profiles', L.publicProfiles + (B.user() && (B.get('profile', {}).public) ? 1 : 0)], ['Skill assessments', L.assessments]];
+    B.$('#home-counts').innerHTML = items.map(([l, n]) => '<div><b>' + n + '</b><span>' + l + '</span></div>').join('');
+  }
+  function clocks() {
+    const el = B.$('#clocks');
+    function tick() {
+      const d = new Date();
+      el.innerHTML = D.clocks.map(([city, country, tz]) => {
+        const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: tz }).format(d));
+        const wd = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: tz }).format(d);
+        const fs = /Riyadh|Qatar|Bahrain|Cairo/.test(tz);
+        const weekend = fs ? (wd === 'Fri' || wd === 'Sat') : (wd === 'Sat' || wd === 'Sun');
+        const working = !weekend && h >= 8 && h < 18;
+        const state = working ? 'Working now' : weekend && h >= 8 && h < 20 ? 'Weekend' : h >= 5 && h < 8 ? 'Morning' : h >= 18 && h < 23 ? 'Evening' : 'Night';
+        return '<li class="' + (working ? 'is-working' : '') + '"><span class="c-name">' + city + '</span><span class="small muted">' + country + '</span><time>' + new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(d) + '</time><span class="c-state">' + state + '</span></li>';
+      }).join('');
+    }
+    tick(); setInterval(tick, 15000);
+  }
+  function compare() {
+    const rows = [['Read public discussions and answers', 1], ['Use every BIM tool and the resume score', 1], ['Browse public profiles, events and learning', 1], ['Ask, answer, post and share files', 0], ['Join groups and message professionals', 0], ['See jobs, save them and apply', 0], ['Enter challenges and save learning progress', 0]];
+    const y = '<span class="yes">' + B.icon('check') + '<span>Yes</span></span>', n = '<span class="no"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12h12"/></svg><span>No</span></span>';
+    B.$('#compare-rows').innerHTML = rows.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + (r[1] ? y : n) + '</td><td>' + y + '</td></tr>').join('');
+  }
+  const f = B.$('#home-join');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); if (!B.validate(f)) { B.$('#home-join-status').textContent = 'Please add your name, a valid email and your country.'; B.$('#home-join-status').className = 'status is-error'; return; }
+    B.createUser(Object.fromEntries(new FormData(f)));
+    location.href = 'dashboard.html?welcome=1';
   });
+  if (B.user()) { f.innerHTML = '<h3>You are a member</h3><p class="muted">Signed in as ' + B.esc(B.user().name) + ' in this browser.</p><a class="btn" href="dashboard.html">Go to your dashboard</a>'; }
+  feed(); week(); counts(); clocks(); compare();
+  B.on(k => { if (/posts|examples|events|questions|answers|resources|user|profile/.test(k)) { feed(); week(); counts(); } });
 })();
 </script>
 </body>

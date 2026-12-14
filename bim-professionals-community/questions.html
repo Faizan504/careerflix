@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIM Q&A | BIM Professionals Community</title>
+<meta name="description" content="Ask technical BIM questions and get voted, accepted answers from people who do the work.">
+<meta name="theme-color" content="#f8f9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.7-6-11a6 6 0 0 1 12 0c0 5.3-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.6M17.5 14.5A5 5 0 0 1 21 19"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
+    <nav class="nav__links" aria-label="Main"><a href="feed.html">Discover</a><a href="questions.html" aria-current="page">Q&amp;A</a><a href="groups.html">Groups</a><a href="events.html">Events</a><a href="jobs.html">Jobs</a><a href="learning.html">Learning</a><a href="tools.html">Tools</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="professionals.html">Professionals</a><a href="companies.html">Companies</a><a href="challenges.html">Challenges</a><a href="resources.html">Resource library</a><a href="resume-builder.html">Resume builder</a><a href="cv-score.html">Check resume score</a><a href="employers.html">For employers</a><a href="about.html">About us</a></div></details>
+    </nav>
+    <div class="nav__act">
+      <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <div class="nav__act" id="account"><a class="signin" href="join.html#signin">Sign in</a><a class="btn btn--sm btn--join" href="join.html">Join free</a></div>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="feed.html">Discover</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="groups.html">Groups</a></li><li><a href="events.html">Events</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="learning.html">Learning</a></li><li><a href="tools.html">Tools</a></li><li><a href="professionals.html">Professionals</a></li><li><a href="companies.html">Companies</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="resources.html">Resource library</a></li><li><a href="resume-builder.html">Resume builder</a></li><li><a href="cv-score.html">Check resume score</a></li><li><a href="employers.html">For employers</a></li><li><a href="about.html">About us</a></li></ul></nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <h1>BIM Q&amp;A</h1>
+      <p class="lead">Technical questions on Revit, Navisworks, Civil 3D, Dynamo, Tekla, ISO 19650 and IFC. The best answer is voted up and the asker marks the one that worked.</p>
+      <button class="btn" type="button" id="ask-btn">Ask a question</button>
+    </div>
+  </div>
+</section>
+<div class="container">
+  <div class="tabs" role="tablist" aria-label="Q&amp;A views">
+    <button class="tab" role="tab" id="t-questions" aria-selected="true" aria-controls="p-list" data-tab="questions">Questions</button>
+    <button class="tab" role="tab" id="t-unanswered" aria-selected="false" aria-controls="p-list" data-tab="unanswered">Unanswered</button>
+    <button class="tab" role="tab" id="t-tags" aria-selected="false" aria-controls="p-tags" data-tab="tags">Tags</button>
+    <button class="tab" role="tab" id="t-leaders" aria-selected="false" aria-controls="p-leaders" data-tab="leaders">Leaderboard</button>
+  </div>
+</div>
+<section class="container layout page-end" id="p-list" role="tabpanel" aria-labelledby="t-questions">
+  <aside class="aside" aria-label="Filter questions">
+    <div><h2>Category</h2><div class="filter-list" id="f-cat"></div></div>
+    <div><h2>Difficulty</h2><div class="filter-list" id="f-level"></div></div>
+    <div><h2>Status</h2><div class="filter-list" id="f-status"></div></div>
+  </aside>
+  <div>
+    <div class="toolbar">
+      <div class="grow field"><label class="visually-hidden" for="q-search">Search questions</label><input class="input" id="q-search" type="search" placeholder="Search questions and tags"></div>
+      <div class="field"><label class="visually-hidden" for="q-sort">Sort by</label><select class="input" id="q-sort"></select></div>
+    </div>
+    <p class="results-meta" id="q-meta" role="status"></p>
+    <div id="q-list"></div>
+  </div>
+</section>
+<section class="container page-end" id="p-tags" role="tabpanel" aria-labelledby="t-tags" hidden><div class="grid grid-4" id="tags"></div></section>
+<section class="container container--narrow page-end" id="p-leaders" role="tabpanel" aria-labelledby="t-leaders" hidden>
+  <p class="muted" style="margin-bottom:var(--space-lg)">Points: 10 for each answer, 15 more when it is accepted, 1 for each upvote received.</p>
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Rank</th><th scope="col">Member</th><th scope="col">Answers</th><th scope="col">Accepted</th><th scope="col">Points</th></tr></thead><tbody id="leaders"></tbody></table></div>
+</section>
+
+<dialog class="modal modal--wide" id="ask-dialog" aria-labelledby="ask-title">
+  <form class="modal__in" id="ask-form" novalidate>
+    <div class="modal__head"><h2 id="ask-title">Ask the community</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="field"><label for="a-title">Question title</label><input class="input" id="a-title" name="title" minlength="15" maxlength="160" required><span class="hint">Be specific: say what you tried and what happened.</span></div>
+    <div class="form-grid">
+      <div class="field"><label for="a-cat">Category</label><select class="input" id="a-cat" name="cat" required></select></div>
+      <div class="field"><label for="a-level">Difficulty</label><select class="input" id="a-level" name="level"></select></div>
+    </div>
+    <div class="field"><label for="a-body">Details</label><textarea class="input" id="a-body" name="body" minlength="30" required></textarea><span class="hint">Include the software version, the steps and any error message. Remove client names.</span></div>
+    <div class="field"><label for="a-tags">Tags</label><input class="input" id="a-tags" name="tags" placeholder="Revit, Worksharing"><span class="hint">Separate with commas. Up to five.</span></div>
+    <p class="status" role="status"></p>
+    <div class="row"><button class="btn" type="submit">Post question</button><button class="btn btn--quiet" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+</main>
+<footer class="foot">
+  <div class="container">
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Learn. Connect. Collaborate. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Learn</h3><ul><li><a href="learning.html" data-k="courses paths">Learning hub</a></li><li><a href="learning.html#assessments" data-k="quiz test">Skill assessments</a></li><li><a href="resources.html" data-k="families scripts templates">Resource library</a></li><li><a href="tools.html" data-k="utilities">BIM tools</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li></ul></div><div><h3>Connect</h3><ul><li><a href="feed.html" data-k="posts community">Discover feed</a></li><li><a href="questions.html" data-k="questions answers">Q&amp;A</a></li><li><a href="groups.html" data-k="communities">Groups</a></li><li><a href="events.html" data-k="webinars workshops meetups">Events</a></li><li><a href="professionals.html" data-k="directory people">Professionals</a></li><li><a href="messages.html" data-k="inbox chat">Messages</a></li></ul></div><div><h3>Collaborate</h3><ul><li><a href="challenges.html" data-k="competition leaderboard">Challenges</a></li><li><a href="companies.html" data-k="employers firms">Companies</a></li><li><a href="tool-clash.html" data-k="navisworks">Clash report template</a></li><li><a href="tool-raci.html" data-k="raci">Responsibility matrix</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP checklist</a></li></ul></div><div><h3>Grow</h3><ul><li><a href="jobs.html" data-k="careers vacancies">Jobs</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv score ats">Check resume score</a></li><li><a href="dashboard.html" data-k="account">Your dashboard</a></li><li><a href="employers.html" data-k="hiring post a job">For employers</a></li></ul></div></nav>
+    <div class="foot__legal">
+      <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
+      <span><a href="about.html">About</a> &nbsp; <a href="trust.html#guidelines">Guidelines</a> &nbsp; <a href="trust.html#privacy">Privacy</a> &nbsp; <a href="trust.html#terms">Terms</a></span>
+    </div>
+    
+  </div>
+</footer>
+<div class="preview-pill" id="preview-pill"><span>Showing example content for design review</span><button type="button">Hide examples</button></div>
+<dialog class="modal gsearch" id="search-dialog" aria-label="Search">
+  <div class="modal__in">
+    <div class="gsearch__box"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="gsearch-input" type="search" placeholder="Search questions, people, jobs, tools, terms" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div>
+    <div class="gresults" id="gsearch-results" role="listbox" aria-label="Results"></div>
+  </div>
+</dialog>
+<dialog class="modal" id="join-dialog" aria-labelledby="join-title">
+  <form class="modal__in" id="join-quick" novalidate>
+    <div class="modal__head"><h2 id="join-title">Join the community</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="muted" id="join-why">Join to take part. It is free for professionals.</p>
+    <div class="form-grid">
+      <div class="field full"><label for="jq-name">Full name</label><input class="input" id="jq-name" name="name" autocomplete="name" required></div>
+      <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
+      <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+    </div>
+    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
+  </form>
+</dialog>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+(function () {
+  const B = BPC, D = B.D, L = D.LIVE;
+  const st = { cat: B.qs('cat') || '', level: '', status: 'All', q: '', sort: 'Newest', tab: 'questions' };
+  const answersFor = id => B.list('answers').filter(a => a.q === id);
+  const vote = k => B.get('votes', {})[k] || 0;
+  const views = q => (q.views || 0) + (B.get('views', {})[q.id] || 0);
+  const score = q => (q.votes || 0) + vote('q:' + q.id);
+  const lastAct = q => Math.max(B.tsOf(q), ...answersFor(q.id).map(B.tsOf));
+  B.$('#q-sort').innerHTML = L.qaSort.map(s => '<option>' + s + '</option>').join('');
+  B.$('#a-cat').innerHTML = '<option value="">Choose a category</option>' + L.qaCategories.map(c => '<option>' + c + '</option>').join('');
+  B.$('#a-level').innerHTML = L.levels.map(c => '<option>' + c + '</option>').join('');
+
+  function filtered() {
+    const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return B.list('questions').filter(q => {
+      const as = answersFor(q.id);
+      if (st.cat && q.cat !== st.cat) return false;
+      if (st.level && q.level !== st.level) return false;
+      if (st.tab === 'unanswered' && as.length) return false;
+      if (st.status === 'Unanswered' && as.length) return false;
+      if (st.status === 'Answered' && !as.length) return false;
+      if (st.status === 'Has accepted answer' && !as.some(a => a.accepted || B.get('accepted', {})[q.id] === a.id)) return false;
+      const hay = (q.title + ' ' + q.body + ' ' + (q.tags || []).join(' ')).toLowerCase();
+      return words.every(w => hay.indexOf(w) > -1);
+    });
+  }
+  function sorted(list) {
+    const by = { 'Newest': (a, b) => B.tsOf(b) - B.tsOf(a), 'Recent activity': (a, b) => lastAct(b) - lastAct(a), 'Trending': (a, b) => (score(b) + answersFor(b.id).length * 2) / (1 + (B.now() - B.tsOf(b)) / B.DAY) - (score(a) + answersFor(a.id).length * 2) / (1 + (B.now() - B.tsOf(a)) / B.DAY), 'Most helpful': (a, b) => score(b) - score(a), 'Most viewed': (a, b) => views(b) - views(a) };
+    return list.sort(by[st.sort]);
+  }
+  function facet(el, key, values, all) {
+    const base = B.list('questions');
+    el.innerHTML = [all].concat(values).map(v => {
+      const val = v === all ? (key === 'status' ? 'All' : '') : v;
+      const n = v === all ? base.length : key === 'status' ? '' : base.filter(q => q[key] === v).length;
+      return '<button type="button" data-' + key + '="' + B.esc(val) + '" aria-pressed="' + (st[key] === val) + '"><span>' + B.esc(v) + '</span><span class="count">' + n + '</span></button>';
+    }).join('');
+  }
+  function render() {
+    facet(B.$('#f-cat'), 'cat', L.qaCategories, 'All categories');
+    facet(B.$('#f-level'), 'level', L.levels, 'Any difficulty');
+    facet(B.$('#f-status'), 'status', L.qaStatus.slice(1), 'All');
+    const list = sorted(filtered());
+    B.$('#q-meta').textContent = B.plural(list.length, 'question') + (st.cat ? ' in ' + st.cat : '');
+    const acc = B.get('accepted', {});
+    B.$('#q-list').innerHTML = list.length ? list.map(q => {
+      const as = answersFor(q.id), solved = as.some(a => a.accepted || acc[q.id] === a.id);
+      return '<article class="qrow"><div class="qrow__stats"><span><b>' + score(q) + '</b> votes</span><span class="' + (solved ? 'is-answered' : '') + '"><b>' + as.length + '</b> answers</span><span><b>' + views(q) + '</b> views</span></div>' +
+        '<div class="stack-sm"><h3><a href="question.html?id=' + q.id + '">' + B.esc(q.title) + '</a></h3><div class="row">' + (solved ? '<span class="badge badge--ok">' + B.icon('check') + 'Solved</span>' : '') + '<span class="tag">' + B.esc(q.cat) + '</span><span class="tag">' + B.esc(q.level) + '</span>' + (q.tags || []).filter(t => t !== q.cat).slice(0, 3).map(t => '<span class="tag">' + B.esc(t) + '</span>').join('') + '</div>' +
+        '<p class="small muted">Asked by ' + B.esc(B.label(B.person(q.by))) + ', ' + B.timeAgo(B.tsOf(q)) + '</p></div></article>';
+    }).join('') : '<div class="empty"><h3>' + (B.examples() ? 'No questions match' : 'No questions yet') + '</h3><p>' + (B.examples() ? 'Try another category or clear the search.' : 'The live Q&A has ' + L.counts.questions + ' questions. Yours would be the first.') + '</p><button class="btn btn--sm" type="button" data-ask>Ask a question</button></div>';
+    const tags = {}; B.list('questions').forEach(q => (q.tags || [q.cat]).forEach(t => tags[t] = (tags[t] || 0) + 1));
+    L.qaCategories.forEach(c => tags[c] = tags[c] || 0);
+    B.$('#tags').innerHTML = Object.entries(tags).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t, n]) => '<button class="card card--link" type="button" data-tag="' + B.esc(t) + '" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="card__title">' + B.esc(t) + '</span><span class="small muted">' + B.plural(n, 'question') + '</span></button>').join('');
+    const pts = {};
+    B.list('answers').forEach(a => { const p = pts[a.by] = pts[a.by] || { n: 0, acc: 0, pts: 0 }; const isAcc = a.accepted || acc[a.q] === a.id; p.n++; if (isAcc) p.acc++; p.pts += 10 + (isAcc ? 15 : 0) + Math.max(0, (a.votes || 0) + vote('a:' + a.id)); });
+    const rows = Object.entries(pts).sort((a, b) => b[1].pts - a[1].pts);
+    B.$('#leaders').innerHTML = rows.length ? rows.map(([id, p], i) => { const pr = B.person(id); return '<tr><td class="num">' + (i + 1) + '</td><td><a class="row" style="text-decoration:none" href="profile.html?id=' + id + '">' + B.av(pr, 'sm') + B.esc(B.label(pr)) + '</a></td><td class="num">' + p.n + '</td><td class="num">' + p.acc + '</td><td class="num"><b>' + p.pts + '</b></td></tr>'; }).join('') : '<tr><td colspan="5">No answers yet, so nobody is on the board. The first accepted answer takes first place.</td></tr>';
+  }
+  function setTab(t) {
+    st.tab = t;
+    B.$$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    B.$('#p-list').hidden = !(t === 'questions' || t === 'unanswered');
+    B.$('#p-tags').hidden = t !== 'tags'; B.$('#p-leaders').hidden = t !== 'leaders';
+    render();
+  }
+  B.$('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); });
+  B.$('.tabs').addEventListener('keydown', e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const tabs = B.$$('.tab'); const i = tabs.indexOf(document.activeElement); const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); setTab(n.dataset.tab); });
+  B.$('#p-list .aside').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const k of ['cat', 'level', 'status']) if (k in b.dataset) st[k] = b.dataset[k]; render(); });
+  B.$('#tags').addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if (!b) return; st.q = b.dataset.tag; B.$('#q-search').value = st.q; st.cat = ''; setTab('questions'); });
+  B.$('#q-search').addEventListener('input', e => { st.q = e.target.value; render(); });
+  B.$('#q-sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
+  const dlg = B.$('#ask-dialog'), f = B.$('#ask-form');
+  function ask() { if (!B.requireUser('Join to ask the community. It is free.', ask)) return; dlg.showModal(); f.title.focus(); }
+  B.$('#ask-btn').addEventListener('click', ask);
+  B.$('#q-list').addEventListener('click', e => { if (e.target.closest('[data-ask]')) ask(); });
+  f.addEventListener('submit', e => {
+    e.preventDefault(); const s = B.$('.status', f);
+    if (!B.validate(f)) { s.textContent = 'Add a title of at least 15 characters, a category and at least 30 characters of detail.'; s.className = 'status is-error'; return; }
+    const q = { id: B.uid('q'), title: f.title.value.trim(), cat: f.cat.value, level: f.level.value, body: f.body.value.trim(), tags: f.tags.value.split(',').map(t => t.trim()).filter(Boolean).slice(0, 5), by: 'me', ts: B.now(), votes: 0, views: 0 };
+    if (!q.tags.length) q.tags = [q.cat];
+    B.upd('my:questions', [], l => [q].concat(l));
+    location.href = 'question.html?id=' + q.id;
+  });
+  if (location.hash === '#ask') setTimeout(ask, 50);
+  render();
+  B.on(k => { if (/questions|answers|votes|accepted|examples|views/.test(k)) render(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clash report template | BIM tools</title>
+<meta name="description" content="Build a structured clash detection report with classifications, responsibilities and status, then export or print it.">
+<meta name="theme-color" content="#f8f9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.7-6-11a6 6 0 0 1 12 0c0 5.3-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.6M17.5 14.5A5 5 0 0 1 21 19"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
+    <nav class="nav__links" aria-label="Main"><a href="feed.html">Discover</a><a href="questions.html">Q&amp;A</a><a href="groups.html">Groups</a><a href="events.html">Events</a><a href="jobs.html">Jobs</a><a href="learning.html">Learning</a><a href="tools.html" aria-current="page">Tools</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="professionals.html">Professionals</a><a href="companies.html">Companies</a><a href="challenges.html">Challenges</a><a href="resources.html">Resource library</a><a href="resume-builder.html">Resume builder</a><a href="cv-score.html">Check resume score</a><a href="employers.html">For employers</a><a href="about.html">About us</a></div></details>
+    </nav>
+    <div class="nav__act">
+      <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <div class="nav__act" id="account"><a class="signin" href="join.html#signin">Sign in</a><a class="btn btn--sm btn--join" href="join.html">Join free</a></div>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="feed.html">Discover</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="groups.html">Groups</a></li><li><a href="events.html">Events</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="learning.html">Learning</a></li><li><a href="tools.html">Tools</a></li><li><a href="professionals.html">Professionals</a></li><li><a href="companies.html">Companies</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="resources.html">Resource library</a></li><li><a href="resume-builder.html">Resume builder</a></li><li><a href="cv-score.html">Check resume score</a></li><li><a href="employers.html">For employers</a></li><li><a href="about.html">About us</a></li></ul></nav>
+</header>
+<main id="main">
+<section class="page-head no-print">
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="tools.html">BIM tools</a></li><li>Clash report</li></ol></nav>
+    <h1 style="margin-top:var(--space-md)">Clash detection report</h1>
+    <p class="lead" style="margin-top:var(--space-md)">Log the clashes that need a decision, classify them, assign a discipline and track them to closure. Export to CSV or print the report for the coordination meeting.</p>
+  </div>
+</section>
+<section class="container page-end stack-lg">
+  <form class="card" id="meta" novalidate><div class="form-grid">
+    <div class="field"><label for="c-p">Project</label><input class="input" id="c-p" name="project" placeholder="Project name"></div>
+    <div class="field"><label for="c-t">Test name</label><input class="input" id="c-t" name="test" placeholder="Ductwork vs structural framing"></div>
+    <div class="field"><label for="c-d">Report date</label><input class="input" id="c-d" name="date" type="date"></div>
+    <div class="field"><label for="c-by">Coordinator</label><input class="input" id="c-by" name="by"></div>
+  </div></form>
+  <div class="stats" style="--n:4" id="sum"></div>
+  <div class="row no-print"><button class="btn btn--sm" type="button" id="add">Add clash</button><button class="btn btn--quiet btn--sm" type="button" id="csv">Export CSV</button><button class="btn btn--quiet btn--sm" type="button" id="print">Print or save PDF</button><button class="btn btn--ghost btn--sm" type="button" id="sample">Load sample rows</button></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th scope="col">ID</th><th scope="col">Level</th><th scope="col">Grid</th><th scope="col">Element A</th><th scope="col">Element B</th><th scope="col">Type</th><th scope="col">Priority</th><th scope="col">Responsible</th><th scope="col">Status</th><th scope="col">Due</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="container">
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Learn. Connect. Collaborate. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Learn</h3><ul><li><a href="learning.html" data-k="courses paths">Learning hub</a></li><li><a href="learning.html#assessments" data-k="quiz test">Skill assessments</a></li><li><a href="resources.html" data-k="families scripts templates">Resource library</a></li><li><a href="tools.html" data-k="utilities">BIM tools</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li></ul></div><div><h3>Connect</h3><ul><li><a href="feed.html" data-k="posts community">Discover feed</a></li><li><a href="questions.html" data-k="questions answers">Q&amp;A</a></li><li><a href="groups.html" data-k="communities">Groups</a></li><li><a href="events.html" data-k="webinars workshops meetups">Events</a></li><li><a href="professionals.html" data-k="directory people">Professionals</a></li><li><a href="messages.html" data-k="inbox chat">Messages</a></li></ul></div><div><h3>Collaborate</h3><ul><li><a href="challenges.html" data-k="competition leaderboard">Challenges</a></li><li><a href="companies.html" data-k="employers firms">Companies</a></li><li><a href="tool-clash.html" data-k="navisworks">Clash report template</a></li><li><a href="tool-raci.html" data-k="raci">Responsibility matrix</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP checklist</a></li></ul></div><div><h3>Grow</h3><ul><li><a href="jobs.html" data-k="careers vacancies">Jobs</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv score ats">Check resume score</a></li><li><a href="dashboard.html" data-k="account">Your dashboard</a></li><li><a href="employers.html" data-k="hiring post a job">For employers</a></li></ul></div></nav>
+    <div class="foot__legal">
+      <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
+      <span><a href="about.html">About</a> &nbsp; <a href="trust.html#guidelines">Guidelines</a> &nbsp; <a href="trust.html#privacy">Privacy</a> &nbsp; <a href="trust.html#terms">Terms</a></span>
+    </div>
+    
+  </div>
+</footer>
+<div class="preview-pill" id="preview-pill"><span>Showing example content for design review</span><button type="button">Hide examples</button></div>
+<dialog class="modal gsearch" id="search-dialog" aria-label="Search">
+  <div class="modal__in">
+    <div class="gsearch__box"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="gsearch-input" type="search" placeholder="Search questions, people, jobs, tools, terms" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div>
+    <div class="gresults" id="gsearch-results" role="listbox" aria-label="Results"></div>
+  </div>
+</dialog>
+<dialog class="modal" id="join-dialog" aria-labelledby="join-title">
+  <form class="modal__in" id="join-quick" novalidate>
+    <div class="modal__head"><h2 id="join-title">Join the community</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="muted" id="join-why">Join to take part. It is free for professionals.</p>
+    <div class="form-grid">
+      <div class="field full"><label for="jq-name">Full name</label><input class="input" id="jq-name" name="name" autocomplete="name" required></div>
+      <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
+      <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+    </div>
+    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
+  </form>
+</dialog>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+(function () {
+  const B = BPC, K = 'tool:clash';
+  const TYPES = ['Hard', 'Clearance', 'Duplicate', 'Workflow'], PRI = ['High', 'Medium', 'Low'], RESP = ['Architecture', 'Structural', 'Mechanical', 'Electrical', 'Plumbing', 'Fire protection', 'Civil', 'Coordinator'], STAT = ['New', 'Active', 'Reviewed', 'Approved', 'Resolved'];
+  const st = () => B.get(K, { meta: {}, rows: [] });
+  const sel = (n, v, o, i) => '<select class="input" data-i="' + i + '" data-k="' + n + '" aria-label="' + n + '">' + o.map(x => '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>').join('') + '</select>';
+  const inp = (n, v, i, w, t) => '<input class="input" data-i="' + i + '" data-k="' + n + '" value="' + B.esc(v || '') + '" aria-label="' + n + '" style="min-width:' + w + '"' + (t ? ' type="' + t + '"' : '') + '>';
+  function render() {
+    const s = st();
+    for (const k in s.meta) { const el = B.$('#meta [name=' + k + ']'); if (el) el.value = s.meta[k]; }
+    const n = s.rows.length, open = s.rows.filter(r => r.status !== 'Resolved' && r.status !== 'Approved').length, hi = s.rows.filter(r => r.priority === 'High' && r.status !== 'Resolved').length;
+    const by = {}; s.rows.forEach(r => { if (r.status !== 'Resolved') by[r.resp] = (by[r.resp] || 0) + 1; }); const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
+    B.$('#sum').innerHTML = '<div><b>' + n + '</b><span>Clashes logged</span></div><div><b>' + open + '</b><span>Open</span></div><div><b>' + hi + '</b><span>High priority open</span></div><div><b>' + (top ? top[1] : 0) + '</b><span>' + (top ? 'Open for ' + top[0] : 'Most open by discipline') + '</span></div>';
+    B.$('#rows').innerHTML = n ? s.rows.map((r, i) => '<tr><th scope="row" class="mono">' + B.esc(r.id) + '</th><td>' + inp('level', r.level, i, '5rem') + '</td><td>' + inp('grid', r.grid, i, '5rem') + '</td><td>' + inp('a', r.a, i, '9rem') + '</td><td>' + inp('b', r.b, i, '9rem') + '</td><td>' + sel('type', r.type, TYPES, i) + '</td><td>' + sel('priority', r.priority, PRI, i) + '</td><td>' + sel('resp', r.resp, RESP, i) + '</td><td>' + sel('status', r.status, STAT, i) + '</td><td>' + inp('due', r.due, i, '9rem', 'date') + '</td><td><button class="btn btn--ghost btn--xs" type="button" data-rm="' + i + '" aria-label="Remove clash ' + B.esc(r.id) + '">' + B.icon('close') + '</button></td></tr>').join('') : '<tr><td colspan="11">No clashes logged. Add one, or load sample rows to see how the report reads.</td></tr>';
+  }
+  const add = r => B.upd(K, { meta: {}, rows: [] }, s => { const n = s.rows.length + 1; s.rows.push(Object.assign({ id: 'CL-' + String(n).padStart(3, '0'), level: '', grid: '', a: '', b: '', type: 'Hard', priority: 'Medium', resp: 'Mechanical', status: 'New', due: '' }, r || {})); return s; });
+  B.$('#add').addEventListener('click', () => { add(); render(); B.$$('#rows tr:last-child input')[0].focus(); });
+  B.$('#sample').addEventListener('click', () => { [['L02', 'C/4', 'Supply duct 600x400', 'Steel beam UB 457', 'Hard', 'High', 'Mechanical'], ['L02', 'D/5', 'Cable tray 300', 'Sprinkler main', 'Clearance', 'Medium', 'Electrical'], ['L03', 'B/2', 'Drainage stack', 'Slab edge', 'Hard', 'High', 'Plumbing'], ['L01', 'A/1', 'Wall type W2', 'Wall type W2', 'Duplicate', 'Low', 'Architecture']].forEach(x => add({ level: x[0], grid: x[1], a: x[2], b: x[3], type: x[4], priority: x[5], resp: x[6] })); render(); });
+  B.$('#rows').addEventListener('change', e => { const el = e.target.closest('[data-k]'); if (!el) return; B.upd(K, {}, s => { s.rows[Number(el.dataset.i)][el.dataset.k] = el.value; return s; }); render(); });
+  B.$('#rows').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { B.upd(K, {}, s => { s.rows.splice(Number(b.dataset.rm), 1); return s; }); render(); } });
+  B.$('#meta').addEventListener('input', e => B.upd(K, { meta: {}, rows: [] }, s => { s.meta = s.meta || {}; s.meta[e.target.name] = e.target.value; return s; }));
+  B.$('#csv').addEventListener('click', () => { const s = st(); B.download('clash-report.csv', B.csv([['Project', s.meta.project || ''], ['Test', s.meta.test || ''], ['Date', s.meta.date || ''], [], ['ID', 'Level', 'Grid', 'Element A', 'Element B', 'Type', 'Priority', 'Responsible', 'Status', 'Due']].concat(s.rows.map(r => [r.id, r.level, r.grid, r.a, r.b, r.type, r.priority, r.resp, r.status, r.due]))), 'text/csv'); });
+  B.$('#print').addEventListener('click', () => print());
+  if (!st().meta.date) B.upd(K, { meta: {}, rows: [] }, s => { s.meta = s.meta || {}; s.meta.date = new Date().toISOString().slice(0, 10); return s; });
+  render();
+})();
+</script>
+</body>
+</html>
