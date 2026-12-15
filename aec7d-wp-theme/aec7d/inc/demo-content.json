@@ -1,0 +1,1420 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "type": "page",
+   "slug": "home",
+   "title": "Home",
+   "content": "",
+   "excerpt": "Dubai-based BIM services, BIM staffing and project delivery for UAE and GCC construction projects.",
+   "seo_title": "AEC7D | BIM Services, Staffing & Project Delivery UAE",
+   "seo_desc": "Dubai-based BIM services, BIM staffing and project delivery for UAE and GCC construction projects. Hire BIM engineers or request a BIM proposal.",
+   "kicker": "",
+   "h1": "",
+   "lead": "",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "aec_service",
+   "slug": "architectural-bim-services",
+   "title": "Architectural BIM",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>From sketch to <em>coordinated</em> model</h2><p class=\"muted lp\">We convert sketches, 2D CAD, PDFs or point clouds into intelligent Revit models that your team can keep developing.</p><p class=\"muted lp\">Each model is built to the level of development (LOD) agreed in your BIM execution plan, so it is ready for coordination with structure and MEP.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1000&q=80\" alt=\"From sketch to coordinated model\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-cube\"></i><h3>Architectural modelling</h3><p>Walls, floors, roofs, stairs, openings and rooms modelled to the agreed LOD.</p></div><div class=\"card\" data-r><i class=\"ph ph-file-text\"></i><h3>Revit documentation</h3><p>Plans, sections, elevations, schedules and sheet sets from the model.</p></div><div class=\"card\" data-r><i class=\"ph ph-buildings\"></i><h3>Façade modelling</h3><p>Curtain walls, cladding systems and façade panels with accurate geometry.</p></div><div class=\"card\" data-r><i class=\"ph ph-armchair\"></i><h3>Interior BIM</h3><p>Fit-out, partitions, ceilings, finishes and joinery models.</p></div><div class=\"card\" data-r><i class=\"ph ph-tree\"></i><h3>Landscape BIM</h3><p>Hardscape, softscape and external works modelled with the building.</p></div><div class=\"card\" data-r><i class=\"ph ph-swap\"></i><h3>2D to 3D conversion</h3><p>CAD, PDF and paper drawings converted to Revit models.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>Native Revit models (.rvt)</span><span>IFC exports</span><span>Drawing sets (PDF/DWG)</span><span>Door, window & room schedules</span><span>Area & quantity schedules</span><span>Model QA report</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Autodesk Revit</span><span>AutoCAD</span><span>Navisworks</span><span>Enscape</span><span>Dynamo</span><span>Autodesk Construction Cloud</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Architectural BIM: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What inputs do you need to start architectural BIM modelling?</h3><i class=\"ph ph-plus\"></i></summary><p>Architectural drawings in DWG or PDF, the project BIM execution plan (if one exists), your Revit template and the required LOD. We can also work from sketches or point cloud scans.</p></details><details class=\"fq\" data-r><summary><h3>Can you work in our Revit template and standards?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We model in your template, families and naming conventions so the model drops straight into your workflow.</p></details><details class=\"fq\" data-r><summary><h3>Which LOD do you model to?</h3><i class=\"ph ph-plus\"></i></summary><p>We model to the LOD defined in your BIM execution plan, typically LOD 200 to LOD 400 for architectural elements.</p></details><details class=\"fq\" data-r><summary><h3>Do you provide onsite architectural BIM staff?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Architectural BIM engineers and Revit technicians can be deployed onsite in the UAE or work remotely through our BIM staffing service.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:structural-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-columns\"></i><span>Structural BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:mep-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-fan\"></i><span>MEP BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Architectural BIM services in Dubai and the UAE: Revit modelling, documentation, façade, interior and landscape BIM for GCC construction projects.",
+   "seo_title": "Architectural BIM Services in Dubai & UAE | AEC7D",
+   "seo_desc": "Architectural BIM services in Dubai and the UAE: Revit modelling, documentation, façade, interior and landscape BIM for GCC construction projects.",
+   "kicker": "Architectural BIM · Dubai",
+   "h1": "Architectural BIM services for <em>UAE &amp; GCC</em> projects",
+   "lead": "Revit models and documentation that carry design intent from concept through construction, built to your LOD and BIM execution plan.",
+   "summary": "AEC7D produces architectural BIM models, Revit documentation, façade, interior and landscape models for architects, consultants and contractors working on UAE and GCC projects.",
+   "hero_img": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "Architectural BIM",
+     "architectural-bim-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What inputs do you need to start architectural BIM modelling?",
+     "a": "Architectural drawings in DWG or PDF, the project BIM execution plan (if one exists), your Revit template and the required LOD. We can also work from sketches or point cloud scans."
+    },
+    {
+     "q": "Can you work in our Revit template and standards?",
+     "a": "Yes. We model in your template, families and naming conventions so the model drops straight into your workflow."
+    },
+    {
+     "q": "Which LOD do you model to?",
+     "a": "We model to the LOD defined in your BIM execution plan, typically LOD 200 to LOD 400 for architectural elements."
+    },
+    {
+     "q": "Do you provide onsite architectural BIM staff?",
+     "a": "Yes. Architectural BIM engineers and Revit technicians can be deployed onsite in the UAE or work remotely through our BIM staffing service."
+    }
+   ],
+   "service": "Architectural BIM Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "aec_service",
+   "slug": "structural-bim-services",
+   "title": "Structural BIM",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Structure that <em>fits</em> everything else</h2><p class=\"muted lp\">Structural models are where most coordination problems start. We model columns, beams, slabs, walls and foundations accurately, then coordinate them with MEP openings and architectural finishes.</p><p class=\"muted lp\">For contractors we produce reinforcement models and fabrication-ready structural shop drawings.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80\" alt=\"Structure that fits everything else\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-columns\"></i><h3>Structural modelling</h3><p>Foundations, columns, beams, slabs, walls and cores in Revit.</p></div><div class=\"card\" data-r><i class=\"ph ph-grid-four\"></i><h3>RC detailing</h3><p>Concrete detailing with sections, schedules and bending details.</p></div><div class=\"card\" data-r><i class=\"ph ph-link\"></i><h3>Reinforcement modelling</h3><p>3D rebar models for congested zones and clash-free placement.</p></div><div class=\"card\" data-r><i class=\"ph ph-wrench\"></i><h3>Steel modelling</h3><p>Steel members, connections and secondary steel.</p></div><div class=\"card\" data-r><i class=\"ph ph-ruler\"></i><h3>Structural shop drawings</h3><p>Fabrication and installation drawings for site.</p></div><div class=\"card\" data-r><i class=\"ph ph-hole\"></i><h3>Openings & sleeves</h3><p>MEP penetrations coordinated and shown on structural drawings.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>Revit structural models</span><span>Rebar models</span><span>GA & RC drawings</span><span>Bar bending schedules</span><span>Steel shop drawings</span><span>IFC exports</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Autodesk Revit</span><span>Tekla Structures</span><span>AutoCAD</span><span>Navisworks</span><span>Dynamo</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Structural BIM: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Do you produce bar bending schedules?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Reinforcement models can generate bar bending schedules alongside RC detail drawings.</p></details><details class=\"fq\" data-r><summary><h3>Can you model steel connections?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We model structural steel members and connections for fabrication drawings, in Revit or Tekla depending on project requirements.</p></details><details class=\"fq\" data-r><summary><h3>How do you handle MEP openings in structure?</h3><i class=\"ph ph-plus\"></i></summary><p>We run coordination with MEP models and show agreed sleeves and openings on structural drawings before they are issued.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:architectural-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-building\"></i><span>Architectural BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-shop-drawings}}\" class=\"rel\" data-r><i class=\"ph ph-ruler\"></i><span>BIM Shop Drawings</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Structural BIM services in Dubai and UAE: Revit structural modelling, RC and reinforcement detailing, steel modelling and structural shop drawings.",
+   "seo_title": "Structural BIM Services in Dubai & UAE | AEC7D",
+   "seo_desc": "Structural BIM services in Dubai and UAE: Revit structural modelling, RC and reinforcement detailing, steel modelling and structural shop drawings.",
+   "kicker": "Structural BIM · Dubai",
+   "h1": "Structural BIM, RC detailing &amp; <em>steel modelling</em>",
+   "lead": "Concrete and steel models, reinforcement detailing and structural shop drawings coordinated with architecture and MEP.",
+   "summary": "AEC7D delivers structural BIM modelling, RC and reinforcement detailing, steel modelling and structural shop drawings for UAE and GCC projects.",
+   "hero_img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "Structural BIM",
+     "structural-bim-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Do you produce bar bending schedules?",
+     "a": "Yes. Reinforcement models can generate bar bending schedules alongside RC detail drawings."
+    },
+    {
+     "q": "Can you model steel connections?",
+     "a": "Yes. We model structural steel members and connections for fabrication drawings, in Revit or Tekla depending on project requirements."
+    },
+    {
+     "q": "How do you handle MEP openings in structure?",
+     "a": "We run coordination with MEP models and show agreed sleeves and openings on structural drawings before they are issued."
+    }
+   ],
+   "service": "Structural BIM Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 1
+  },
+  {
+   "type": "aec_service",
+   "slug": "mep-bim-services",
+   "title": "MEP BIM",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Services that fit <em>first time</em></h2><p class=\"muted lp\">MEP systems carry most of the clashes on a typical project. We model every service to its real size, including insulation and access zones, then coordinate it with structure and architecture before anything is installed.</p><p class=\"muted lp\">The result is fewer site RFIs and faster shop drawing approvals.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=80\" alt=\"Services that fit first time\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-fan\"></i><h3>HVAC BIM</h3><p>Ductwork, equipment, chilled water and air distribution.</p></div><div class=\"card\" data-r><i class=\"ph ph-lightning\"></i><h3>Electrical BIM</h3><p>Cable trays, containment, lighting and power distribution.</p></div><div class=\"card\" data-r><i class=\"ph ph-drop\"></i><h3>Plumbing BIM</h3><p>Water supply, drainage and sanitary systems.</p></div><div class=\"card\" data-r><i class=\"ph ph-fire-extinguisher\"></i><h3>Firefighting BIM</h3><p>Sprinklers, hydrants and fire protection piping.</p></div><a href=\"{{url:bim-coordination-services}}\" class=\"card\" data-r><i class=\"ph ph-intersect-three\"></i><h3>MEP coordination</h3><p>Multi-trade coordination and clash resolution.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><div class=\"card\" data-r><i class=\"ph ph-hammer\"></i><h3>Builder's work drawings</h3><p>Openings, sleeves and plinths for civil works.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>Coordinated MEP models</span><span>Combined services drawings</span><span>Builder's work drawings</span><span>MEP shop drawings</span><span>Clash reports</span><span>Equipment schedules</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Autodesk Revit MEP</span><span>Navisworks Manage</span><span>AutoCAD MEP</span><span>Autodesk Construction Cloud</span><span>Dynamo</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>MEP BIM: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What MEP disciplines do you model?</h3><i class=\"ph ph-plus\"></i></summary><p>HVAC, electrical, plumbing, drainage and firefighting, including equipment, containment and builder's work requirements.</p></details><details class=\"fq\" data-r><summary><h3>Do you produce combined services drawings?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Coordinated combined services drawings and sections are standard deliverables for MEP coordination.</p></details><details class=\"fq\" data-r><summary><h3>Can MEP BIM engineers work onsite with our team?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. MEP BIM engineers and coordinators can be deployed onsite in the UAE through AEC7D BIM staffing.</p></details><details class=\"fq\" data-r><summary><h3>Do you prepare MEP shop drawings for submission?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We produce MEP shop drawings from the coordinated model for consultant review.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:structural-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-columns\"></i><span>Structural BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-shop-drawings}}\" class=\"rel\" data-r><i class=\"ph ph-ruler\"></i><span>BIM Shop Drawings</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "MEP BIM services in UAE: HVAC, electrical, plumbing and firefighting BIM, MEP coordination and builder's work drawings for Dubai and GCC projects.",
+   "seo_title": "MEP BIM Services in Dubai & UAE | AEC7D",
+   "seo_desc": "MEP BIM services in UAE: HVAC, electrical, plumbing and firefighting BIM, MEP coordination and builder's work drawings for Dubai and GCC projects.",
+   "kicker": "MEP BIM · UAE",
+   "h1": "MEP BIM services for <em>UAE</em> contractors &amp; consultants",
+   "lead": "HVAC, electrical, plumbing and firefighting models coordinated in tight ceiling voids, with builder's work drawings your site team can use.",
+   "summary": "AEC7D provides MEP BIM services in the UAE: HVAC, electrical, plumbing and firefighting modelling, MEP coordination and builder's work drawings for GCC projects.",
+   "hero_img": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "MEP BIM",
+     "mep-bim-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What MEP disciplines do you model?",
+     "a": "HVAC, electrical, plumbing, drainage and firefighting, including equipment, containment and builder's work requirements."
+    },
+    {
+     "q": "Do you produce combined services drawings?",
+     "a": "Yes. Coordinated combined services drawings and sections are standard deliverables for MEP coordination."
+    },
+    {
+     "q": "Can MEP BIM engineers work onsite with our team?",
+     "a": "Yes. MEP BIM engineers and coordinators can be deployed onsite in the UAE through AEC7D BIM staffing."
+    },
+    {
+     "q": "Do you prepare MEP shop drawings for submission?",
+     "a": "Yes. We produce MEP shop drawings from the coordinated model for consultant review."
+    }
+   ],
+   "service": "MEP BIM Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 2
+  },
+  {
+   "type": "aec_service",
+   "slug": "infrastructure-bim-services",
+   "title": "Infrastructure BIM",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Civil models that <em>connect</em> the site</h2><p class=\"muted lp\">Infrastructure projects depend on accurate ground, alignment and utility models. We build corridors, surfaces and underground networks in Civil 3D and coordinate them with structures and existing services.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=80\" alt=\"Civil models that connect the site\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-road-horizon\"></i><h3>Roads & highways</h3><p>Alignments, profiles, corridors and surfaces.</p></div><div class=\"card\" data-r><i class=\"ph ph-bridge\"></i><h3>Bridges</h3><p>Bridge structures modelled with approaches and utilities.</p></div><div class=\"card\" data-r><i class=\"ph ph-pipe\"></i><h3>Utilities BIM</h3><p>Water, power, telecom and gas networks.</p></div><div class=\"card\" data-r><i class=\"ph ph-drop-half\"></i><h3>Drainage</h3><p>Storm and foul drainage networks and structures.</p></div><div class=\"card\" data-r><i class=\"ph ph-mountains\"></i><h3>Civil 3D modelling</h3><p>Grading, earthworks and existing ground models.</p></div><div class=\"card\" data-r><i class=\"ph ph-path\"></i><h3>Corridor modelling</h3><p>Linear assemblies for roads and utility corridors.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>Civil 3D models</span><span>Utility network models</span><span>Plan & profile drawings</span><span>Earthwork quantities</span><span>Clash reports</span><span>IFC exports</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Autodesk Civil 3D</span><span>Revit</span><span>Navisworks</span><span>InfraWorks</span><span>AutoCAD</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Infrastructure BIM: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Which infrastructure types do you model?</h3><i class=\"ph ph-plus\"></i></summary><p>Roads, bridges, utilities, drainage networks and site grading, using Civil 3D and corridor modelling.</p></details><details class=\"fq\" data-r><summary><h3>Can you coordinate underground utilities with building foundations?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Utility networks are federated with structural and building models to identify clashes before excavation.</p></details><details class=\"fq\" data-r><summary><h3>Do you supply Civil 3D modelers as staff?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Civil 3D modelers and infrastructure BIM engineers are available onsite or remote through BIM staffing.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:scan-to-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-scan\"></i><span>Scan-to-BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:4d-5d-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-calendar-check\"></i><span>4D & 5D BIM</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Infrastructure BIM services in UAE and GCC: roads, bridges, utilities, drainage, Civil 3D and corridor modelling for infrastructure projects.",
+   "seo_title": "Infrastructure BIM Services in Dubai & UAE | AEC7D",
+   "seo_desc": "Infrastructure BIM services in UAE and GCC: roads, bridges, utilities, drainage, Civil 3D and corridor modelling for infrastructure projects.",
+   "kicker": "Infrastructure BIM · GCC",
+   "h1": "Infrastructure BIM for roads, utilities &amp; <em>bridges</em>",
+   "lead": "Civil 3D models for roads, bridges, utilities and drainage, coordinated with buildings and existing services.",
+   "summary": "AEC7D provides infrastructure BIM services across the UAE and GCC: roads, bridges, utilities, drainage, Civil 3D and corridor modelling.",
+   "hero_img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "Infrastructure BIM",
+     "infrastructure-bim-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Which infrastructure types do you model?",
+     "a": "Roads, bridges, utilities, drainage networks and site grading, using Civil 3D and corridor modelling."
+    },
+    {
+     "q": "Can you coordinate underground utilities with building foundations?",
+     "a": "Yes. Utility networks are federated with structural and building models to identify clashes before excavation."
+    },
+    {
+     "q": "Do you supply Civil 3D modelers as staff?",
+     "a": "Yes. Civil 3D modelers and infrastructure BIM engineers are available onsite or remote through BIM staffing."
+    }
+   ],
+   "service": "Infrastructure BIM Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 3
+  },
+  {
+   "type": "aec_service",
+   "slug": "bim-coordination-services",
+   "title": "BIM Coordination",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Clash-free models, <em>fewer</em> site surprises</h2><p class=\"muted lp\">Our coordination service brings every discipline into one federated model. We run clash tests, prioritise the issues that matter, and track them to resolution in regular coordination meetings.</p><p class=\"muted lp\">The goal is a clash-free, constructible model with minimal design changes, fewer RFIs and less rework.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1000&q=80\" alt=\"Clash-free models, fewer site surprises\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-stack\"></i><h3>Model federation</h3><p>All discipline models combined in one coordination model.</p></div><div class=\"card\" data-r><i class=\"ph ph-warning-diamond\"></i><h3>Clash detection</h3><p>Hard and soft clash tests with rules agreed per project.</p></div><div class=\"card\" data-r><i class=\"ph ph-users-three\"></i><h3>Coordination meetings</h3><p>Regular meetings with consultants and trade contractors.</p></div><div class=\"card\" data-r><i class=\"ph ph-check-square\"></i><h3>Clash resolution</h3><p>Issues assigned, tracked and closed out.</p></div><div class=\"card\" data-r><i class=\"ph ph-hard-hat\"></i><h3>Constructability reviews</h3><p>Access, installation sequence and maintenance space checks.</p></div><div class=\"card\" data-r><i class=\"ph ph-chart-bar\"></i><h3>Coordination reporting</h3><p>Clear clash reports and progress dashboards.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>Federated coordination model</span><span>Clash reports</span><span>Issue tracker</span><span>Combined services drawings</span><span>Meeting minutes</span><span>Coordination sign-off</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Navisworks Manage</span><span>Autodesk Revit</span><span>Autodesk Construction Cloud</span><span>Solibri</span><span>BIM Collaborate</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM Coordination: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What is BIM coordination?</h3><i class=\"ph ph-plus\"></i></summary><p>BIM coordination combines architectural, structural and MEP models into one federated model, detects clashes between them, and resolves those clashes with the project team before construction.</p></details><details class=\"fq\" data-r><summary><h3>How often do you run clash detection?</h3><i class=\"ph ph-plus\"></i></summary><p>Clash runs follow the project coordination cycle, usually weekly or per model drop, as defined in the BIM execution plan.</p></details><details class=\"fq\" data-r><summary><h3>Can you lead coordination meetings for our project?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. AEC7D BIM coordinators can lead or support coordination meetings onsite in the UAE or remotely.</p></details><details class=\"fq\" data-r><summary><h3>Do you work in our common data environment?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We work in the CDE specified by your project, such as Autodesk Construction Cloud.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:mep-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-fan\"></i><span>MEP BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-shop-drawings}}\" class=\"rel\" data-r><i class=\"ph ph-ruler\"></i><span>BIM Shop Drawings</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-management-services}}\" class=\"rel\" data-r><i class=\"ph ph-clipboard-text\"></i><span>BIM Management</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM coordination services in Dubai and UAE: model federation, clash detection, coordination meetings, clash resolution and constructability reviews.",
+   "seo_title": "BIM Coordination Services in Dubai & UAE | AEC7D",
+   "seo_desc": "BIM coordination services in Dubai and UAE: model federation, clash detection, coordination meetings, clash resolution and constructability reviews.",
+   "kicker": "BIM Coordination · Dubai",
+   "h1": "BIM coordination &amp; clash detection in <em>Dubai</em>",
+   "lead": "Model federation, clash detection and resolution, coordination meetings and constructability reviews, so problems are solved in the model, not on site.",
+   "summary": "AEC7D provides BIM coordination services in Dubai and the GCC: model federation, clash detection, coordination meetings, clash resolution and constructability reviews across architecture, structure and MEP.",
+   "hero_img": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "BIM Coordination",
+     "bim-coordination-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What is BIM coordination?",
+     "a": "BIM coordination combines architectural, structural and MEP models into one federated model, detects clashes between them, and resolves those clashes with the project team before construction."
+    },
+    {
+     "q": "How often do you run clash detection?",
+     "a": "Clash runs follow the project coordination cycle, usually weekly or per model drop, as defined in the BIM execution plan."
+    },
+    {
+     "q": "Can you lead coordination meetings for our project?",
+     "a": "Yes. AEC7D BIM coordinators can lead or support coordination meetings onsite in the UAE or remotely."
+    },
+    {
+     "q": "Do you work in our common data environment?",
+     "a": "Yes. We work in the CDE specified by your project, such as Autodesk Construction Cloud."
+    }
+   ],
+   "service": "BIM Coordination Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 4
+  },
+  {
+   "type": "aec_service",
+   "slug": "bim-shop-drawings",
+   "title": "BIM Shop Drawings",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Drawings that translate <em>design intent</em></h2><p class=\"muted lp\">Shop drawings tell fabricators and installers exactly how to make, assemble and install each component. Producing them from a coordinated model means dimensions, levels and penetrations are already checked.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80\" alt=\"Drawings that translate design intent\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-building\"></i><h3>Architectural shop drawings</h3><p>Partitions, ceilings, finishes and façade details.</p></div><div class=\"card\" data-r><i class=\"ph ph-columns\"></i><h3>Structural shop drawings</h3><p>Concrete, steel and connection details.</p></div><div class=\"card\" data-r><i class=\"ph ph-fan\"></i><h3>MEP shop drawings</h3><p>Duct, pipe, electrical and fire protection layouts.</p></div><div class=\"card\" data-r><i class=\"ph ph-armchair\"></i><h3>Fit-out drawings</h3><p>Interior fit-out layouts and details.</p></div><div class=\"card\" data-r><i class=\"ph ph-hammer\"></i><h3>Joinery drawings</h3><p>Joinery and millwork details for workshops.</p></div><div class=\"card\" data-r><i class=\"ph ph-link\"></i><h3>Reinforcement drawings</h3><p>Rebar placement and bending details.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>Shop drawing sets (PDF/DWG)</span><span>Sections & details</span><span>Fabrication schedules</span><span>Revision logs</span><span>Native models</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Autodesk Revit</span><span>AutoCAD</span><span>Navisworks</span><span>Tekla Structures</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM Shop Drawings: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What are BIM shop drawings?</h3><i class=\"ph ph-plus\"></i></summary><p>Shop drawings are detailed fabrication and installation drawings. BIM shop drawings are produced from a coordinated 3D model, so clashes have been checked before drawings are issued.</p></details><details class=\"fq\" data-r><summary><h3>Do you follow consultant submission formats?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Drawings are prepared in your title blocks and submission format, and revised against consultant comments.</p></details><details class=\"fq\" data-r><summary><h3>Which trades do you prepare shop drawings for?</h3><i class=\"ph ph-plus\"></i></summary><p>Architectural, structural, MEP, interior fit-out, joinery and reinforcement.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:structural-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-columns\"></i><span>Structural BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:mep-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-fan\"></i><span>MEP BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM shop drawing services in UAE: architectural, structural, MEP, fit-out, joinery and reinforcement shop drawings from coordinated BIM models.",
+   "seo_title": "BIM Shop Drawings Services in Dubai & UAE | AEC7D",
+   "seo_desc": "BIM shop drawing services in UAE: architectural, structural, MEP, fit-out, joinery and reinforcement shop drawings from coordinated BIM models.",
+   "kicker": "Shop Drawings · UAE",
+   "h1": "BIM shop drawing services for <em>fabrication</em> &amp; site",
+   "lead": "Architectural, structural, MEP, fit-out, joinery and reinforcement drawings generated from coordinated models.",
+   "summary": "AEC7D produces BIM shop drawings in the UAE and GCC: architectural, structural, MEP, fit-out, joinery and reinforcement drawings from coordinated models.",
+   "hero_img": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "BIM Shop Drawings",
+     "bim-shop-drawings"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What are BIM shop drawings?",
+     "a": "Shop drawings are detailed fabrication and installation drawings. BIM shop drawings are produced from a coordinated 3D model, so clashes have been checked before drawings are issued."
+    },
+    {
+     "q": "Do you follow consultant submission formats?",
+     "a": "Yes. Drawings are prepared in your title blocks and submission format, and revised against consultant comments."
+    },
+    {
+     "q": "Which trades do you prepare shop drawings for?",
+     "a": "Architectural, structural, MEP, interior fit-out, joinery and reinforcement."
+    }
+   ],
+   "service": "BIM Shop Drawings Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 5
+  },
+  {
+   "type": "aec_service",
+   "slug": "scan-to-bim-services",
+   "title": "Scan-to-BIM",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Start from what is <em>really</em> there</h2><p class=\"muted lp\">Renovation and retrofit projects need an accurate record of existing conditions. We model walls, slabs, structure, MEP services and façades from registered point clouds to the accuracy and LOD your project needs.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80\" alt=\"Start from what is really there\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-scan\"></i><h3>Point cloud conversion</h3><p>Registered scans modelled into Revit.</p></div><div class=\"card\" data-r><i class=\"ph ph-cube-transparent\"></i><h3>Laser scan modelling</h3><p>Architecture, structure and MEP from scan data.</p></div><div class=\"card\" data-r><i class=\"ph ph-house-line\"></i><h3>Existing-condition BIM</h3><p>Baseline models for design and refurbishment.</p></div><div class=\"card\" data-r><i class=\"ph ph-seal-check\"></i><h3>As-built BIM</h3><p>Record models at handover for operations.</p></div><div class=\"card\" data-r><i class=\"ph ph-file-dashed\"></i><h3>2D CAD from scans</h3><p>Plans, sections and elevations from point clouds.</p></div><div class=\"card\" data-r><i class=\"ph ph-ruler\"></i><h3>Deviation checks</h3><p>Model compared against scan data.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>Revit as-built models</span><span>2D CAD drawings</span><span>Point cloud references</span><span>Deviation reports</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Autodesk ReCap Pro</span><span>Autodesk Revit</span><span>Navisworks</span><span>AutoCAD</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Scan-to-BIM: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What file formats do you accept for Scan-to-BIM?</h3><i class=\"ph ph-plus\"></i></summary><p>Common registered point cloud formats such as RCP, RCS, E57 and LAS.</p></details><details class=\"fq\" data-r><summary><h3>Can you model MEP services from scans?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes, visible MEP services such as ducts, pipes and trays can be modelled from scan data where they are captured.</p></details><details class=\"fq\" data-r><summary><h3>Do you provide the laser scanning?</h3><i class=\"ph ph-plus\"></i></summary><p>We model from scan data supplied by your surveyor. Please contact us to discuss your scanning requirement.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:architectural-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-building\"></i><span>Architectural BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:digital-engineering-services}}\" class=\"rel\" data-r><i class=\"ph ph-cpu\"></i><span>Digital Engineering</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Scan-to-BIM services in UAE: point cloud conversion, laser scan modelling, existing-condition and as-built BIM models for renovation and FM.",
+   "seo_title": "Scan-to-BIM Services in Dubai & UAE | AEC7D",
+   "seo_desc": "Scan-to-BIM services in UAE: point cloud conversion, laser scan modelling, existing-condition and as-built BIM models for renovation and FM.",
+   "kicker": "Scan-to-BIM · UAE",
+   "h1": "Scan-to-BIM &amp; <em>as-built</em> modelling",
+   "lead": "Point clouds converted into accurate existing-condition and as-built BIM models for renovation, retrofit and facility management.",
+   "summary": "AEC7D converts laser scan point clouds into existing-condition and as-built BIM models for renovation, retrofit and facility management projects in the UAE and GCC.",
+   "hero_img": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "Scan-to-BIM",
+     "scan-to-bim-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What file formats do you accept for Scan-to-BIM?",
+     "a": "Common registered point cloud formats such as RCP, RCS, E57 and LAS."
+    },
+    {
+     "q": "Can you model MEP services from scans?",
+     "a": "Yes, visible MEP services such as ducts, pipes and trays can be modelled from scan data where they are captured."
+    },
+    {
+     "q": "Do you provide the laser scanning?",
+     "a": "We model from scan data supplied by your surveyor. Please contact us to discuss your scanning requirement."
+    }
+   ],
+   "service": "Scan-to-BIM Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 6
+  },
+  {
+   "type": "aec_service",
+   "slug": "bim-management-services",
+   "title": "BIM Management",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Process before <em>production</em></h2><p class=\"muted lp\">Good models come from a clear process. We help clients and contractors define how information is produced, shared and checked, then audit models against those rules throughout the project.</p><p class=\"muted lp\">We work with client BIM execution plans, employer's information requirements, common data environments and applicable local requirements.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80\" alt=\"Process before production\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-clipboard-text\"></i><h3>BIM execution plans</h3><p>Pre- and post-contract BEPs aligned to client requirements.</p></div><div class=\"card\" data-r><i class=\"ph ph-book-open\"></i><h3>BIM standards</h3><p>Naming, modelling and drawing standards and templates.</p></div><div class=\"card\" data-r><i class=\"ph ph-magnifying-glass\"></i><h3>Model audits</h3><p>Model health checks against standards and LOD.</p></div><div class=\"card\" data-r><i class=\"ph ph-database\"></i><h3>Information management</h3><p>CDE setup, workflows and permissions.</p></div><div class=\"card\" data-r><i class=\"ph ph-certificate\"></i><h3>ISO 19650 support</h3><p>Processes aligned with ISO 19650 principles.</p></div><div class=\"card\" data-r><i class=\"ph ph-chalkboard-teacher\"></i><h3>BIM onboarding & training</h3><p>Workshops for project stakeholders and teams.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>BIM execution plan</span><span>Responsibility matrix</span><span>Model audit reports</span><span>CDE workflows</span><span>BIM standards & templates</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Autodesk Construction Cloud</span><span>Navisworks</span><span>Solibri</span><span>Revit</span><span>Dynamo</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM Management: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What is a BIM execution plan?</h3><i class=\"ph ph-plus\"></i></summary><p>A BIM execution plan (BEP) defines how a project team will produce, share and manage information: roles, standards, software, LOD, model exchange and the common data environment.</p></details><details class=\"fq\" data-r><summary><h3>Is AEC7D ISO 19650 certified?</h3><i class=\"ph ph-plus\"></i></summary><p>AEC7D supports clients with processes aligned to ISO 19650 principles. Please ask us about current certifications for your project requirements.</p></details><details class=\"fq\" data-r><summary><h3>Can you audit models produced by others?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We carry out independent model audits against your BEP and standards and report issues for correction.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:4d-5d-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-calendar-check\"></i><span>4D & 5D BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:digital-engineering-services}}\" class=\"rel\" data-r><i class=\"ph ph-cpu\"></i><span>Digital Engineering</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM management services in UAE and GCC: BIM execution plans, BIM standards, model audits, information management and ISO 19650 support.",
+   "seo_title": "BIM Management Services in Dubai & UAE | AEC7D",
+   "seo_desc": "BIM management services in UAE and GCC: BIM execution plans, BIM standards, model audits, information management and ISO 19650 support.",
+   "kicker": "BIM Management · GCC",
+   "h1": "BIM management, BEPs &amp; <em>ISO 19650</em> support",
+   "lead": "BIM execution plans, standards, model audits and information management that keep a project's BIM process on track.",
+   "summary": "AEC7D provides BIM management for UAE and GCC projects: BIM execution plans, BIM standards, model audits, information management and ISO 19650 support.",
+   "hero_img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "BIM Management",
+     "bim-management-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What is a BIM execution plan?",
+     "a": "A BIM execution plan (BEP) defines how a project team will produce, share and manage information: roles, standards, software, LOD, model exchange and the common data environment."
+    },
+    {
+     "q": "Is AEC7D ISO 19650 certified?",
+     "a": "AEC7D supports clients with processes aligned to ISO 19650 principles. Please ask us about current certifications for your project requirements."
+    },
+    {
+     "q": "Can you audit models produced by others?",
+     "a": "Yes. We carry out independent model audits against your BEP and standards and report issues for correction."
+    }
+   ],
+   "service": "BIM Management Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 7
+  },
+  {
+   "type": "aec_service",
+   "slug": "4d-5d-bim-services",
+   "title": "4D & 5D BIM",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Time and cost, <em>linked</em> to the model</h2><p class=\"muted lp\">4D BIM links the 3D model to the project programme to simulate the construction sequence. 5D BIM adds quantities and cost data from the same model.</p><p class=\"muted lp\">Together they support logistics planning, progress visualisation, quantity surveying and payment milestone tracking.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1000&q=80\" alt=\"Time and cost, linked to the model\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-calendar-check\"></i><h3>Construction sequencing</h3><p>4D simulations of the build sequence.</p></div><div class=\"card\" data-r><i class=\"ph ph-link-simple\"></i><h3>Model-linked scheduling</h3><p>Model elements linked to programme activities.</p></div><div class=\"card\" data-r><i class=\"ph ph-truck\"></i><h3>Logistics planning</h3><p>Site layout, cranes and access over time.</p></div><div class=\"card\" data-r><i class=\"ph ph-list-numbers\"></i><h3>Quantity take-offs</h3><p>Quantities extracted directly from models.</p></div><div class=\"card\" data-r><i class=\"ph ph-currency-circle-dollar\"></i><h3>Cost planning support</h3><p>Quantities structured for estimating and BOQs.</p></div><div class=\"card\" data-r><i class=\"ph ph-chart-line-up\"></i><h3>Progress visualisation</h3><p>Planned versus actual dashboards.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>4D simulations (video)</span><span>Linked schedule models</span><span>Quantity take-off reports</span><span>BOQ-ready schedules</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Navisworks Timeliner</span><span>Synchro</span><span>Primavera P6 / MS Project links</span><span>Autodesk Revit</span><span>Excel</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>4D & 5D BIM: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What is 4D BIM?</h3><i class=\"ph ph-plus\"></i></summary><p>4D BIM links a 3D model to the construction schedule so the build sequence can be simulated and reviewed over time.</p></details><details class=\"fq\" data-r><summary><h3>What is 5D BIM?</h3><i class=\"ph ph-plus\"></i></summary><p>5D BIM adds quantity and cost information to the model, supporting estimates, BOQs and payment milestones.</p></details><details class=\"fq\" data-r><summary><h3>Which scheduling software do you link to?</h3><i class=\"ph ph-plus\"></i></summary><p>We link models with schedules from Primavera P6 or MS Project using tools such as Navisworks Timeliner and Synchro.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:infrastructure-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-path\"></i><span>Infrastructure BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-management-services}}\" class=\"rel\" data-r><i class=\"ph ph-clipboard-text\"></i><span>BIM Management</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "4D and 5D BIM services in UAE: construction sequencing, model-linked scheduling, quantity take-offs and cost planning support.",
+   "seo_title": "4D & 5D BIM Services in Dubai & UAE | AEC7D",
+   "seo_desc": "4D and 5D BIM services in UAE: construction sequencing, model-linked scheduling, quantity take-offs and cost planning support.",
+   "kicker": "4D & 5D BIM · UAE",
+   "h1": "4D construction sequencing &amp; <em>5D</em> quantity take-offs",
+   "lead": "Model-linked schedules and quantities that let you see the build sequence and the cost before work starts on site.",
+   "summary": "AEC7D provides 4D BIM construction sequencing, model-linked scheduling, quantity take-offs and cost planning support for UAE and GCC projects.",
+   "hero_img": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "4D & 5D BIM",
+     "4d-5d-bim-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What is 4D BIM?",
+     "a": "4D BIM links a 3D model to the construction schedule so the build sequence can be simulated and reviewed over time."
+    },
+    {
+     "q": "What is 5D BIM?",
+     "a": "5D BIM adds quantity and cost information to the model, supporting estimates, BOQs and payment milestones."
+    },
+    {
+     "q": "Which scheduling software do you link to?",
+     "a": "We link models with schedules from Primavera P6 or MS Project using tools such as Navisworks Timeliner and Synchro."
+    }
+   ],
+   "service": "4D & 5D BIM Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 8
+  },
+  {
+   "type": "aec_service",
+   "slug": "digital-engineering-services",
+   "title": "Digital Engineering",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Overview</span><h2>Information that <em>outlives</em> construction</h2><p class=\"muted lp\">At handover, a model is only valuable if facility teams can use it. We structure asset information, automate repetitive BIM tasks and prepare digital handover packages for operation and maintenance.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80\" alt=\"Information that outlives construction\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Scope</span><h2>What this service <em>covers</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-cpu\"></i><h3>Digital twin support</h3><p>Models prepared for connection to operational systems.</p></div><div class=\"card\" data-r><i class=\"ph ph-database\"></i><h3>Asset information modelling</h3><p>Asset data structured for facility management.</p></div><div class=\"card\" data-r><i class=\"ph ph-flow-arrow\"></i><h3>BIM automation</h3><p>Dynamo scripts to speed up modelling and checks.</p></div><div class=\"card\" data-r><i class=\"ph ph-package\"></i><h3>Digital handover</h3><p>COBie-style data and record models.</p></div><div class=\"card\" data-r><i class=\"ph ph-virtual-reality\"></i><h3>VR & AR visualisation</h3><p>Immersive walkthroughs of the future building.</p></div><div class=\"card\" data-r><i class=\"ph ph-books\"></i><h3>BIM content libraries</h3><p>Standardised Revit families and BIM objects.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Deliverables</span><h2>What you <em>receive</em></h2></div><div class=\"chips\" data-r><span>Asset information models</span><span>Handover data sets</span><span>Automation scripts</span><span>Revit family libraries</span><span>VR walkthroughs</span></div></div></section>\n<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools we <em>work in</em></h2><p class=muted>We adapt to your templates, naming conventions and common data environment.</p></div><div class=\"chips\" data-r><span>Autodesk Revit</span><span>Dynamo</span><span>Autodesk Construction Cloud</span><span>Enscape</span><span>IFC / openBIM</span></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Digital Engineering: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What is digital handover?</h3><i class=\"ph ph-plus\"></i></summary><p>Digital handover is the delivery of record models and structured asset data at project completion so facility managers can operate and maintain the building.</p></details><details class=\"fq\" data-r><summary><h3>Do you create Revit families?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We create parametric Revit families and BIM content libraries to client standards.</p></details><details class=\"fq\" data-r><summary><h3>Can you automate BIM tasks?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We use Dynamo to automate repetitive modelling, data entry and model checking tasks.</p></details></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:scan-to-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-scan\"></i><span>Scan-to-BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-management-services}}\" class=\"rel\" data-r><i class=\"ph ph-clipboard-text\"></i><span>BIM Management</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:4d-5d-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-calendar-check\"></i><span>4D & 5D BIM</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Digital engineering services in GCC: digital twin support, asset information modelling, BIM automation, Revit families and digital handover.",
+   "seo_title": "Digital Engineering Services in Dubai & UAE | AEC7D",
+   "seo_desc": "Digital engineering services in GCC: digital twin support, asset information modelling, BIM automation, Revit families and digital handover.",
+   "kicker": "Digital Engineering · GCC",
+   "h1": "Digital engineering, digital twins &amp; <em>handover</em>",
+   "lead": "Asset information models, automation and structured handover data that keep working after construction is complete.",
+   "summary": "AEC7D provides digital engineering services for GCC projects: digital twin support, asset information modelling, BIM automation and digital handover.",
+   "hero_img": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ],
+    [
+     "Digital Engineering",
+     "digital-engineering-services"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What is digital handover?",
+     "a": "Digital handover is the delivery of record models and structured asset data at project completion so facility managers can operate and maintain the building."
+    },
+    {
+     "q": "Do you create Revit families?",
+     "a": "Yes. We create parametric Revit families and BIM content libraries to client standards."
+    },
+    {
+     "q": "Can you automate BIM tasks?",
+     "a": "Yes. We use Dynamo to automate repetitive modelling, data entry and model checking tasks."
+    }
+   ],
+   "service": "Digital Engineering Services",
+   "area": [],
+   "parent": "",
+   "menu_order": 9
+  },
+  {
+   "type": "page",
+   "slug": "bim-services-dubai",
+   "title": "BIM Services",
+   "content": "<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Our services</span><h2>Every discipline, <em>one</em> coordinated model</h2></div><div class=\"cards\"><a href=\"{{url:architectural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-building\"></i><h3>Architectural BIM</h3><p>Revit modelling, documentation, façade, interior and landscape BIM.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:structural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-columns\"></i><h3>Structural BIM</h3><p>RC and steel modelling, reinforcement detailing and structural shop drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:mep-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-fan\"></i><h3>MEP BIM</h3><p>HVAC, electrical, plumbing and firefighting models plus builder's work drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:infrastructure-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-path\"></i><h3>Infrastructure BIM</h3><p>Roads, bridges, utilities and drainage in Civil 3D, including corridor modelling.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-coordination-services}}\" class=\"card\" data-r><i class=\"ph ph-intersect-three\"></i><h3>BIM Coordination</h3><p>Model federation, clash detection, coordination meetings and constructability reviews.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-shop-drawings}}\" class=\"card\" data-r><i class=\"ph ph-ruler\"></i><h3>BIM Shop Drawings</h3><p>Architectural, structural, MEP, fit-out, joinery and reinforcement drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:scan-to-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-scan\"></i><h3>Scan-to-BIM</h3><p>Point cloud conversion to existing-condition and as-built BIM models.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-management-services}}\" class=\"card\" data-r><i class=\"ph ph-clipboard-text\"></i><h3>BIM Management</h3><p>BIM execution plans, standards, model audits and ISO 19650 support.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:4d-5d-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-calendar-check\"></i><h3>4D & 5D BIM</h3><p>Construction sequencing, model-linked scheduling and quantity take-offs.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:digital-engineering-services}}\" class=\"card\" data-r><i class=\"ph ph-cpu\"></i><h3>Digital Engineering</h3><p>Digital twin support, asset information modelling, automation and digital handover.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a></div></div></section>\n<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Why a Dubai-based team</span><h2>Local presence, <em>regional</em> delivery</h2><p class=\"muted lp\">Working with a Dubai-based BIM team means the same time zone, attendance at coordination meetings, and familiarity with how GCC projects run.</p><p class=\"muted lp\">We work with client BIM execution plans, project information requirements, common data environments and applicable local authority requirements.</p><ul class=\"chk\"><li><i class=\"ph ph-check-circle\"></i><span>Onsite BIM resources mobilised in the UAE</span></li><li><i class=\"ph ph-check-circle\"></i><span>Remote teams for production capacity</span></li><li><i class=\"ph ph-check-circle\"></i><span>Multidisciplinary coordination</span></li><li><i class=\"ph ph-check-circle\"></i><span>Clear scope and accountability</span></li></ul></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80\" alt=\"Local presence, regional delivery\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Choose the right model</span><h2>BIM staffing or BIM <em>project delivery?</em></h2><p class=\"muted\">The two are kept separate so it is always clear who supplies people and who is accountable for the outputs.</p></div>\n<div class=\"tbl\" data-r><table><thead><tr><th></th><th scope=\"col\">BIM Staffing</th><th scope=\"col\">BIM Project Delivery</th></tr></thead><tbody>\n<tr><th scope=\"row\">You buy</th><td>Technical resource capacity</td><td>Defined deliverables</td></tr>\n<tr><th scope=\"row\">Managed by</th><td>Your team (client-led)</td><td>AEC7D</td></tr>\n<tr><th scope=\"row\">Pricing</th><td>Monthly resource fee</td><td>Project fee, milestones or time-and-materials</td></tr>\n<tr><th scope=\"row\">Contract</th><td>Resource deployment agreement</td><td>Scope of work and delivery milestones</td></tr>\n<tr><th scope=\"row\">Next step</th><td><a class=\"tl\" href=\"{{url:hire-bim-engineers-uae}}\">Hire BIM Engineers →</a></td><td><a class=\"tl\" href=\"{{url:contact}}\">Request Project Proposal →</a></td></tr>\n</tbody></table></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM services in Dubai: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What BIM services does AEC7D offer in Dubai?</h3><i class=\"ph ph-plus\"></i></summary><p>Architectural, structural, MEP and infrastructure BIM; BIM coordination and clash detection; shop drawings; Scan-to-BIM; BIM management; 4D and 5D BIM; and digital engineering.</p></details><details class=\"fq\" data-r><summary><h3>Can AEC7D supply BIM engineers onsite in Dubai?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. AEC7D provides onsite and remote BIM professionals through its BIM staffing service, including BIM managers, coordinators, modelers and MEP BIM engineers.</p></details><details class=\"fq\" data-r><summary><h3>Does AEC7D work outside the UAE?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. AEC7D supports projects in Saudi Arabia, Qatar, Bahrain, Oman and Kuwait through onsite mobilisation and remote delivery.</p></details><details class=\"fq\" data-r><summary><h3>How do I get a BIM proposal?</h3><i class=\"ph ph-plus\"></i></summary><p>Send your drawings, scope or BEP through the Request BIM Proposal form or email info@aec7d.com. We usually reply within one working day.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Dubai-based BIM services for UAE and GCC projects: architectural, structural, MEP and infrastructure BIM, coordination, shop drawings, Scan-to-BIM and 4D/5D.",
+   "seo_title": "BIM Services in Dubai, UAE | AEC7D",
+   "seo_desc": "Dubai-based BIM services for UAE and GCC projects: architectural, structural, MEP and infrastructure BIM, coordination, shop drawings, Scan-to-BIM and 4D/5D.",
+   "kicker": "BIM Services · Dubai",
+   "h1": "BIM services in <em>Dubai</em> for UAE &amp; GCC projects",
+   "lead": "Ten BIM service lines delivered from Dubai to your BIM execution plan, LOD and standards, for contractors, consultants, architects and developers.",
+   "summary": "AEC7D is a Dubai-based BIM services company offering architectural, structural, MEP and infrastructure BIM, BIM coordination, shop drawings, Scan-to-BIM, BIM management, 4D/5D BIM and digital engineering for projects in the UAE and GCC.",
+   "hero_img": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Services",
+     "bim-services-dubai"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What BIM services does AEC7D offer in Dubai?",
+     "a": "Architectural, structural, MEP and infrastructure BIM; BIM coordination and clash detection; shop drawings; Scan-to-BIM; BIM management; 4D and 5D BIM; and digital engineering."
+    },
+    {
+     "q": "Can AEC7D supply BIM engineers onsite in Dubai?",
+     "a": "Yes. AEC7D provides onsite and remote BIM professionals through its BIM staffing service, including BIM managers, coordinators, modelers and MEP BIM engineers."
+    },
+    {
+     "q": "Does AEC7D work outside the UAE?",
+     "a": "Yes. AEC7D supports projects in Saudi Arabia, Qatar, Bahrain, Oman and Kuwait through onsite mobilisation and remote delivery."
+    },
+    {
+     "q": "How do I get a BIM proposal?",
+     "a": "Send your drawings, scope or BEP through the Request BIM Proposal form or email info@aec7d.com. We usually reply within one working day."
+    }
+   ],
+   "service": "BIM Services",
+   "area": [
+    "Dubai",
+    "United Arab Emirates"
+   ],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "bim-staffing-dubai",
+   "title": "BIM Staffing",
+   "content": "<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Staffing solutions</span><h2>Flexible ways to <em>add capacity</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-hard-hat\"></i><h3>Onsite BIM Staffing</h3><p>BIM professionals working at your office or project site.</p></div><div class=\"card\" data-r><i class=\"ph ph-laptop\"></i><h3>Remote BIM Staffing</h3><p>Dedicated BIM resources working remotely for your team.</p></div><div class=\"card\" data-r><i class=\"ph ph-users-three\"></i><h3>BIM Team Augmentation</h3><p>Extra capacity integrated with your existing BIM team.</p></div><div class=\"card\" data-r><i class=\"ph ph-buildings\"></i><h3>Dedicated BIM Teams</h3><p>Multidisciplinary teams for long-term assignments.</p></div><div class=\"card\" data-r><i class=\"ph ph-calendar\"></i><h3>Project-Based Staffing</h3><p>Short-term or milestone-based technical support.</p></div><div class=\"card\" data-r><i class=\"ph ph-arrows-clockwise\"></i><h3>BIM Resource Outsourcing</h3><p>Flexible monthly engineering support.</p></div></div></div></section>\n<section><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Professional categories</span><h2>Roles we <em>deploy</em></h2></div><div class=\"roles2\"><div class=\"role2\" data-r><h3>BIM Manager</h3><p>Leads the BIM process, BEP compliance and model coordination.</p></div><div class=\"role2\" data-r><h3>BIM Coordinator</h3><p>Runs clash detection, coordination meetings and issue tracking.</p></div><div class=\"role2\" data-r><h3>BIM Architect</h3><p>Develops architectural models and documentation.</p></div><div class=\"role2\" data-r><h3>Architectural BIM Engineer</h3><p>Models architectural elements to project LOD.</p></div><div class=\"role2\" data-r><h3>Structural BIM Engineer</h3><p>Models structure, RC and steel, and coordinates openings.</p></div><div class=\"role2\" data-r><h3>MEP BIM Engineer</h3><p>Models and coordinates HVAC, electrical, plumbing and fire.</p></div><div class=\"role2\" data-r><h3>Infrastructure BIM Engineer</h3><p>Models roads, utilities and drainage.</p></div><div class=\"role2\" data-r><h3>BIM Modeler</h3><p>Produces discipline models in Revit.</p></div><div class=\"role2\" data-r><h3>CAD Draftsman</h3><p>Produces 2D drawings and drawing revisions.</p></div><div class=\"role2\" data-r><h3>Revit Technician</h3><p>Develops models, families and sheets in Revit.</p></div><div class=\"role2\" data-r><h3>Civil 3D Modeler</h3><p>Builds surfaces, corridors and utility networks.</p></div><div class=\"role2\" data-r><h3>Rebar Detailer</h3><p>Produces reinforcement models and bar schedules.</p></div></div></div></section>\n<section><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> How staffing works</span><h2>From requirement to <em>mobilisation</em></h2></div><div class=\"steps\"><div class=\"stp\" data-r><span class=\"n mono\">01</span><h3>Share your requirement</h3><p>Role, discipline, number of resources, experience, software and onsite/remote preference.</p></div><div class=\"stp\" data-r><span class=\"n mono\">02</span><h3>Receive profiles</h3><p>We shortlist candidates against your requirement and share anonymised profiles.</p></div><div class=\"stp\" data-r><span class=\"n mono\">03</span><h3>Interview & confirm</h3><p>You interview and select. We agree the resource deployment terms.</p></div><div class=\"stp\" data-r><span class=\"n mono\">04</span><h3>Mobilise & support</h3><p>Resources start on your agreed date, with ongoing account support.</p></div></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Choose the right model</span><h2>BIM staffing or BIM <em>project delivery?</em></h2><p class=\"muted\">The two are kept separate so it is always clear who supplies people and who is accountable for the outputs.</p></div>\n<div class=\"tbl\" data-r><table><thead><tr><th></th><th scope=\"col\">BIM Staffing</th><th scope=\"col\">BIM Project Delivery</th></tr></thead><tbody>\n<tr><th scope=\"row\">You buy</th><td>Technical resource capacity</td><td>Defined deliverables</td></tr>\n<tr><th scope=\"row\">Managed by</th><td>Your team (client-led)</td><td>AEC7D</td></tr>\n<tr><th scope=\"row\">Pricing</th><td>Monthly resource fee</td><td>Project fee, milestones or time-and-materials</td></tr>\n<tr><th scope=\"row\">Contract</th><td>Resource deployment agreement</td><td>Scope of work and delivery milestones</td></tr>\n<tr><th scope=\"row\">Next step</th><td><a class=\"tl\" href=\"{{url:hire-bim-engineers-uae}}\">Hire BIM Engineers →</a></td><td><a class=\"tl\" href=\"{{url:contact}}\">Request Project Proposal →</a></td></tr>\n</tbody></table></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM staffing: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What is BIM staffing?</h3><i class=\"ph ph-plus\"></i></summary><p>BIM staffing supplies qualified BIM professionals to work under your management, onsite or remotely, on a monthly resource basis.</p></details><details class=\"fq\" data-r><summary><h3>How is BIM staffing different from BIM project delivery?</h3><i class=\"ph ph-plus\"></i></summary><p>With staffing you buy resource capacity and manage the work. With project delivery AEC7D owns the scope and is accountable for the deliverables.</p></details><details class=\"fq\" data-r><summary><h3>Can you provide BIM engineers with GCC project experience?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Specify GCC experience as a requirement and we shortlist candidates accordingly.</p></details><details class=\"fq\" data-r><summary><h3>Do you offer remote BIM staff?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Remote BIM staffing provides dedicated resources working in your systems and hours.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM staffing in Dubai: onsite and remote BIM managers, coordinators, MEP BIM engineers, modelers and CAD draftsmen for UAE and GCC construction projects.",
+   "seo_title": "BIM Staffing in Dubai & UAE | Onsite & Remote BIM Engineers | AEC7D",
+   "seo_desc": "BIM staffing in Dubai: onsite and remote BIM managers, coordinators, MEP BIM engineers, modelers and CAD draftsmen for UAE and GCC construction projects.",
+   "kicker": "BIM Staffing · Dubai",
+   "h1": "BIM staffing for UAE &amp; <em>GCC</em> projects",
+   "lead": "Onsite and remote BIM professionals who join your team, work to your BEP and scale with your programme.",
+   "summary": "AEC7D supplies BIM professionals in Dubai and across the GCC: onsite staffing, remote staffing, team augmentation, dedicated BIM teams, project-based staffing and monthly BIM resource outsourcing.",
+   "hero_img": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "<a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-or\"><i class=\"ph ph-user-plus\"></i> Hire BIM Engineers</a><a href=\"{{url:contact}}\" class=\"btn btn-ol\">Talk to our team</a>",
+   "crumbs": [
+    [
+     "BIM Staffing",
+     "bim-staffing-dubai"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What is BIM staffing?",
+     "a": "BIM staffing supplies qualified BIM professionals to work under your management, onsite or remotely, on a monthly resource basis."
+    },
+    {
+     "q": "How is BIM staffing different from BIM project delivery?",
+     "a": "With staffing you buy resource capacity and manage the work. With project delivery AEC7D owns the scope and is accountable for the deliverables."
+    },
+    {
+     "q": "Can you provide BIM engineers with GCC project experience?",
+     "a": "Yes. Specify GCC experience as a requirement and we shortlist candidates accordingly."
+    },
+    {
+     "q": "Do you offer remote BIM staff?",
+     "a": "Yes. Remote BIM staffing provides dedicated resources working in your systems and hours."
+    }
+   ],
+   "service": "BIM Staffing",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "hire-bim-engineers-uae",
+   "title": "Hire BIM Engineers",
+   "content": "<section id=\"request\"><div class=\"w split2 top\"><div data-r><span class=\"kicker mono\"><b></b> Request BIM resources</span><h2>What do you <em>need?</em></h2><p class=\"muted lp\">The more detail you share, the faster we can match profiles. Required fields are marked *.</p><ul class=\"chk\"><li><i class=\"ph ph-check-circle\"></i><span>Onsite in the UAE or remote</span></li><li><i class=\"ph ph-check-circle\"></i><span>Single resources or full teams</span></li><li><i class=\"ph ph-check-circle\"></i><span>Short-term, project-based or long-term</span></li><li><i class=\"ph ph-check-circle\"></i><span>Anonymised profiles shared for your review</span></li></ul><div class=\"ci\"><a href=\"tel:+971551804191\"><i class=\"ph ph-phone-call\"></i><div>+971 55 180 4191<small>Dubai</small></div></a><a href=\"https://wa.me/971551804191\"><i class=\"ph ph-whatsapp-logo\"></i><div>WhatsApp<small>Fastest for urgent requirements</small></div></a></div></div><div class=\"frm\" data-r=\"rt\"><form class=\"fp on\" data-form=\"staffing\" onsubmit=\"return aecSubmit(this)\"><h3 class=\"fh\">Request BIM Resources</h3><div class=\"fg\">\n<div class=\"f\"><label for=\"s1\">Company *</label><input id=\"s1\" name=\"company\" required autocomplete=\"organization\"></div>\n<div class=\"f\"><label for=\"s2\">Contact name *</label><input id=\"s2\" name=\"name\" required autocomplete=\"name\"></div>\n<div class=\"f\"><label for=\"s3\">Work email *</label><input id=\"s3\" type=\"email\" name=\"email\" required autocomplete=\"email\"></div>\n<div class=\"f\"><label for=\"s4\">Country</label><select id=\"s4\" name=\"country\"><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Bahrain</option><option>Oman</option><option>Kuwait</option><option>Other</option></select></div>\n<div class=\"f\"><label for=\"s5\">Project location</label><input id=\"s5\" name=\"location\" placeholder=\"e.g. Dubai Marina\"></div>\n<div class=\"f\"><label for=\"s6\">Required position *</label><select id=\"s6\" name=\"position\" required><option>BIM Manager</option><option>BIM Coordinator</option><option>BIM Architect</option><option>Architectural BIM Engineer</option><option>Structural BIM Engineer</option><option>MEP BIM Engineer</option><option>Infrastructure BIM Engineer</option><option>BIM Modeler</option><option>CAD Draftsman</option><option>Revit Technician</option><option>Civil 3D Modeler</option><option>Rebar Detailer</option></select></div>\n<div class=\"f\"><label for=\"s7\">Discipline</label><select id=\"s7\" name=\"discipline\"><option>Architecture</option><option>Structure</option><option>MEP</option><option>Infrastructure</option><option>Multidisciplinary</option></select></div>\n<div class=\"f\"><label for=\"s8\">Number of resources</label><input id=\"s8\" type=\"number\" name=\"count\" min=\"1\" value=\"1\"></div>\n<div class=\"f\"><label for=\"s9\">Minimum experience</label><select id=\"s9\" name=\"experience\"><option>2–4 years</option><option>5–8 years</option><option>8+ years</option></select></div>\n<div class=\"f\"><label for=\"s10\">GCC experience required?</label><select id=\"s10\" name=\"gcc\"><option>Yes</option><option>Preferred</option><option>Not required</option></select></div>\n<div class=\"f\"><label for=\"s11\">Onsite / remote</label><select id=\"s11\" name=\"mode\"><option>Onsite</option><option>Remote</option><option>Hybrid</option></select></div>\n<div class=\"f\"><label for=\"s12\">Mobilisation date</label><input id=\"s12\" type=\"date\" name=\"start\"></div>\n<div class=\"f\"><label for=\"s13\">Duration</label><input id=\"s13\" name=\"duration\" placeholder=\"e.g. 6 months\"></div>\n<div class=\"f\"><label for=\"s14\">Software skills</label><input id=\"s14\" name=\"software\" placeholder=\"Revit, Navisworks…\"></div>\n<div class=\"f full\"><label class=\"up\" for=\"s15\"><i class=\"ph ph-upload-simple\"></i><span>Upload job description</span></label><input type=\"file\" id=\"s15\" name=\"jd\" hidden></div>\n<button class=\"btn btn-or full\" type=\"submit\">Request BIM resources <i class=\"ph ph-paper-plane-tilt\"></i></button></div></form></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Available roles</span><h2>Professional <em>categories</em></h2></div><div class=\"roles2\"><div class=\"role2\" data-r><h3>BIM Manager</h3><p>Leads the BIM process, BEP compliance and model coordination.</p></div><div class=\"role2\" data-r><h3>BIM Coordinator</h3><p>Runs clash detection, coordination meetings and issue tracking.</p></div><div class=\"role2\" data-r><h3>BIM Architect</h3><p>Develops architectural models and documentation.</p></div><div class=\"role2\" data-r><h3>Architectural BIM Engineer</h3><p>Models architectural elements to project LOD.</p></div><div class=\"role2\" data-r><h3>Structural BIM Engineer</h3><p>Models structure, RC and steel, and coordinates openings.</p></div><div class=\"role2\" data-r><h3>MEP BIM Engineer</h3><p>Models and coordinates HVAC, electrical, plumbing and fire.</p></div><div class=\"role2\" data-r><h3>Infrastructure BIM Engineer</h3><p>Models roads, utilities and drainage.</p></div><div class=\"role2\" data-r><h3>BIM Modeler</h3><p>Produces discipline models in Revit.</p></div><div class=\"role2\" data-r><h3>CAD Draftsman</h3><p>Produces 2D drawings and drawing revisions.</p></div><div class=\"role2\" data-r><h3>Revit Technician</h3><p>Develops models, families and sheets in Revit.</p></div><div class=\"role2\" data-r><h3>Civil 3D Modeler</h3><p>Builds surfaces, corridors and utility networks.</p></div><div class=\"role2\" data-r><h3>Rebar Detailer</h3><p>Produces reinforcement models and bar schedules.</p></div></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Hiring BIM engineers: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>How quickly can BIM engineers be mobilised?</h3><i class=\"ph ph-plus\"></i></summary><p>Mobilisation time depends on the role, location and requirements. Share your target date in the form and we will confirm availability.</p></details><details class=\"fq\" data-r><summary><h3>What information should I include?</h3><i class=\"ph ph-plus\"></i></summary><p>Company, project location, position, discipline, number of resources, minimum experience, GCC experience, software skills, onsite or remote preference, mobilisation date, duration and a job description if available.</p></details><details class=\"fq\" data-r><summary><h3>Who manages the BIM engineers?</h3><i class=\"ph ph-plus\"></i></summary><p>Under BIM staffing, resources work under your management. If you want AEC7D to manage delivery, see BIM Project Delivery.</p></details></div></div></section>",
+   "excerpt": "Hire BIM engineers in the UAE: request onsite or remote BIM managers, coordinators, MEP BIM engineers, Revit technicians and CAD draftsmen from AEC7D.",
+   "seo_title": "Hire BIM Engineers in UAE | Request BIM Resources | AEC7D",
+   "seo_desc": "Hire BIM engineers in the UAE: request onsite or remote BIM managers, coordinators, MEP BIM engineers, Revit technicians and CAD draftsmen from AEC7D.",
+   "kicker": "Hire BIM Engineers · UAE",
+   "h1": "Hire BIM engineers in the <em>UAE</em>",
+   "lead": "Tell us the role, discipline and start date. We will shortlist suitable BIM professionals for onsite or remote deployment.",
+   "summary": "Use this form to request BIM resources from AEC7D: BIM managers, coordinators, architectural, structural, MEP and infrastructure BIM engineers, modelers, Revit technicians, Civil 3D modelers, CAD draftsmen and rebar detailers.",
+   "hero_img": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "<a href=\"#request\" class=\"btn btn-or\"><i class=\"ph ph-user-plus\"></i> Request BIM resources</a><a href=\"{{url:bim-staffing-dubai}}\" class=\"btn btn-ol\">See staffing options</a>",
+   "crumbs": [
+    [
+     "BIM Staffing",
+     "bim-staffing-dubai"
+    ],
+    [
+     "Hire BIM Engineers",
+     "hire-bim-engineers-uae"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "How quickly can BIM engineers be mobilised?",
+     "a": "Mobilisation time depends on the role, location and requirements. Share your target date in the form and we will confirm availability."
+    },
+    {
+     "q": "What information should I include?",
+     "a": "Company, project location, position, discipline, number of resources, minimum experience, GCC experience, software skills, onsite or remote preference, mobilisation date, duration and a job description if available."
+    },
+    {
+     "q": "Who manages the BIM engineers?",
+     "a": "Under BIM staffing, resources work under your management. If you want AEC7D to manage delivery, see BIM Project Delivery."
+    }
+   ],
+   "service": "BIM Staffing",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "bim-project-delivery",
+   "title": "BIM Project Delivery",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> How it works</span><h2>AEC7D-led, <em>milestone</em>-driven</h2><p class=\"muted lp\">You define what you need delivered. We agree a scope of work, deliverables, LOD and milestones, then manage the team, the quality checks and the reporting.</p><p class=\"muted lp\">Progress is shared through regular model drops in your CDE, clash reports and progress updates.</p><ul class=\"chk\"><li><i class=\"ph ph-check-circle\"></i><span>Scope of work and delivery milestones</span></li><li><i class=\"ph ph-check-circle\"></i><span>Named delivery lead</span></li><li><i class=\"ph ph-check-circle\"></i><span>Internal QA before every issue</span></li><li><i class=\"ph ph-check-circle\"></i><span>Regular progress reporting</span></li></ul></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80\" alt=\"AEC7D-led, milestone-driven\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Delivery methodology</span><h2>From brief to <em>handover</em></h2></div><div class=\"steps\"><div class=\"stp\" data-r><span class=\"n mono\">01</span><h3>Brief & BEP review</h3><p>We review your EIR, BEP and drawings and confirm scope in writing.</p></div><div class=\"stp\" data-r><span class=\"n mono\">02</span><h3>Team mobilisation</h3><p>The right discipline leads, onsite or remote, set up in your CDE.</p></div><div class=\"stp\" data-r><span class=\"n mono\">03</span><h3>Model & coordinate</h3><p>Regular model drops, clash runs and coordination meetings.</p></div><div class=\"stp\" data-r><span class=\"n mono\">04</span><h3>QA & audit</h3><p>Models checked against your standards before every issue.</p></div><div class=\"stp\" data-r><span class=\"n mono\">05</span><h3>Report & hand over</h3><p>Native files, clash logs, progress reports and handover data.</p></div></div></div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Delivery services</span><h2>What we <em>deliver</em></h2></div><div class=\"olist\"><div data-r><span class=\"mono\">01</span>End-to-End BIM Project Delivery</div><div data-r><span class=\"mono\">02</span>Architectural BIM Outsourcing</div><div data-r><span class=\"mono\">03</span>Structural BIM Outsourcing</div><div data-r><span class=\"mono\">04</span>MEP BIM Outsourcing</div><div data-r><span class=\"mono\">05</span>Infrastructure BIM Project Delivery</div><div data-r><span class=\"mono\">06</span>Multidisciplinary BIM Coordination</div><div data-r><span class=\"mono\">07</span>Construction Shop Drawing Production</div><div data-r><span class=\"mono\">08</span>Scan-to-BIM & As-Built Delivery</div><div data-r><span class=\"mono\">09</span>BIM Model Audit & Quality Assurance</div><div data-r><span class=\"mono\">10</span>Offshore BIM Production Teams</div></div><p data-r style=\"margin-top:30px\"><a class=\"btn btn-or\" href=\"{{url:bim-outsourcing-uae}}\">Explore BIM outsourcing <i class=\"ph ph-arrow-right\"></i></a></p></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Choose the right model</span><h2>BIM staffing or BIM <em>project delivery?</em></h2><p class=\"muted\">The two are kept separate so it is always clear who supplies people and who is accountable for the outputs.</p></div>\n<div class=\"tbl\" data-r><table><thead><tr><th></th><th scope=\"col\">BIM Staffing</th><th scope=\"col\">BIM Project Delivery</th></tr></thead><tbody>\n<tr><th scope=\"row\">You buy</th><td>Technical resource capacity</td><td>Defined deliverables</td></tr>\n<tr><th scope=\"row\">Managed by</th><td>Your team (client-led)</td><td>AEC7D</td></tr>\n<tr><th scope=\"row\">Pricing</th><td>Monthly resource fee</td><td>Project fee, milestones or time-and-materials</td></tr>\n<tr><th scope=\"row\">Contract</th><td>Resource deployment agreement</td><td>Scope of work and delivery milestones</td></tr>\n<tr><th scope=\"row\">Next step</th><td><a class=\"tl\" href=\"{{url:hire-bim-engineers-uae}}\">Hire BIM Engineers →</a></td><td><a class=\"tl\" href=\"{{url:contact}}\">Request Project Proposal →</a></td></tr>\n</tbody></table></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM project delivery: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What is managed BIM project delivery?</h3><i class=\"ph ph-plus\"></i></summary><p>Managed BIM project delivery means AEC7D takes responsibility for a defined BIM scope, including the team, coordination, quality assurance and delivery against milestones.</p></details><details class=\"fq\" data-r><summary><h3>How is project delivery priced?</h3><i class=\"ph ph-plus\"></i></summary><p>By project fee, milestone payments or time-and-materials, depending on the scope.</p></details><details class=\"fq\" data-r><summary><h3>Can you combine delivery with onsite staff?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Many projects combine an onsite BIM coordinator with a remote production team managed by AEC7D.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Managed BIM project delivery for UAE and GCC: AEC7D owns the scope, team and QA and delivers BIM models, coordination and shop drawings against milestones.",
+   "seo_title": "BIM Project Delivery Services | Managed BIM | AEC7D",
+   "seo_desc": "Managed BIM project delivery for UAE and GCC: AEC7D owns the scope, team and QA and delivers BIM models, coordination and shop drawings against milestones.",
+   "kicker": "BIM Project Delivery",
+   "h1": "Managed BIM <em>project delivery</em>",
+   "lead": "Hand us a defined scope. We staff it, run QA and coordination, and deliver against agreed milestones, with one accountable lead.",
+   "summary": "In AEC7D BIM project delivery, AEC7D is responsible for defined deliverables: complete BIM production, multidisciplinary coordination, construction documentation and managed engineering delivery, priced by project fee, milestones or time-and-materials.",
+   "hero_img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "<a href=\"{{url:contact}}\" class=\"btn btn-or\">Request Project Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:bim-outsourcing-uae}}\" class=\"btn btn-ol\">BIM outsourcing services</a>",
+   "crumbs": [
+    [
+     "BIM Project Delivery",
+     "bim-project-delivery"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What is managed BIM project delivery?",
+     "a": "Managed BIM project delivery means AEC7D takes responsibility for a defined BIM scope, including the team, coordination, quality assurance and delivery against milestones."
+    },
+    {
+     "q": "How is project delivery priced?",
+     "a": "By project fee, milestone payments or time-and-materials, depending on the scope."
+    },
+    {
+     "q": "Can you combine delivery with onsite staff?",
+     "a": "Yes. Many projects combine an onsite BIM coordinator with a remote production team managed by AEC7D."
+    }
+   ],
+   "service": "BIM Project Delivery",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "bim-outsourcing-uae",
+   "title": "BIM Outsourcing",
+   "content": "<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Outsourcing services</span><h2>Ten ways to <em>outsource</em> BIM</h2></div><div class=\"cards\"><a href=\"{{url:bim-project-delivery}}\" class=\"card\" data-r><i class=\"ph ph-kanban\"></i><h3>End-to-End BIM Project Delivery</h3><p>Full BIM scope delivered and managed by AEC7D.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:architectural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-building\"></i><h3>Architectural BIM Outsourcing</h3><p>Revit models and documentation.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:structural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-columns\"></i><h3>Structural BIM Outsourcing</h3><p>Structural models, RC and steel detailing.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:mep-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-fan\"></i><h3>MEP BIM Outsourcing</h3><p>HVAC, electrical, plumbing and fire models.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:infrastructure-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-path\"></i><h3>Infrastructure BIM Delivery</h3><p>Civil 3D roads, utilities and drainage.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-coordination-services}}\" class=\"card\" data-r><i class=\"ph ph-intersect-three\"></i><h3>Multidisciplinary Coordination</h3><p>Federated models and clash resolution.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-shop-drawings}}\" class=\"card\" data-r><i class=\"ph ph-ruler\"></i><h3>Shop Drawing Production</h3><p>Trade shop drawings from coordinated models.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:scan-to-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-scan\"></i><h3>Scan-to-BIM & As-Built</h3><p>Point cloud to as-built models.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-management-services}}\" class=\"card\" data-r><i class=\"ph ph-seal-check\"></i><h3>Model Audit & QA</h3><p>Independent model checks.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><div class=\"card\" data-r><i class=\"ph ph-globe-hemisphere-east\"></i><h3>Offshore BIM Production Teams</h3><p>Dedicated remote production capacity.</p></div></div></div></section>\n<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Why outsource with AEC7D</span><h2>Scale without <em>losing control</em></h2><p class=\"muted lp\">Outsourcing works when the team follows your standards and communication is easy. AEC7D combines a Dubai-based point of contact with scalable production capacity.</p><ul class=\"chk\"><li><i class=\"ph ph-check-circle\"></i><span>Your templates, standards and CDE</span></li><li><i class=\"ph ph-check-circle\"></i><span>Clear scope and milestones</span></li><li><i class=\"ph ph-check-circle\"></i><span>Cost benefits and flexible payment options</span></li><li><i class=\"ph ph-check-circle\"></i><span>Secure handling of project information</span></li></ul></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80\" alt=\"Scale without losing control\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM outsourcing: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>What BIM work can be outsourced?</h3><i class=\"ph ph-plus\"></i></summary><p>Architectural, structural, MEP and infrastructure modelling, coordination, shop drawings, Scan-to-BIM, model audits and documentation.</p></details><details class=\"fq\" data-r><summary><h3>How do you protect project information?</h3><i class=\"ph ph-plus\"></i></summary><p>We work within your CDE and permissions, and agree confidentiality terms before project data is shared.</p></details><details class=\"fq\" data-r><summary><h3>Can outsourced teams work in our hours?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Working hours are agreed to overlap with your team for meetings and reviews.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM outsourcing in the UAE: architectural, structural, MEP and infrastructure BIM outsourcing, shop drawing production, model audits and offshore BIM teams.",
+   "seo_title": "BIM Outsourcing in UAE | Architectural, Structural & MEP | AEC7D",
+   "seo_desc": "BIM outsourcing in the UAE: architectural, structural, MEP and infrastructure BIM outsourcing, shop drawing production, model audits and offshore BIM teams.",
+   "kicker": "BIM Outsourcing · UAE",
+   "h1": "BIM outsourcing with a <em>Dubai</em> point of contact",
+   "lead": "Outsource BIM production to a team that understands GCC projects, with local coordination and scalable production capacity.",
+   "summary": "AEC7D outsources BIM production for UAE and GCC firms: architectural, structural, MEP and infrastructure BIM, multidisciplinary coordination, shop drawing production, Scan-to-BIM, model audits and offshore BIM production teams.",
+   "hero_img": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "BIM Project Delivery",
+     "bim-project-delivery"
+    ],
+    [
+     "BIM Outsourcing",
+     "bim-outsourcing-uae"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What BIM work can be outsourced?",
+     "a": "Architectural, structural, MEP and infrastructure modelling, coordination, shop drawings, Scan-to-BIM, model audits and documentation."
+    },
+    {
+     "q": "How do you protect project information?",
+     "a": "We work within your CDE and permissions, and agree confidentiality terms before project data is shared."
+    },
+    {
+     "q": "Can outsourced teams work in our hours?",
+     "a": "Yes. Working hours are agreed to overlap with your team for meetings and reviews."
+    }
+   ],
+   "service": "BIM Outsourcing",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "about-aec7d",
+   "title": "About AEC7D",
+   "content": "<section class=\"statsb\"><div class=\"w\"><div class=\"stats2\"><div data-r><strong><span data-count=\"13\">13</span>+</strong><span>Years experience</span></div><div data-r><strong><span data-count=\"267\">267</span>+</strong><span>Projects</span></div><div data-r><strong><span data-count=\"483\">483</span>+</strong><span>Happy customers</span></div><div data-r><strong>6</strong><span>GCC markets served</span></div></div></div></section>\n<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Who we are</span><h2>Engineering precision. <em>Digital excellence.</em></h2><p class=\"muted lp\">AEC7D is a BIM and digital engineering consultancy providing BIM consulting, Revit modelling, BIM staffing and managed BIM delivery to architects, engineers, contractors, MEP contractors, developers and facility managers.</p><p class=\"muted lp\">We focus on the needs of GCC projects: working to client BIM execution plans, mobilising onsite resources, coordinating multiple disciplines and being accountable for what we deliver.</p><p class=\"muted lp\">Alongside project work, we provide BIM training so client teams can build long-term capability.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80\" alt=\"Engineering precision. Digital excellence.\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Core offerings</span><h2>Three ways we <em>help</em></h2></div><div class=\"cards\"><a href=\"{{url:bim-services-dubai}}\" class=\"card\" data-r><i class=\"ph ph-cube-focus\"></i><h3>BIM Services & Digital Engineering</h3><p>Modelling, coordination, clash detection, shop drawings, Scan-to-BIM, BIM management and 4D/5D.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-staffing-dubai}}\" class=\"card\" data-r><i class=\"ph ph-users-three\"></i><h3>BIM Staffing & Resource Deployment</h3><p>Onsite and remote BIM engineers, architects, coordinators, managers and CAD draftsmen.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-project-delivery}}\" class=\"card\" data-r><i class=\"ph ph-kanban\"></i><h3>BIM Project Delivery & Managed Outsourcing</h3><p>Complete BIM production, coordination and managed engineering delivery.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a></div></div></section>\n<section class=\"\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Why AEC7D</span><h2>What clients can <em>expect</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-map-pin\"></i><h3>Local presence</h3><p>Dubai-based team in your time zone, ready to attend site and coordination meetings.</p></div><div class=\"card\" data-r><i class=\"ph ph-globe\"></i><h3>International standards</h3><p>Experience with international BIM standards and client BEPs.</p></div><div class=\"card\" data-r><i class=\"ph ph-buildings\"></i><h3>Onsite & offshore options</h3><p>Choose the model that suits your project and budget.</p></div><div class=\"card\" data-r><i class=\"ph ph-certificate\"></i><h3>Qualified resources</h3><p>Highly qualified and experienced BIM professionals.</p></div><div class=\"card\" data-r><i class=\"ph ph-arrows-out\"></i><h3>Scalable manpower</h3><p>Scale resources up or down as your programme changes.</p></div><div class=\"card\" data-r><i class=\"ph ph-shield-check\"></i><h3>Early issue resolution</h3><p>Structured QC that catches problems early.</p></div></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>About AEC7D: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Where is AEC7D based?</h3><i class=\"ph ph-plus\"></i></summary><p>AEC7D is based in Dubai, United Arab Emirates, and serves projects across the UAE and GCC.</p></details><details class=\"fq\" data-r><summary><h3>Who does AEC7D work with?</h3><i class=\"ph ph-plus\"></i></summary><p>Main contractors, engineering consultants, architecture firms, MEP contractors, developers, infrastructure contractors and interior fit-out contractors.</p></details><details class=\"fq\" data-r><summary><h3>What makes AEC7D different from offshore BIM outsourcing companies?</h3><i class=\"ph ph-plus\"></i></summary><p>AEC7D is Dubai-based and focused on GCC projects, combining onsite BIM resource mobilisation with managed delivery and local project knowledge.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "AEC7D is a Dubai-based BIM services, BIM staffing and digital engineering company supporting construction and infrastructure projects across the UAE and GCC.",
+   "seo_title": "About AEC7D | Dubai-Based BIM & Digital Engineering Company",
+   "seo_desc": "AEC7D is a Dubai-based BIM services, BIM staffing and digital engineering company supporting construction and infrastructure projects across the UAE and GCC.",
+   "kicker": "About AEC7D",
+   "h1": "Your BIM &amp; digital engineering partner <em>across the GCC</em>",
+   "lead": "Specialised BIM professionals, multidisciplinary engineering services and end-to-end BIM project delivery, from Dubai.",
+   "summary": "AEC7D is a Dubai-based BIM services and digital engineering company with 13+ years of experience, 267+ projects and 483+ customers. It provides BIM services, BIM staffing and BIM project delivery to contractors, consultants, architects, developers and infrastructure organisations in the UAE and GCC.",
+   "hero_img": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "About AEC7D",
+     "about-aec7d"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Where is AEC7D based?",
+     "a": "AEC7D is based in Dubai, United Arab Emirates, and serves projects across the UAE and GCC."
+    },
+    {
+     "q": "Who does AEC7D work with?",
+     "a": "Main contractors, engineering consultants, architecture firms, MEP contractors, developers, infrastructure contractors and interior fit-out contractors."
+    },
+    {
+     "q": "What makes AEC7D different from offshore BIM outsourcing companies?",
+     "a": "AEC7D is Dubai-based and focused on GCC projects, combining onsite BIM resource mobilisation with managed delivery and local project knowledge."
+    }
+   ],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "industries",
+   "title": "Industries",
+   "content": "<section><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Sectors</span><h2>Industries we <em>serve</em></h2></div><div class=\"inds\"><article class=\"ind\" data-r><img src=\"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80\" alt=\"High-Rise & Commercial construction\" loading=\"lazy\" width=\"900\" height=\"600\"><div><i class=\"ph ph-building-office\"></i><h3>High-Rise & Commercial</h3><p>Towers, offices and mixed-use developments with dense MEP coordination.</p></div></article><article class=\"ind\" data-r><img src=\"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80\" alt=\"Residential Developments construction\" loading=\"lazy\" width=\"900\" height=\"600\"><div><i class=\"ph ph-house-line\"></i><h3>Residential Developments</h3><p>Villas, apartments and residential communities.</p></div></article><article class=\"ind\" data-r><img src=\"https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=80\" alt=\"Infrastructure & Transport construction\" loading=\"lazy\" width=\"900\" height=\"600\"><div><i class=\"ph ph-road-horizon\"></i><h3>Infrastructure & Transport</h3><p>Roads, bridges, railways and utilities.</p></div></article><article class=\"ind\" data-r><img src=\"https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80\" alt=\"Interior Fit-Out construction\" loading=\"lazy\" width=\"900\" height=\"600\"><div><i class=\"ph ph-armchair\"></i><h3>Interior Fit-Out</h3><p>Retail, hospitality, offices and joinery.</p></div></article><article class=\"ind\" data-r><img src=\"https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80\" alt=\"Healthcare & Education construction\" loading=\"lazy\" width=\"900\" height=\"600\"><div><i class=\"ph ph-first-aid-kit\"></i><h3>Healthcare & Education</h3><p>Hospitals, schools and universities with complex services.</p></div></article><article class=\"ind\" data-r><img src=\"https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=80\" alt=\"Industrial & Logistics construction\" loading=\"lazy\" width=\"900\" height=\"600\"><div><i class=\"ph ph-factory\"></i><h3>Industrial & Logistics</h3><p>Factories, warehouses and industrial facilities.</p></div></article></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Who we work with</span><h2>Clients and what they <em>typically need</em></h2></div><div class=\"tbl\" data-r><table><thead><tr><th scope=\"col\">Customer</th><th scope=\"col\">Typical decision-makers</th><th scope=\"col\">Main offering</th></tr></thead><tbody><tr><th scope=row>Main Contractors</th><td>Project Directors, Construction Managers, BIM Managers</td><td>Onsite BIM staffing, coordination, shop drawings</td></tr><tr><th scope=row>Engineering Consultants</th><td>Engineering Directors, Discipline Leads, BIM Directors</td><td>BIM modelling, remote teams, technical staffing</td></tr><tr><th scope=row>Architecture Firms</th><td>Design Directors, BIM Managers</td><td>Architectural BIM, Revit modelling, documentation</td></tr><tr><th scope=row>MEP Contractors</th><td>MEP Directors, Technical Managers</td><td>MEP BIM, coordination, MEP shop drawings</td></tr><tr><th scope=row>Developers</th><td>Development Directors, Digital Delivery Managers</td><td>BIM management, audits, project delivery</td></tr><tr><th scope=row>Infrastructure Contractors</th><td>Project Managers, Infrastructure BIM Leads</td><td>Civil 3D, utilities BIM, infrastructure modelling</td></tr><tr><th scope=row>Interior Fit-Out Contractors</th><td>Technical Managers, Design Managers</td><td>Interior BIM, joinery and fit-out drawings</td></tr></tbody></table></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Industries: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Which project types does AEC7D support?</h3><i class=\"ph ph-plus\"></i></summary><p>High-rise and commercial, residential, infrastructure and transport, interior fit-out, healthcare and education, and industrial and logistics projects.</p></details><details class=\"fq\" data-r><summary><h3>Do you work with fit-out contractors?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We provide interior BIM, fit-out and joinery drawings for retail, hospitality and office projects.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM services for high-rise, residential, infrastructure, fit-out, healthcare, education and industrial projects in the UAE and GCC.",
+   "seo_title": "Industries We Serve | BIM for GCC Construction Sectors | AEC7D",
+   "seo_desc": "BIM services for high-rise, residential, infrastructure, fit-out, healthcare, education and industrial projects in the UAE and GCC.",
+   "kicker": "Industries",
+   "h1": "BIM for every <em>construction sector</em> in the GCC",
+   "lead": "From towers to utility corridors, our teams adapt the BIM approach to the project type and the people who build it.",
+   "summary": "AEC7D supports high-rise and commercial, residential, infrastructure and transport, interior fit-out, healthcare and education, and industrial and logistics projects across the UAE and GCC.",
+   "hero_img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Industries",
+     "industries"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Which project types does AEC7D support?",
+     "a": "High-rise and commercial, residential, infrastructure and transport, interior fit-out, healthcare and education, and industrial and logistics projects."
+    },
+    {
+     "q": "Do you work with fit-out contractors?",
+     "a": "Yes. We provide interior BIM, fit-out and joinery drawings for retail, hospitality and office projects."
+    }
+   ],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "projects",
+   "title": "Projects",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Case studies</span><h2>Project details <em>on request</em></h2><p class=\"muted lp\">Much of our work is under client confidentiality. We share relevant, approved project references during proposal discussions.</p><p class=\"muted lp\">Tell us about your project type and we will send examples that match it.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80\" alt=\"Project details on request\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Projects: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Can I see examples of similar projects?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Contact us with your project type and we will share relevant, client-approved references.</p></details><details class=\"fq\" data-r><summary><h3>How many projects has AEC7D delivered?</h3><i class=\"ph ph-plus\"></i></summary><p>AEC7D has delivered more than 267 projects.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "AEC7D BIM project experience across mechanical, oil and gas, power and energy, industrial and building projects. 267+ projects delivered.",
+   "seo_title": "BIM Projects & Portfolio | AEC7D",
+   "seo_desc": "AEC7D BIM project experience across mechanical, oil and gas, power and energy, industrial and building projects. 267+ projects delivered.",
+   "kicker": "Projects & Portfolio",
+   "h1": "BIM project <em>experience</em>",
+   "lead": "267+ projects across industrial, energy and building sectors. Detailed case studies are shared on request, subject to client confidentiality.",
+   "summary": "AEC7D has delivered 267+ BIM projects, with experience across mechanical, oil and gas, power and energy, industrial and building projects.",
+   "hero_img": "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Projects",
+     "projects"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Can I see examples of similar projects?",
+     "a": "Yes. Contact us with your project type and we will share relevant, client-approved references."
+    },
+    {
+     "q": "How many projects has AEC7D delivered?",
+     "a": "AEC7D has delivered more than 267 projects."
+    }
+   ],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "gcc-locations",
+   "title": "GCC Locations",
+   "content": "<section><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Live · local time &amp; weather</span><h2>Markets we <em>serve</em></h2><p class=\"muted\">Updated live. Dubai is our headquarters; other locations are markets served, not branch offices.</p></div><div class=\"cl-g\" id=\"cities\" data-cities=\"all\"></div><div class=\"mk\" data-r><a href=\"{{url:bim-services-dubai}}\" class=\"rel\"><i class=\"ph ph-map-pin\"></i><span>BIM Services Dubai</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-services-abu-dhabi}}\" class=\"rel\"><i class=\"ph ph-map-pin\"></i><span>BIM Services Abu Dhabi</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-services-saudi-arabia}}\" class=\"rel\"><i class=\"ph ph-map-pin\"></i><span>BIM Services Saudi Arabia</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-services-qatar}}\" class=\"rel\"><i class=\"ph ph-map-pin\"></i><span>BIM Services Qatar</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Coverage</span><h2>How we support <em>each market</em></h2></div><div class=\"tbl\" data-r><table><thead><tr><th scope=\"col\">Market</th><th scope=\"col\">Priority</th><th scope=\"col\">How we support projects</th></tr></thead><tbody><tr><th scope=row>United Arab Emirates</th><td>Primary</td><td>Dubai HQ. Onsite BIM staff and managed delivery in Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah and Fujairah.</td></tr><tr><th scope=row>Saudi Arabia</th><td>Priority</td><td>Onsite mobilisation and remote delivery for Saudi projects.</td></tr><tr><th scope=row>Qatar</th><td>Priority</td><td>Onsite mobilisation and remote delivery for Qatar projects.</td></tr><tr><th scope=row>Bahrain</th><td>Expansion</td><td>Remote delivery and onsite support by arrangement.</td></tr><tr><th scope=row>Oman</th><td>Expansion</td><td>Remote delivery and onsite support by arrangement.</td></tr><tr><th scope=row>Kuwait</th><td>Expansion</td><td>Remote delivery and onsite support by arrangement.</td></tr></tbody></table></div><p class=note>Market coverage reflects delivery capability, not branch offices.</p></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>GCC coverage: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Which countries does AEC7D serve?</h3><i class=\"ph ph-plus\"></i></summary><p>The UAE, Saudi Arabia, Qatar, Bahrain, Oman and Kuwait.</p></details><details class=\"fq\" data-r><summary><h3>Does AEC7D have offices outside Dubai?</h3><i class=\"ph ph-plus\"></i></summary><p>AEC7D is headquartered in Dubai. Other GCC markets are supported through onsite mobilisation and remote delivery.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "AEC7D supports BIM projects across the GCC from Dubai: UAE, Saudi Arabia, Qatar, Bahrain, Oman and Kuwait, through onsite mobilisation and remote delivery.",
+   "seo_title": "BIM Services Across the GCC | UAE, Saudi Arabia, Qatar | AEC7D",
+   "seo_desc": "AEC7D supports BIM projects across the GCC from Dubai: UAE, Saudi Arabia, Qatar, Bahrain, Oman and Kuwait, through onsite mobilisation and remote delivery.",
+   "kicker": "GCC Locations",
+   "h1": "Based in Dubai. <em>Working</em> across the GCC.",
+   "lead": "The UAE is our home market. We support projects in Saudi Arabia and Qatar, followed by Bahrain, Oman and Kuwait.",
+   "summary": "AEC7D is headquartered in Dubai and supports BIM projects in the UAE, Saudi Arabia, Qatar, Bahrain, Oman and Kuwait through onsite resource mobilisation and remote delivery. These are markets served, not branch offices.",
+   "hero_img": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "GCC Locations",
+     "gcc-locations"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Which countries does AEC7D serve?",
+     "a": "The UAE, Saudi Arabia, Qatar, Bahrain, Oman and Kuwait."
+    },
+    {
+     "q": "Does AEC7D have offices outside Dubai?",
+     "a": "AEC7D is headquartered in Dubai. Other GCC markets are supported through onsite mobilisation and remote delivery."
+    }
+   ],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "bim-services-abu-dhabi",
+   "title": "BIM Services Abu Dhabi",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Abu Dhabi delivery</span><h2>How we support <em>Abu Dhabi</em> projects</h2><p class=\"muted lp\">Abu Dhabi is within our primary UAE market. BIM professionals can be mobilised to Abu Dhabi project sites and offices, supported by our Dubai team.</p><p class=\"muted lp\">We work to the client's BIM execution plan, project information requirements and the CDE specified for the project.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80\" alt=\"How we support Abu Dhabi projects\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Project types</span><h2>Typical Abu Dhabi <em>scopes</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-house-line\"></i><h3>Residential communities</h3><p>Villa and apartment typologies with repeatable models.</p></div><div class=\"card\" data-r><i class=\"ph ph-building-office\"></i><h3>Commercial & mixed-use</h3><p>Offices and mixed-use developments.</p></div><div class=\"card\" data-r><i class=\"ph ph-first-aid-kit\"></i><h3>Healthcare & education</h3><p>Hospitals, schools and universities.</p></div><div class=\"card\" data-r><i class=\"ph ph-road-horizon\"></i><h3>Infrastructure</h3><p>Roads, utilities and community infrastructure.</p></div></div></div></section>\n<section class=\"\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Services available</span><h2>What we can <em>deliver</em></h2></div><div class=\"cards\"><a href=\"{{url:architectural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-building\"></i><h3>Architectural BIM</h3><p>Revit modelling, documentation, façade, interior and landscape BIM.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:structural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-columns\"></i><h3>Structural BIM</h3><p>RC and steel modelling, reinforcement detailing and structural shop drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:mep-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-fan\"></i><h3>MEP BIM</h3><p>HVAC, electrical, plumbing and firefighting models plus builder's work drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:infrastructure-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-path\"></i><h3>Infrastructure BIM</h3><p>Roads, bridges, utilities and drainage in Civil 3D, including corridor modelling.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-coordination-services}}\" class=\"card\" data-r><i class=\"ph ph-intersect-three\"></i><h3>BIM Coordination</h3><p>Model federation, clash detection, coordination meetings and constructability reviews.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-shop-drawings}}\" class=\"card\" data-r><i class=\"ph ph-ruler\"></i><h3>BIM Shop Drawings</h3><p>Architectural, structural, MEP, fit-out, joinery and reinforcement drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Choose the right model</span><h2>BIM staffing or BIM <em>project delivery?</em></h2><p class=\"muted\">The two are kept separate so it is always clear who supplies people and who is accountable for the outputs.</p></div>\n<div class=\"tbl\" data-r><table><thead><tr><th></th><th scope=\"col\">BIM Staffing</th><th scope=\"col\">BIM Project Delivery</th></tr></thead><tbody>\n<tr><th scope=\"row\">You buy</th><td>Technical resource capacity</td><td>Defined deliverables</td></tr>\n<tr><th scope=\"row\">Managed by</th><td>Your team (client-led)</td><td>AEC7D</td></tr>\n<tr><th scope=\"row\">Pricing</th><td>Monthly resource fee</td><td>Project fee, milestones or time-and-materials</td></tr>\n<tr><th scope=\"row\">Contract</th><td>Resource deployment agreement</td><td>Scope of work and delivery milestones</td></tr>\n<tr><th scope=\"row\">Next step</th><td><a class=\"tl\" href=\"{{url:hire-bim-engineers-uae}}\">Hire BIM Engineers →</a></td><td><a class=\"tl\" href=\"{{url:contact}}\">Request Project Proposal →</a></td></tr>\n</tbody></table></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM services in Abu Dhabi: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Can AEC7D deploy BIM staff to Abu Dhabi sites?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. BIM coordinators, MEP BIM engineers and other professionals can be mobilised to Abu Dhabi offices and sites.</p></details><details class=\"fq\" data-r><summary><h3>Does AEC7D have an office in Abu Dhabi?</h3><i class=\"ph ph-plus\"></i></summary><p>AEC7D is headquartered in Dubai and supports Abu Dhabi projects through onsite mobilisation and remote delivery.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM services for Abu Dhabi projects from Dubai-based AEC7D: BIM modelling, coordination, shop drawings and onsite or remote BIM staffing.",
+   "seo_title": "BIM Services in Abu Dhabi | BIM Staffing & Coordination | AEC7D",
+   "seo_desc": "BIM services for Abu Dhabi projects from Dubai-based AEC7D: BIM modelling, coordination, shop drawings and onsite or remote BIM staffing.",
+   "kicker": "BIM Services · Abu Dhabi",
+   "h1": "BIM services for <em>Abu Dhabi</em> projects",
+   "lead": "BIM modelling, coordination and onsite BIM resources for contractors and consultants working in Abu Dhabi.",
+   "summary": "AEC7D supports Abu Dhabi projects from its Dubai headquarters with BIM modelling, coordination, shop drawings and onsite or remote BIM staffing.",
+   "hero_img": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "GCC Locations",
+     "gcc-locations"
+    ],
+    [
+     "BIM Services Abu Dhabi",
+     "bim-services-abu-dhabi"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Can AEC7D deploy BIM staff to Abu Dhabi sites?",
+     "a": "Yes. BIM coordinators, MEP BIM engineers and other professionals can be mobilised to Abu Dhabi offices and sites."
+    },
+    {
+     "q": "Does AEC7D have an office in Abu Dhabi?",
+     "a": "AEC7D is headquartered in Dubai and supports Abu Dhabi projects through onsite mobilisation and remote delivery."
+    }
+   ],
+   "service": "BIM Services in Abu Dhabi",
+   "area": [
+    "Abu Dhabi",
+    "United Arab Emirates"
+   ],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "bim-services-saudi-arabia",
+   "title": "BIM Services Saudi Arabia",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Saudi Arabia delivery</span><h2>How we support <em>Saudi Arabia</em> projects</h2><p class=\"muted lp\">Saudi Arabia is a priority GCC market for AEC7D. We support Saudi projects through onsite mobilisation of BIM professionals and remote production from our team.</p><p class=\"muted lp\">Discuss your location, mobilisation date and requirements with us to confirm the delivery arrangement.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1000&q=80\" alt=\"How we support Saudi Arabia projects\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Project types</span><h2>Typical Saudi Arabia <em>scopes</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-building-office\"></i><h3>Large mixed-use developments</h3><p>Coordination across multiple buildings and disciplines.</p></div><div class=\"card\" data-r><i class=\"ph ph-road-horizon\"></i><h3>Infrastructure</h3><p>Roads, utilities and drainage in Civil 3D.</p></div><div class=\"card\" data-r><i class=\"ph ph-first-aid-kit\"></i><h3>Healthcare</h3><p>MEP-intensive hospital coordination.</p></div><div class=\"card\" data-r><i class=\"ph ph-factory\"></i><h3>Industrial</h3><p>Industrial and logistics facilities.</p></div></div></div></section>\n<section class=\"\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Services available</span><h2>What we can <em>deliver</em></h2></div><div class=\"cards\"><a href=\"{{url:architectural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-building\"></i><h3>Architectural BIM</h3><p>Revit modelling, documentation, façade, interior and landscape BIM.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:structural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-columns\"></i><h3>Structural BIM</h3><p>RC and steel modelling, reinforcement detailing and structural shop drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:mep-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-fan\"></i><h3>MEP BIM</h3><p>HVAC, electrical, plumbing and firefighting models plus builder's work drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:infrastructure-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-path\"></i><h3>Infrastructure BIM</h3><p>Roads, bridges, utilities and drainage in Civil 3D, including corridor modelling.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-coordination-services}}\" class=\"card\" data-r><i class=\"ph ph-intersect-three\"></i><h3>BIM Coordination</h3><p>Model federation, clash detection, coordination meetings and constructability reviews.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-shop-drawings}}\" class=\"card\" data-r><i class=\"ph ph-ruler\"></i><h3>BIM Shop Drawings</h3><p>Architectural, structural, MEP, fit-out, joinery and reinforcement drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Choose the right model</span><h2>BIM staffing or BIM <em>project delivery?</em></h2><p class=\"muted\">The two are kept separate so it is always clear who supplies people and who is accountable for the outputs.</p></div>\n<div class=\"tbl\" data-r><table><thead><tr><th></th><th scope=\"col\">BIM Staffing</th><th scope=\"col\">BIM Project Delivery</th></tr></thead><tbody>\n<tr><th scope=\"row\">You buy</th><td>Technical resource capacity</td><td>Defined deliverables</td></tr>\n<tr><th scope=\"row\">Managed by</th><td>Your team (client-led)</td><td>AEC7D</td></tr>\n<tr><th scope=\"row\">Pricing</th><td>Monthly resource fee</td><td>Project fee, milestones or time-and-materials</td></tr>\n<tr><th scope=\"row\">Contract</th><td>Resource deployment agreement</td><td>Scope of work and delivery milestones</td></tr>\n<tr><th scope=\"row\">Next step</th><td><a class=\"tl\" href=\"{{url:hire-bim-engineers-uae}}\">Hire BIM Engineers →</a></td><td><a class=\"tl\" href=\"{{url:contact}}\">Request Project Proposal →</a></td></tr>\n</tbody></table></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM services in Saudi Arabia: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Does AEC7D support projects in Saudi Arabia?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Saudi Arabia is a priority market, supported through onsite mobilisation and remote delivery.</p></details><details class=\"fq\" data-r><summary><h3>Can you provide remote BIM teams for Saudi projects?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Remote BIM staffing and managed delivery are available for Saudi projects.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM services for Saudi Arabia projects from Dubai-based AEC7D: BIM modelling, coordination, shop drawings and onsite or remote BIM staffing.",
+   "seo_title": "BIM Services in Saudi Arabia | BIM Staffing & Coordination | AEC7D",
+   "seo_desc": "BIM services for Saudi Arabia projects from Dubai-based AEC7D: BIM modelling, coordination, shop drawings and onsite or remote BIM staffing.",
+   "kicker": "BIM Services · Saudi Arabia",
+   "h1": "BIM services for <em>Saudi Arabia</em> projects",
+   "lead": "Onsite BIM resources and managed BIM delivery for contractors and consultants working on Saudi projects.",
+   "summary": "AEC7D supports projects in Saudi Arabia from Dubai with BIM modelling, coordination, shop drawings, onsite BIM staffing and managed BIM delivery.",
+   "hero_img": "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "GCC Locations",
+     "gcc-locations"
+    ],
+    [
+     "BIM Services Saudi Arabia",
+     "bim-services-saudi-arabia"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Does AEC7D support projects in Saudi Arabia?",
+     "a": "Yes. Saudi Arabia is a priority market, supported through onsite mobilisation and remote delivery."
+    },
+    {
+     "q": "Can you provide remote BIM teams for Saudi projects?",
+     "a": "Yes. Remote BIM staffing and managed delivery are available for Saudi projects."
+    }
+   ],
+   "service": "BIM Services in Saudi Arabia",
+   "area": [
+    "Saudi Arabia"
+   ],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "bim-services-qatar",
+   "title": "BIM Services Qatar",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Qatar delivery</span><h2>How we support <em>Qatar</em> projects</h2><p class=\"muted lp\">Qatar is a priority GCC market for AEC7D. We provide remote BIM production and arrange onsite resources for Qatar projects according to project requirements.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80\" alt=\"How we support Qatar projects\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Project types</span><h2>Typical Qatar <em>scopes</em></h2></div><div class=\"cards\"><div class=\"card\" data-r><i class=\"ph ph-building-office\"></i><h3>Commercial towers</h3><p>Tower and podium coordination.</p></div><div class=\"card\" data-r><i class=\"ph ph-armchair\"></i><h3>Hospitality & fit-out</h3><p>Interior BIM and fit-out drawings.</p></div><div class=\"card\" data-r><i class=\"ph ph-road-horizon\"></i><h3>Infrastructure</h3><p>Utilities and roads modelling.</p></div><div class=\"card\" data-r><i class=\"ph ph-house-line\"></i><h3>Residential</h3><p>Apartment and villa developments.</p></div></div></div></section>\n<section class=\"\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Services available</span><h2>What we can <em>deliver</em></h2></div><div class=\"cards\"><a href=\"{{url:architectural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-building\"></i><h3>Architectural BIM</h3><p>Revit modelling, documentation, façade, interior and landscape BIM.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:structural-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-columns\"></i><h3>Structural BIM</h3><p>RC and steel modelling, reinforcement detailing and structural shop drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:mep-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-fan\"></i><h3>MEP BIM</h3><p>HVAC, electrical, plumbing and firefighting models plus builder's work drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:infrastructure-bim-services}}\" class=\"card\" data-r><i class=\"ph ph-path\"></i><h3>Infrastructure BIM</h3><p>Roads, bridges, utilities and drainage in Civil 3D, including corridor modelling.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-coordination-services}}\" class=\"card\" data-r><i class=\"ph ph-intersect-three\"></i><h3>BIM Coordination</h3><p>Model federation, clash detection, coordination meetings and constructability reviews.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><a href=\"{{url:bim-shop-drawings}}\" class=\"card\" data-r><i class=\"ph ph-ruler\"></i><h3>BIM Shop Drawings</h3><p>Architectural, structural, MEP, fit-out, joinery and reinforcement drawings.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a></div></div></section>\n<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Choose the right model</span><h2>BIM staffing or BIM <em>project delivery?</em></h2><p class=\"muted\">The two are kept separate so it is always clear who supplies people and who is accountable for the outputs.</p></div>\n<div class=\"tbl\" data-r><table><thead><tr><th></th><th scope=\"col\">BIM Staffing</th><th scope=\"col\">BIM Project Delivery</th></tr></thead><tbody>\n<tr><th scope=\"row\">You buy</th><td>Technical resource capacity</td><td>Defined deliverables</td></tr>\n<tr><th scope=\"row\">Managed by</th><td>Your team (client-led)</td><td>AEC7D</td></tr>\n<tr><th scope=\"row\">Pricing</th><td>Monthly resource fee</td><td>Project fee, milestones or time-and-materials</td></tr>\n<tr><th scope=\"row\">Contract</th><td>Resource deployment agreement</td><td>Scope of work and delivery milestones</td></tr>\n<tr><th scope=\"row\">Next step</th><td><a class=\"tl\" href=\"{{url:hire-bim-engineers-uae}}\">Hire BIM Engineers →</a></td><td><a class=\"tl\" href=\"{{url:contact}}\">Request Project Proposal →</a></td></tr>\n</tbody></table></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>BIM services in Qatar: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Does AEC7D work on projects in Qatar?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. Qatar is a priority market, supported through remote delivery and onsite mobilisation by arrangement.</p></details><details class=\"fq\" data-r><summary><h3>Can you prepare shop drawings for Qatar projects?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We prepare architectural, structural and MEP shop drawings to the project's submission format.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "BIM services for Qatar projects from Dubai-based AEC7D: BIM modelling, coordination, shop drawings and onsite or remote BIM staffing.",
+   "seo_title": "BIM Services in Qatar | BIM Staffing & Coordination | AEC7D",
+   "seo_desc": "BIM services for Qatar projects from Dubai-based AEC7D: BIM modelling, coordination, shop drawings and onsite or remote BIM staffing.",
+   "kicker": "BIM Services · Qatar",
+   "h1": "BIM services for <em>Qatar</em> projects",
+   "lead": "BIM coordination, shop drawings and BIM professionals for contractors and consultants delivering projects in Qatar.",
+   "summary": "AEC7D supports projects in Qatar from Dubai with BIM modelling, coordination, shop drawings and onsite or remote BIM staffing.",
+   "hero_img": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "GCC Locations",
+     "gcc-locations"
+    ],
+    [
+     "BIM Services Qatar",
+     "bim-services-qatar"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Does AEC7D work on projects in Qatar?",
+     "a": "Yes. Qatar is a priority market, supported through remote delivery and onsite mobilisation by arrangement."
+    },
+    {
+     "q": "Can you prepare shop drawings for Qatar projects?",
+     "a": "Yes. We prepare architectural, structural and MEP shop drawings to the project's submission format."
+    }
+   ],
+   "service": "BIM Services in Qatar",
+   "area": [
+    "Qatar"
+   ],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "technology-expertise",
+   "title": "Technology & Expertise",
+   "content": "<section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Software</span><h2>Tools and <em>what we use them for</em></h2></div><div class=\"tbl\" data-r><table><thead><tr><th scope=\"col\">Software</th><th scope=\"col\">Use</th></tr></thead><tbody><tr><th scope=row>Autodesk Revit</th><td>Architectural, structural and MEP modelling and documentation</td></tr><tr><th scope=row>Navisworks Manage</th><td>Model federation, clash detection and 4D Timeliner</td></tr><tr><th scope=row>AutoCAD</th><td>2D drafting and drawing production</td></tr><tr><th scope=row>Civil 3D</th><td>Infrastructure, corridors, grading and utilities</td></tr><tr><th scope=row>Tekla Structures</th><td>Steel and reinforcement detailing</td></tr><tr><th scope=row>Autodesk Construction Cloud</th><td>Common data environment and collaboration</td></tr><tr><th scope=row>Dynamo</th><td>Automation and computational workflows</td></tr><tr><th scope=row>ReCap Pro</th><td>Point cloud processing for Scan-to-BIM</td></tr><tr><th scope=row>Synchro</th><td>4D construction sequencing</td></tr><tr><th scope=row>Solibri</th><td>Model checking and quality assurance</td></tr><tr><th scope=row>Enscape</th><td>Real-time visualisation and VR</td></tr><tr><th scope=row>IFC / openBIM</th><td>Open data exchange between platforms</td></tr></tbody></table></div></div></section>\n<section class=\"dk\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Standards & process</span><h2>How we <em>work</em></h2></div><div class=\"cards\"><a href=\"{{url:bim-management-services}}\" class=\"card\" data-r><i class=\"ph ph-clipboard-text\"></i><h3>Client BEPs & EIRs</h3><p>We work to your BIM execution plan and information requirements.</p><span class=\"more\">Learn more <i class=\"ph ph-arrow-right\"></i></span></a><div class=\"card\" data-r><i class=\"ph ph-database\"></i><h3>Common data environments</h3><p>Model exchange and reviews inside your CDE.</p></div><div class=\"card\" data-r><i class=\"ph ph-stack\"></i><h3>Level of development</h3><p>Models built to the LOD agreed per element and stage.</p></div><div class=\"card\" data-r><i class=\"ph ph-seal-check\"></i><h3>Quality control</h3><p>Model checks before every issue.</p></div></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Technology: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>Which BIM software does AEC7D use?</h3><i class=\"ph ph-plus\"></i></summary><p>Revit, Navisworks, AutoCAD, Civil 3D, Tekla Structures, Autodesk Construction Cloud, Dynamo, ReCap Pro, Synchro, Solibri and Enscape, plus IFC for open data exchange.</p></details><details class=\"fq\" data-r><summary><h3>Can you work in a client's software version?</h3><i class=\"ph ph-plus\"></i></summary><p>Yes. We agree software versions at the start of each project to avoid compatibility issues.</p></details></div></div></section>\n<section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Ready to discuss your project?</h2><p>Send your drawings, BEP or resource requirement. Our Dubai team usually replies within one working day.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "AEC7D BIM technology expertise: Revit, Navisworks, AutoCAD, Civil 3D, Tekla, Autodesk Construction Cloud, Dynamo, ReCap, Synchro, Solibri and IFC.",
+   "seo_title": "BIM Software & Technology Expertise | Revit, Navisworks, Civil 3D | AEC7D",
+   "seo_desc": "AEC7D BIM technology expertise: Revit, Navisworks, AutoCAD, Civil 3D, Tekla, Autodesk Construction Cloud, Dynamo, ReCap, Synchro, Solibri and IFC.",
+   "kicker": "Technology & Expertise",
+   "h1": "Fluent in your <em>BIM toolchain</em>",
+   "lead": "We work in the software, templates and common data environment your project already uses.",
+   "summary": "AEC7D teams work in Autodesk Revit, Navisworks, AutoCAD, Civil 3D, Tekla Structures, Autodesk Construction Cloud, Dynamo, ReCap Pro, Synchro, Solibri, Enscape and IFC/openBIM workflows.",
+   "hero_img": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Technology & Expertise",
+     "technology-expertise"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Which BIM software does AEC7D use?",
+     "a": "Revit, Navisworks, AutoCAD, Civil 3D, Tekla Structures, Autodesk Construction Cloud, Dynamo, ReCap Pro, Synchro, Solibri and Enscape, plus IFC for open data exchange."
+    },
+    {
+     "q": "Can you work in a client's software version?",
+     "a": "Yes. We agree software versions at the start of each project to avoid compatibility issues."
+    }
+   ],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "insights",
+   "title": "Insights",
+   "content": "",
+   "excerpt": "Practical BIM guides from AEC7D: onsite vs remote BIM staffing, BIM execution plans, LOD explained and how clash detection reduces rework.",
+   "seo_title": "BIM Insights & Guides | BEP, LOD, Clash Detection, Staffing | AEC7D",
+   "seo_desc": "Practical BIM guides from AEC7D: onsite vs remote BIM staffing, BIM execution plans, LOD explained and how clash detection reduces rework.",
+   "kicker": "Insights & Resources",
+   "h1": "BIM insights &amp; <em>practical guides</em>",
+   "lead": "Short, practical explanations of the BIM topics GCC project teams ask us about most.",
+   "summary": "Practical BIM guides covering onsite versus remote BIM staffing, what a BIM execution plan contains, LOD explained and how clash detection reduces site rework.",
+   "hero_img": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Insights",
+     "insights"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "careers",
+   "title": "Careers",
+   "content": "<section class=\"lt\"><div class=\"w ctr\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Roles we recruit for</span><h2>Professional <em>categories</em></h2><p class=muted>Open positions depend on current project requirements. Register your CV and we will contact you when a suitable role opens.</p></div><div class=\"chips\" data-r><span>BIM Manager</span><span>BIM Coordinator</span><span>BIM Architect</span><span>Architectural BIM Engineer</span><span>Structural BIM Engineer</span><span>MEP BIM Engineer</span><span>Infrastructure BIM Engineer</span><span>BIM Modeler</span><span>CAD Draftsman</span><span>Revit Technician</span><span>Civil 3D Modeler</span><span>Rebar Detailer</span></div></div></section>\n<section id=\"apply\"><div class=\"w split2 top\"><div data-r><span class=\"kicker mono\"><b></b> Submit your CV</span><h2>Register your <em>interest</em></h2><p class=\"muted lp\">Tell us your discipline, experience and software skills. We will keep your details on file for suitable roles.</p></div><div class=\"frm\" data-r=\"rt\"><form class=\"fp on\" data-form=\"careers\" onsubmit=\"return aecSubmit(this)\"><h3 class=\"fh\">Submit your CV</h3><div class=\"fg\">\n<div class=\"f\"><label for=\"c1\">Full name *</label><input id=\"c1\" name=\"name\" required autocomplete=\"name\"></div>\n<div class=\"f\"><label for=\"c2\">Email *</label><input id=\"c2\" type=\"email\" name=\"email\" required autocomplete=\"email\"></div>\n<div class=\"f\"><label for=\"c3\">Phone</label><input id=\"c3\" type=\"tel\" name=\"phone\" autocomplete=\"tel\"></div>\n<div class=\"f\"><label for=\"c4\">Current location</label><input id=\"c4\" name=\"location\"></div>\n<div class=\"f\"><label for=\"c5\">Role *</label><select id=\"c5\" name=\"role\" required><option>BIM Manager</option><option>BIM Coordinator</option><option>BIM Architect</option><option>Architectural BIM Engineer</option><option>Structural BIM Engineer</option><option>MEP BIM Engineer</option><option>Infrastructure BIM Engineer</option><option>BIM Modeler</option><option>CAD Draftsman</option><option>Revit Technician</option><option>Civil 3D Modeler</option><option>Rebar Detailer</option></select></div>\n<div class=\"f\"><label for=\"c6\">Years of experience</label><select id=\"c6\" name=\"experience\"><option>0–2</option><option>2–4</option><option>5–8</option><option>8+</option></select></div>\n<div class=\"f full\"><label for=\"c7\">Software skills</label><input id=\"c7\" name=\"software\" placeholder=\"Revit, Navisworks, Civil 3D…\"></div>\n<div class=\"f full\"><label class=\"up\" for=\"c8\"><i class=\"ph ph-upload-simple\"></i><span>Upload CV (PDF) *</span></label><input type=\"file\" id=\"c8\" name=\"cv\" accept=\".pdf,.doc,.docx\" hidden required></div>\n<button class=\"btn btn-or full\" type=\"submit\">Submit CV <i class=\"ph ph-paper-plane-tilt\"></i></button></div></form></div></div></section>",
+   "excerpt": "BIM careers with AEC7D: BIM managers, coordinators, modelers, MEP BIM engineers, Revit technicians and CAD draftsmen. Send your CV to jobs@aec7d.com.",
+   "seo_title": "BIM Careers in Dubai & GCC | Join AEC7D",
+   "seo_desc": "BIM careers with AEC7D: BIM managers, coordinators, modelers, MEP BIM engineers, Revit technicians and CAD draftsmen. Send your CV to jobs@aec7d.com.",
+   "kicker": "Careers",
+   "h1": "Build your BIM career <em>with AEC7D</em>",
+   "lead": "We are always interested in hearing from experienced BIM professionals for projects in the UAE and GCC.",
+   "summary": "AEC7D recruits BIM professionals for onsite and remote roles on UAE and GCC projects. Send your CV to jobs@aec7d.com or use the form on this page.",
+   "hero_img": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "<a href=\"#apply\" class=\"btn btn-or\">Submit your CV <i class=\"ph ph-arrow-right\"></i></a><a href=\"mailto:jobs@aec7d.com\" class=\"btn btn-ol\">jobs@aec7d.com</a>",
+   "crumbs": [
+    [
+     "Careers",
+     "careers"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "contact",
+   "title": "Contact",
+   "content": "<section id=\"form\"><div class=\"w split2 top\"><div data-r><span class=\"kicker mono\"><b></b> Get in touch</span><h2>Talk to our <em>Dubai</em> team</h2><div class=\"ci\"><a href=\"tel:+971551804191\"><i class=\"ph ph-phone-call\"></i><div>+971 55 180 4191<small>Dubai</small></div></a><a href=\"tel:+919289334835\"><i class=\"ph ph-phone\"></i><div>+91 92893 34835<small>India</small></div></a><a href=\"mailto:info@aec7d.com\"><i class=\"ph ph-envelope-simple\"></i><div>info@aec7d.com<small>Proposals &amp; enquiries</small></div></a><a href=\"mailto:jobs@aec7d.com\"><i class=\"ph ph-briefcase\"></i><div>jobs@aec7d.com<small>Careers</small></div></a><a href=\"https://wa.me/971551804191\"><i class=\"ph ph-whatsapp-logo\"></i><div>WhatsApp<small>Quick questions</small></div></a></div><p class=\"muted\" style=\"margin-top:20px\"><span class=\"st\" id=\"officeSt2\"><span class=\"d\"></span></span> Monday–Friday, 9am–6pm (GST). <span id=\"officeNow\"></span></p></div><div class=\"frm\" data-r=\"rt\"><form class=\"fp on\" data-form=\"proposal\" onsubmit=\"return aecSubmit(this)\"><h3 class=\"fh\">Request BIM Proposal</h3><div class=\"fg\">\n<div class=\"f\"><label for=\"p1\">Company *</label><input id=\"p1\" name=\"company\" required autocomplete=\"organization\"></div>\n<div class=\"f\"><label for=\"p2\">Contact name *</label><input id=\"p2\" name=\"name\" required autocomplete=\"name\"></div>\n<div class=\"f\"><label for=\"p3\">Work email *</label><input id=\"p3\" type=\"email\" name=\"email\" required autocomplete=\"email\"></div>\n<div class=\"f\"><label for=\"p4\">Phone</label><input id=\"p4\" type=\"tel\" name=\"phone\" autocomplete=\"tel\"></div>\n<div class=\"f\"><label for=\"p5\">Project country</label><select id=\"p5\" name=\"country\"><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Bahrain</option><option>Oman</option><option>Kuwait</option><option>Other</option></select></div>\n<div class=\"f\"><label for=\"p6\">Service</label><select id=\"p6\" name=\"service\"><option>Architectural BIM</option><option>Structural BIM</option><option>MEP BIM</option><option>Infrastructure BIM</option><option>BIM Coordination</option><option>BIM Shop Drawings</option><option>Scan-to-BIM</option><option>BIM Management</option><option>4D & 5D BIM</option><option>Digital Engineering</option><option>BIM Project Delivery</option><option>Other</option></select></div>\n<div class=\"f full\"><label for=\"p7\">Project brief *</label><textarea id=\"p7\" name=\"brief\" rows=\"4\" required placeholder=\"Project type, size, LOD, deadline…\"></textarea></div>\n<div class=\"f full\"><label class=\"up\" for=\"p8\"><i class=\"ph ph-upload-simple\"></i><span>Upload drawings or scope (PDF, DWG, RVT)</span></label><input type=\"file\" id=\"p8\" name=\"files\" hidden></div>\n<button class=\"btn btn-or full\" type=\"submit\">Send proposal request <i class=\"ph ph-paper-plane-tilt\"></i></button></div></form></div></div></section>\n<section><div class=\"w faqw\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> FAQs</span><h2>Contact: common questions</h2></div><div><details class=\"fq\" data-r><summary><h3>How quickly will AEC7D reply?</h3><i class=\"ph ph-plus\"></i></summary><p>We usually reply within one working day.</p></details><details class=\"fq\" data-r><summary><h3>What should I send with a proposal request?</h3><i class=\"ph ph-plus\"></i></summary><p>Drawings (PDF/DWG), the BIM execution plan if available, required LOD, scope and target dates.</p></details><details class=\"fq\" data-r><summary><h3>Which form should I use for staff?</h3><i class=\"ph ph-plus\"></i></summary><p>Use the Hire BIM Engineers page to request onsite or remote BIM resources.</p></details></div></div></section>",
+   "excerpt": "Contact AEC7D in Dubai: request a BIM proposal, hire BIM engineers or ask about BIM services. Call +971 55 180 4191 or email info@aec7d.com.",
+   "seo_title": "Contact AEC7D | Request a BIM Proposal | Dubai, UAE",
+   "seo_desc": "Contact AEC7D in Dubai: request a BIM proposal, hire BIM engineers or ask about BIM services. Call +971 55 180 4191 or email info@aec7d.com.",
+   "kicker": "Contact",
+   "h1": "Request a BIM <em>proposal</em>",
+   "lead": "Send your drawings or resource requirement. We usually reply within one working day with scope, team and price.",
+   "summary": "Contact AEC7D in Dubai on +971 55 180 4191, by email at info@aec7d.com, or through the proposal form. Office hours are Monday to Friday, 9am to 6pm Gulf Standard Time.",
+   "hero_img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "<a href=\"#form\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a>",
+   "crumbs": [
+    [
+     "Contact",
+     "contact"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "How quickly will AEC7D reply?",
+     "a": "We usually reply within one working day."
+    },
+    {
+     "q": "What should I send with a proposal request?",
+     "a": "Drawings (PDF/DWG), the BIM execution plan if available, required LOD, scope and target dates."
+    },
+    {
+     "q": "Which form should I use for staff?",
+     "a": "Use the Hire BIM Engineers page to request onsite or remote BIM resources."
+    }
+   ],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "page",
+   "slug": "privacy-policy",
+   "title": "Privacy Policy",
+   "content": "<section><div class=\"w prose\" data-r><h2>Information we collect</h2><p>When you submit a form on this website we collect the details you enter, such as your name, company, email, phone number, project information and any files you attach.</p><h2>How we use it</h2><p>We use this information only to respond to your enquiry, prepare proposals, process staffing requests or assess job applications.</p><h2>Sharing</h2><p>We do not sell your information. Candidate profiles shared with clients are anonymised unless you agree otherwise.</p><h2>Retention</h2><p>We keep enquiry and CV information only as long as needed for these purposes.</p><h2>Contact</h2><p>To access, correct or delete your information, email <a href=\"mailto:info@aec7d.com\">info@aec7d.com</a>.</p><p class=\"note\">This policy should be reviewed by AEC7D's legal adviser before publication.</p></div></section>",
+   "excerpt": "How AEC7D collects and uses information submitted through aec7d.com forms.",
+   "seo_title": "Privacy Policy | AEC7D",
+   "seo_desc": "How AEC7D collects and uses information submitted through aec7d.com forms.",
+   "kicker": "Legal",
+   "h1": "Privacy <em>policy</em>",
+   "lead": "How we handle the information you send us through this website.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Privacy Policy",
+     "privacy-policy"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0
+  },
+  {
+   "type": "aec_project",
+   "slug": "oil-gas",
+   "title": "Oil & Gas",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Sector experience</span><h2>Oil & Gas <em>BIM</em></h2><p class=\"muted lp\">Process facilities and industrial plant modelling, including piping, equipment and structural supports.</p><p class=\"muted lp\">Detailed, client-approved references for this sector are shared during proposal discussions, subject to client confidentiality.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1000&q=80\" alt=\"Oil &amp; Gas BIM\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section><section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:structural-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-columns\"></i><span>Structural BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:mep-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-fan\"></i><span>MEP BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Planning a oil & gas project?</h2><p>Tell us about the scope and we will share relevant, approved references.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Process facilities and industrial plant modelling.",
+   "seo_title": "Oil & Gas BIM Projects | AEC7D",
+   "seo_desc": "AEC7D BIM experience in oil & gas projects: process facilities and industrial plant modelling, including piping, equipment and structural supports.",
+   "kicker": "Project experience",
+   "h1": "Oil & Gas <em>BIM projects</em>",
+   "lead": "Process facilities and industrial plant modelling.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Projects",
+     "projects"
+    ],
+    [
+     "Oil & Gas",
+     "oil-gas"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0,
+   "thumb_alt": "Oil & Gas BIM project"
+  },
+  {
+   "type": "aec_project",
+   "slug": "mechanical",
+   "title": "Mechanical",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Sector experience</span><h2>Mechanical <em>BIM</em></h2><p class=\"muted lp\">Plant rooms, piping and mechanical services coordination for buildings and industrial facilities.</p><p class=\"muted lp\">Detailed, client-approved references for this sector are shared during proposal discussions, subject to client confidentiality.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=80\" alt=\"Mechanical BIM\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section><section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:mep-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-fan\"></i><span>MEP BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-shop-drawings}}\" class=\"rel\" data-r><i class=\"ph ph-ruler\"></i><span>BIM Shop Drawings</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Planning a mechanical project?</h2><p>Tell us about the scope and we will share relevant, approved references.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Plant rooms, piping and mechanical services coordination.",
+   "seo_title": "Mechanical BIM Projects | AEC7D",
+   "seo_desc": "AEC7D BIM experience in mechanical projects: plant rooms, piping and mechanical services coordination for buildings and industrial facilities.",
+   "kicker": "Project experience",
+   "h1": "Mechanical <em>BIM projects</em>",
+   "lead": "Plant rooms, piping and mechanical services coordination.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Projects",
+     "projects"
+    ],
+    [
+     "Mechanical",
+     "mechanical"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 1,
+   "thumb_alt": "Mechanical BIM project"
+  },
+  {
+   "type": "aec_project",
+   "slug": "power-energy",
+   "title": "Power & Energy",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Sector experience</span><h2>Power & Energy <em>BIM</em></h2><p class=\"muted lp\">Energy facilities and electrical infrastructure, modelled and coordinated with civil and structural works.</p><p class=\"muted lp\">Detailed, client-approved references for this sector are shared during proposal discussions, subject to client confidentiality.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=80\" alt=\"Power &amp; Energy BIM\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section><section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:mep-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-fan\"></i><span>MEP BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:infrastructure-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-path\"></i><span>Infrastructure BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Planning a power & energy project?</h2><p>Tell us about the scope and we will share relevant, approved references.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Energy facilities and electrical infrastructure.",
+   "seo_title": "Power & Energy BIM Projects | AEC7D",
+   "seo_desc": "AEC7D BIM experience in power & energy projects: energy facilities and electrical infrastructure, modelled and coordinated with civil and structural works.",
+   "kicker": "Project experience",
+   "h1": "Power & Energy <em>BIM projects</em>",
+   "lead": "Energy facilities and electrical infrastructure.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Projects",
+     "projects"
+    ],
+    [
+     "Power & Energy",
+     "power-energy"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 2,
+   "thumb_alt": "Power & Energy BIM project"
+  },
+  {
+   "type": "aec_project",
+   "slug": "industrial",
+   "title": "Industrial",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Sector experience</span><h2>Industrial <em>BIM</em></h2><p class=\"muted lp\">Equipment layouts and industrial facility BIM for factories, plants and warehouses.</p><p class=\"muted lp\">Detailed, client-approved references for this sector are shared during proposal discussions, subject to client confidentiality.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80\" alt=\"Industrial BIM\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section><section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:structural-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-columns\"></i><span>Structural BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:mep-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-fan\"></i><span>MEP BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:scan-to-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-scan\"></i><span>Scan-to-BIM</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Planning a industrial project?</h2><p>Tell us about the scope and we will share relevant, approved references.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Equipment layouts and industrial facility BIM.",
+   "seo_title": "Industrial BIM Projects | AEC7D",
+   "seo_desc": "AEC7D BIM experience in industrial projects: equipment layouts and industrial facility BIM for factories, plants and warehouses.",
+   "kicker": "Project experience",
+   "h1": "Industrial <em>BIM projects</em>",
+   "lead": "Equipment layouts and industrial facility BIM.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Projects",
+     "projects"
+    ],
+    [
+     "Industrial",
+     "industrial"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 3,
+   "thumb_alt": "Industrial BIM project"
+  },
+  {
+   "type": "aec_project",
+   "slug": "renewable-energy",
+   "title": "Renewable Energy",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Sector experience</span><h2>Renewable Energy <em>BIM</em></h2><p class=\"muted lp\">Solar and renewable energy facility layouts and supporting infrastructure.</p><p class=\"muted lp\">Detailed, client-approved references for this sector are shared during proposal discussions, subject to client confidentiality.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80\" alt=\"Renewable Energy BIM\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section><section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:infrastructure-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-path\"></i><span>Infrastructure BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-coordination-services}}\" class=\"rel\" data-r><i class=\"ph ph-intersect-three\"></i><span>BIM Coordination</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:4d-5d-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-calendar-check\"></i><span>4D & 5D BIM</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Planning a renewable energy project?</h2><p>Tell us about the scope and we will share relevant, approved references.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Solar and renewable energy facility layouts.",
+   "seo_title": "Renewable Energy BIM Projects | AEC7D",
+   "seo_desc": "AEC7D BIM experience in renewable energy projects: solar and renewable energy facility layouts and supporting infrastructure.",
+   "kicker": "Project experience",
+   "h1": "Renewable Energy <em>BIM projects</em>",
+   "lead": "Solar and renewable energy facility layouts.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Projects",
+     "projects"
+    ],
+    [
+     "Renewable Energy",
+     "renewable-energy"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 4,
+   "thumb_alt": "Renewable Energy BIM project"
+  },
+  {
+   "type": "aec_project",
+   "slug": "fabrication",
+   "title": "Fabrication",
+   "content": "<section><div class=\"w split2\">\n<div data-r><span class=\"kicker mono\"><b></b> Sector experience</span><h2>Fabrication <em>BIM</em></h2><p class=\"muted lp\">Fabrication models and shop drawings that fabricators can build from.</p><p class=\"muted lp\">Detailed, client-approved references for this sector are shared during proposal discussions, subject to client confidentiality.</p></div>\n<figure class=\"pic\" data-r=\"rt\"><img src=\"https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=80\" alt=\"Fabrication BIM\" loading=\"lazy\" width=\"1000\" height=\"750\"></figure>\n</div></section><section class=\"lt\"><div class=\"w\"><div class=\"sh\" data-r><span class=\"kicker mono\"><b></b> Related services</span><h2>Often delivered <em>together</em></h2></div><div class=\"rels\"><a href=\"{{url:structural-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-columns\"></i><span>Structural BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:mep-bim-services}}\" class=\"rel\" data-r><i class=\"ph ph-fan\"></i><span>MEP BIM</span><i class=\"ph ph-arrow-up-right\"></i></a><a href=\"{{url:bim-shop-drawings}}\" class=\"rel\" data-r><i class=\"ph ph-ruler\"></i><span>BIM Shop Drawings</span><i class=\"ph ph-arrow-up-right\"></i></a></div></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Planning a fabrication project?</h2><p>Tell us about the scope and we will share relevant, approved references.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Fabrication models and shop drawings.",
+   "seo_title": "Fabrication BIM Projects | AEC7D",
+   "seo_desc": "AEC7D BIM experience in fabrication projects: fabrication models and shop drawings that fabricators can build from.",
+   "kicker": "Project experience",
+   "h1": "Fabrication <em>BIM projects</em>",
+   "lead": "Fabrication models and shop drawings.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Projects",
+     "projects"
+    ],
+    [
+     "Fabrication",
+     "fabrication"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 5,
+   "thumb_alt": "Fabrication BIM project"
+  },
+  {
+   "type": "post",
+   "slug": "onsite-vs-remote-bim-staffing",
+   "title": "Onsite vs remote BIM staffing: which suits your project?",
+   "content": "<section><div class=\"w prose post-body\"><p><b>Onsite BIM staff</b> work in your office or site. They are best when daily coordination with site teams, consultants and subcontractors is needed, for example during construction-stage MEP coordination.</p><p><b>Remote BIM staff</b> work in your systems from elsewhere. They suit modelling and drawing production with predictable inputs and are usually more cost-efficient.</p><p><b>A common mix</b> is an onsite BIM coordinator supported by a remote production team.</p></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Need help on your project?</h2><p>Talk to our Dubai team about BIM services, staffing or project delivery.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "When to use onsite BIM staff, remote BIM staff or a mix of both on UAE and GCC construction projects.",
+   "seo_title": "Onsite vs Remote BIM Staffing: Which Suits Your Project? | AEC7D",
+   "seo_desc": "When to use onsite BIM staff, remote BIM staff or a mix of both on UAE and GCC construction projects.",
+   "kicker": "Staffing",
+   "h1": "Onsite vs remote BIM staffing: which suits your project?",
+   "lead": "When to use onsite BIM staff, remote BIM staff or a mix of both on UAE and GCC construction projects.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Insights",
+     "insights"
+    ],
+    [
+     "Onsite vs remote BIM staffing: which suits your project?",
+     "onsite-vs-remote-bim-staffing"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 0,
+   "category": "BIM Guides",
+   "tag": "Staffing",
+   "thumb_alt": "Onsite vs remote BIM staffing: which suits your project?"
+  },
+  {
+   "type": "post",
+   "slug": "what-a-bim-execution-plan-should-contain",
+   "title": "What a BIM execution plan should contain",
+   "content": "<section><div class=\"w prose post-body\"><p>A BIM execution plan (BEP) defines how a project will produce and manage information. It typically covers roles and responsibilities, software and versions, model breakdown, naming conventions, LOD by stage, coordination and clash procedures, model exchange, the common data environment, and quality checks.</p><p>A clear BEP reduces rework because every party models to the same rules.</p></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Need help on your project?</h2><p>Talk to our Dubai team about BIM services, staffing or project delivery.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "The key sections of a BIM execution plan: roles, software, LOD, naming, coordination, CDE and quality checks.",
+   "seo_title": "What a BIM Execution Plan (BEP) Should Contain | AEC7D",
+   "seo_desc": "The key sections of a BIM execution plan: roles, software, LOD, naming, coordination, CDE and quality checks.",
+   "kicker": "BIM management",
+   "h1": "What a BIM execution plan should contain",
+   "lead": "The key sections of a BIM execution plan: roles, software, LOD, naming, coordination, CDE and quality checks.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Insights",
+     "insights"
+    ],
+    [
+     "What a BIM execution plan should contain",
+     "what-a-bim-execution-plan-should-contain"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 1,
+   "category": "BIM Guides",
+   "tag": "BIM management",
+   "thumb_alt": "What a BIM execution plan should contain"
+  },
+  {
+   "type": "post",
+   "slug": "lod-explained",
+   "title": "LOD explained: how much detail does a model need?",
+   "content": "<section><div class=\"w prose post-body\"><p>Level of development (LOD) describes how complete and reliable a model element is. LOD 100–200 suits concept and early design, LOD 300 suits coordinated design, LOD 350–400 suits coordination and fabrication, and LOD 500 describes verified as-built elements.</p><p>Specify LOD per element and project stage in the BEP rather than one number for the whole model.</p></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Need help on your project?</h2><p>Talk to our Dubai team about BIM services, staffing or project delivery.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Level of development (LOD) explained from LOD 100 to LOD 500, and how to specify LOD per element and stage.",
+   "seo_title": "LOD Explained: How Much Detail Does a BIM Model Need? | AEC7D",
+   "seo_desc": "Level of development (LOD) explained from LOD 100 to LOD 500, and how to specify LOD per element and stage.",
+   "kicker": "Modelling",
+   "h1": "LOD explained: how much detail does a model need?",
+   "lead": "Level of development (LOD) explained from LOD 100 to LOD 500, and how to specify LOD per element and stage.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Insights",
+     "insights"
+    ],
+    [
+     "LOD explained: how much detail does a model need?",
+     "lod-explained"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 2,
+   "category": "BIM Guides",
+   "tag": "Modelling",
+   "thumb_alt": "LOD explained: how much detail does a model need?"
+  },
+  {
+   "type": "post",
+   "slug": "bim-clash-detection-reduces-rework",
+   "title": "How BIM clash detection reduces site rework",
+   "content": "<section><div class=\"w prose post-body\"><p>Clash detection checks federated models for hard clashes (elements occupying the same space) and soft clashes (insufficient clearance for access or maintenance).</p><p>Value comes from resolution, not detection: clashes are grouped, prioritised, assigned and tracked to close-out in coordination meetings.</p></div></section><section class=\"cta-band\"><div class=\"w\"><div data-r><h2>Need help on your project?</h2><p>Talk to our Dubai team about BIM services, staffing or project delivery.</p></div><div class=\"ctas\" data-r><a href=\"{{url:contact}}\" class=\"btn btn-or\">Request BIM Proposal <i class=\"ph ph-arrow-right\"></i></a><a href=\"{{url:hire-bim-engineers-uae}}\" class=\"btn btn-ol\">Hire BIM Engineers</a></div></div></section>",
+   "excerpt": "Hard and soft clashes, and why clash resolution, not detection, is what reduces rework on site.",
+   "seo_title": "How BIM Clash Detection Reduces Site Rework | AEC7D",
+   "seo_desc": "Hard and soft clashes, and why clash resolution, not detection, is what reduces rework on site.",
+   "kicker": "Coordination",
+   "h1": "How BIM clash detection reduces site rework",
+   "lead": "Hard and soft clashes, and why clash resolution, not detection, is what reduces rework on site.",
+   "summary": "",
+   "hero_img": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80",
+   "hero_cta": "",
+   "crumbs": [
+    [
+     "Insights",
+     "insights"
+    ],
+    [
+     "How BIM clash detection reduces site rework",
+     "bim-clash-detection-reduces-rework"
+    ]
+   ],
+   "faq": [],
+   "service": "",
+   "area": [],
+   "parent": "",
+   "menu_order": 3,
+   "category": "BIM Guides",
+   "tag": "Coordination",
+   "thumb_alt": "How BIM clash detection reduces site rework"
+  }
+ ]
+}

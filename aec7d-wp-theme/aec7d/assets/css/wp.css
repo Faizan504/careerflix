@@ -1,0 +1,35 @@
+/* WordPress-specific additions to site.css */
+.skip{position:absolute;left:-9999px;top:0;z-index:999;background:#fc8902;color:#fff;padding:10px 16px}
+.skip:focus{left:10px}
+.entry{max-width:860px}
+.entry>*+*{margin-top:1em}
+.entry h2{margin-top:1.6em}.entry ul,.entry ol{padding-left:1.3em}
+.entry img{max-width:100%;height:auto;border-radius:10px}
+.entry a{color:#fc8902;text-decoration:underline}
+.article .meta{color:#4b5258;font-size:.85rem;margin-bottom:1.5em}
+.alignwide{max-width:1200px}.alignfull{max-width:none}.aligncenter{margin-inline:auto;display:block}
+.alignleft{float:left;margin:0 1.5em 1em 0}.alignright{float:right;margin:0 0 1em 1.5em}
+.wp-caption-text,figcaption{font-size:.85rem;color:#4b5258}
+.screen-reader-text{position:absolute!important;clip:rect(1px,1px,1px,1px);width:1px;height:1px;overflow:hidden}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.pcard{background:#fff;border:1px solid #e6e6e6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;color:inherit;text-decoration:none}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.pcard img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.pcard>div{padding:20px 22px 24px}
+.pcard .mono{font-size:.75rem;color:#fc8902;text-transform:uppercase;letter-spacing:.06em}
+.pcard h2,.pcard h3{font-size:1.2rem;margin:.4em 0}
+.pcard h2 a{color:inherit;text-decoration:none}
+.pcard .more{color:#fc8902;font-weight:600;display:inline-flex;gap:6px;align-items:center;margin-top:8px}
+.related{margin-top:60px}.related>h2{margin-bottom:20px}
+a.ind{color:inherit;text-decoration:none}
+.nav-links{display:flex;gap:8px;margin-top:30px;justify-content:center}
+.nav-links .page-numbers{padding:8px 14px;border:1px solid #ddd;border-radius:8px}
+.nav-links .current{background:#fc8902;color:#fff;border-color:#fc8902}
+.results li{margin:0 0 18px}
+.aec-note{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:10px;margin:0 0 16px;font-size:.95rem;line-height:1.5}
+.aec-note.ok{background:#eaf7ee;color:#14532d;border:1px solid #b7e1c3}
+.aec-note.bad{background:#fdecec;color:#7f1d1d;border:1px solid #f3b9b9}
+.aec-note i{font-size:1.3rem}.aec-note span{flex:1}
+.aec-note button{background:none;border:0;font-size:1.3rem;cursor:pointer;color:inherit;line-height:1}
+.aec-note.float{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;max-width:520px;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+body.admin-bar header{top:32px}
