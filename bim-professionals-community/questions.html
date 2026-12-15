@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIM Q&A | BIM Professionals Community</title>
 <meta name="description" content="Ask technical BIM questions and get voted, accepted answers from people who do the work.">
+<link rel="canonical" href="https://bimprofessionals.community/bim-qa/">
+<meta property="og:title" content="BIM Q&A | BIM Professionals Community">
+<meta property="og:description" content="Ask technical BIM questions and get voted, accepted answers from people who do the work.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#f8f9fc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +49,11 @@
 <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,8 +61,8 @@
 <header class="nav">
   <div class="container nav__in">
     <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
-    <nav class="nav__links" aria-label="Main"><a href="feed.html">Discover</a><a href="questions.html" aria-current="page">Q&amp;A</a><a href="groups.html">Groups</a><a href="events.html">Events</a><a href="jobs.html">Jobs</a><a href="learning.html">Learning</a><a href="tools.html">Tools</a>
-      <details class="more"><summary>More</summary><div class="dropdown"><a href="professionals.html">Professionals</a><a href="companies.html">Companies</a><a href="challenges.html">Challenges</a><a href="resources.html">Resource library</a><a href="resume-builder.html">Resume builder</a><a href="cv-score.html">Check resume score</a><a href="employers.html">For employers</a><a href="about.html">About us</a></div></details>
+    <nav class="nav__links" aria-label="Main"><a href="professionals.html">Professionals</a><a href="feed.html">Feed</a><a href="questions.html" aria-current="page">Q&amp;A</a><a href="jobs.html">Jobs</a><a href="tools.html">Free tools</a><a href="learning.html">Learning</a><a href="events.html">Events</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="challenges.html">Challenges</a><a href="groups.html">Groups</a><a href="resources.html">BIM resources</a><a href="companies.html">Companies</a><a href="assessments.html">Assessments</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="about.html">About us</a><a href="employers.html">For employers</a><a href="contact.html">Contact</a></div></details>
     </nav>
     <div class="nav__act">
       <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
@@ -61,14 +70,14 @@
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
-  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="feed.html">Discover</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="groups.html">Groups</a></li><li><a href="events.html">Events</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="learning.html">Learning</a></li><li><a href="tools.html">Tools</a></li><li><a href="professionals.html">Professionals</a></li><li><a href="companies.html">Companies</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="resources.html">Resource library</a></li><li><a href="resume-builder.html">Resume builder</a></li><li><a href="cv-score.html">Check resume score</a></li><li><a href="employers.html">For employers</a></li><li><a href="about.html">About us</a></li></ul></nav>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="professionals.html">Professionals</a></li><li><a href="feed.html">Feed</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="tools.html">Free tools</a></li><li><a href="learning.html">Learning</a></li><li><a href="events.html">Events</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="groups.html">Groups</a></li><li><a href="resources.html">BIM resources</a></li><li><a href="companies.html">Companies</a></li><li><a href="assessments.html">Assessments</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="about.html">About us</a></li><li><a href="employers.html">For employers</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 </header>
 <main id="main">
 <section class="page-head">
   <div class="container page-head__grid">
     <div class="page-head__text">
       <h1>BIM Q&amp;A</h1>
-      <p class="lead">Technical questions on Revit, Navisworks, Civil 3D, Dynamo, Tekla, ISO 19650 and IFC. The best answer is voted up and the asker marks the one that worked.</p>
+      <p class="lead">Technical questions on Revit, Navisworks, Civil 3D, Dynamo, Tekla, ISO 19650 and IFC. Add the software version, a screenshot or the code you tried. The best answer is voted up and the asker marks the one that worked.</p>
       <button class="btn" type="button" id="ask-btn">Ask a question</button>
     </div>
   </div>
@@ -111,6 +120,12 @@
       <div class="field"><label for="a-level">Difficulty</label><select class="input" id="a-level" name="level"></select></div>
     </div>
     <div class="field"><label for="a-body">Details</label><textarea class="input" id="a-body" name="body" minlength="30" required></textarea><span class="hint">Include the software version, the steps and any error message. Remove client names.</span></div>
+    <div class="form-grid">
+      <div class="field"><label for="a-sw">Software</label><input class="input" id="a-sw" name="sw" list="a-swl" placeholder="Revit"><datalist id="a-swl"><option>Revit</option><option>Navisworks</option><option>AutoCAD</option><option>Civil 3D</option><option>Dynamo</option><option>Tekla Structures</option><option>Archicad</option><option>Solibri</option><option>BIM Collaborate Pro</option><option>Bentley OpenRoads</option></datalist></div>
+      <div class="field"><label for="a-ver">Version</label><input class="input" id="a-ver" name="ver" placeholder="2025.2"></div>
+    </div>
+    <div class="field"><label for="a-code">Code, formula or error text (optional)</label><textarea class="input mono-area" id="a-code" name="code" rows="4" spellcheck="false" placeholder="Paste a Dynamo Python node, a formula or the exact error message"></textarea><span class="hint">Shown in a code block so the spacing stays exact.</span></div>
+    <div class="field"><label for="a-shot">Screenshot (optional)</label><input class="input" id="a-shot" name="shot" type="file" accept="image/png,image/jpeg,image/webp"><span class="hint">Resized in your browser to 1200 pixels wide. Crop out client names and title blocks first.</span><img id="a-prev" class="it-prev" alt="" hidden></div>
     <div class="field"><label for="a-tags">Tags</label><input class="input" id="a-tags" name="tags" placeholder="Revit, Worksharing"><span class="hint">Separate with commas. Up to five.</span></div>
     <p class="status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Post question</button><button class="btn btn--quiet" type="button" data-close>Cancel</button></div>
@@ -120,11 +135,11 @@
 </main>
 <footer class="foot">
   <div class="container">
-    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Learn. Connect. Collaborate. Grow.</p></div>
-    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Learn</h3><ul><li><a href="learning.html" data-k="courses paths">Learning hub</a></li><li><a href="learning.html#assessments" data-k="quiz test">Skill assessments</a></li><li><a href="resources.html" data-k="families scripts templates">Resource library</a></li><li><a href="tools.html" data-k="utilities">BIM tools</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li></ul></div><div><h3>Connect</h3><ul><li><a href="feed.html" data-k="posts community">Discover feed</a></li><li><a href="questions.html" data-k="questions answers">Q&amp;A</a></li><li><a href="groups.html" data-k="communities">Groups</a></li><li><a href="events.html" data-k="webinars workshops meetups">Events</a></li><li><a href="professionals.html" data-k="directory people">Professionals</a></li><li><a href="messages.html" data-k="inbox chat">Messages</a></li></ul></div><div><h3>Collaborate</h3><ul><li><a href="challenges.html" data-k="competition leaderboard">Challenges</a></li><li><a href="companies.html" data-k="employers firms">Companies</a></li><li><a href="tool-clash.html" data-k="navisworks">Clash report template</a></li><li><a href="tool-raci.html" data-k="raci">Responsibility matrix</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP checklist</a></li></ul></div><div><h3>Grow</h3><ul><li><a href="jobs.html" data-k="careers vacancies">Jobs</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv score ats">Check resume score</a></li><li><a href="dashboard.html" data-k="account">Your dashboard</a></li><li><a href="employers.html" data-k="hiring post a job">For employers</a></li></ul></div></nav>
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Connect. Learn. Build. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Identity</h3><ul><li><a href="profile.html?id=me" data-k="edit profile">Your BIM profile</a></li><li><a href="portfolio-builder.html" data-k="projects images">Portfolio builder</a></li><li><a href="professionals.html" data-k="directory people">Explore professionals</a></li><li><a href="profile-checker.html" data-k="completeness">Profile checker</a></li><li><a href="settings.html" data-k="visibility consent">Privacy settings</a></li></ul></div><div><h3>Community</h3><ul><li><a href="feed.html" data-k="posts polls">Community feed</a></li><li><a href="questions.html" data-k="questions answers">BIM Q&amp;A</a></li><li><a href="groups.html" data-k="regional software discipline">Groups</a></li><li><a href="events.html" data-k="webinars workshops">Events</a></li><li><a href="challenges.html" data-k="leaderboard">Challenges</a></li><li><a href="messages.html" data-k="inbox">Messages</a></li></ul></div><div><h3>Learning</h3><ul><li><a href="learning.html" data-k="courses paths tutorials">Learning hub</a></li><li><a href="assessments.html" data-k="tests results">Assessments</a></li><li><a href="resources.html" data-k="templates families">BIM resources</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li><li><a href="tool-standards.html" data-k="iso 19650 pas 1192">Standards comparison</a></li></ul></div><div><h3>Career</h3><ul><li><a href="jobs.html" data-k="vacancies">BIM jobs</a></li><li><a href="my-jobs.html" data-k="saved jobs">Applications and alerts</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv analyzer">Resume score</a></li><li><a href="salary-explorer.html" data-k="pay">Salary explorer</a></li><li><a href="employers.html" data-k="hiring">For employers</a></li></ul></div><div><h3>Tools</h3><ul><li><a href="tools.html" data-k="utilities">All free tools</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP template</a></li><li><a href="tool-coordination.html" data-k="clash meeting">Coordination checklist</a></li><li><a href="tool-shortcuts.html" data-k="keyboard">Revit shortcuts</a></li><li><a href="tool-quantity.html" data-k="concrete rebar">Quantity calculator</a></li></ul></div></nav>
     <div class="foot__legal">
       <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
-      <span><a href="about.html">About</a> &nbsp; <a href="trust.html#guidelines">Guidelines</a> &nbsp; <a href="trust.html#privacy">Privacy</a> &nbsp; <a href="trust.html#terms">Terms</a></span>
+      <span class="foot__links"><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="trust.html#guidelines">Community rules</a><a href="trust.html#privacy">Privacy</a><a href="trust.html#terms">Terms</a><a href="trust.html#deletion">Data deletion</a><a href="trust.html#copyright">Copyright</a><a href="sitemap.html">Site map</a><a href="scope.html">Scope coverage</a></span>
     </div>
     
   </div>
@@ -150,6 +165,18 @@
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
+<dialog class="modal" id="report-dialog" aria-labelledby="report-title">
+  <form class="modal__in" id="report-form" novalidate>
+    <div class="modal__head"><h2 id="report-title">Report to the moderators</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="small muted">You are reporting: <b id="report-what"></b></p>
+    <fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600">Why?</legend>
+      <label class="check"><input type="radio" name="reason" value="Spam or advertising"> Spam or advertising</label><label class="check"><input type="radio" name="reason" value="Harassment or abuse"> Harassment or abuse</label><label class="check"><input type="radio" name="reason" value="Misinformation or unsafe technical advice"> Misinformation or unsafe technical advice</label><label class="check"><input type="radio" name="reason" value="Unauthorised or confidential content"> Unauthorised or confidential content</label><label class="check"><input type="radio" name="reason" value="Fake job or employer"> Fake job or employer</label><label class="check"><input type="radio" name="reason" value="Something else"> Something else</label>
+    </fieldset>
+    <div class="field"><label for="report-detail">Anything the moderators should know (optional)</label><textarea class="input" id="report-detail" name="detail" maxlength="600"></textarea></div>
+    <div class="row"><button class="btn" type="submit">Send report</button><span class="small muted">Your name is not shown to the person you report.</span></div>
+  </form>
+</dialog>
+<script src="assets/js/pages.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 
@@ -211,7 +238,7 @@
     const pts = {};
     B.list('answers').forEach(a => { const p = pts[a.by] = pts[a.by] || { n: 0, acc: 0, pts: 0 }; const isAcc = a.accepted || acc[a.q] === a.id; p.n++; if (isAcc) p.acc++; p.pts += 10 + (isAcc ? 15 : 0) + Math.max(0, (a.votes || 0) + vote('a:' + a.id)); });
     const rows = Object.entries(pts).sort((a, b) => b[1].pts - a[1].pts);
-    B.$('#leaders').innerHTML = rows.length ? rows.map(([id, p], i) => { const pr = B.person(id); return '<tr><td class="num">' + (i + 1) + '</td><td><a class="row" style="text-decoration:none" href="profile.html?id=' + id + '">' + B.av(pr, 'sm') + B.esc(B.label(pr)) + '</a></td><td class="num">' + p.n + '</td><td class="num">' + p.acc + '</td><td class="num"><b>' + p.pts + '</b></td></tr>'; }).join('') : '<tr><td colspan="5">No answers yet, so nobody is on the board. The first accepted answer takes first place.</td></tr>';
+    B.$('#leaders').innerHTML = rows.length ? rows.map(([id, p], i) => { const pr = B.person(id); return '<tr><td class="num">' + (i + 1) + '</td><td><a class="row" style="text-decoration:none" href="member.html?u=' + id + '">' + B.av(pr, 'sm') + B.esc(B.label(pr)) + '</a></td><td class="num">' + p.n + '</td><td class="num">' + p.acc + '</td><td class="num"><b>' + p.pts + '</b></td></tr>'; }).join('') : '<tr><td colspan="5">No answers yet, so nobody is on the board. The first accepted answer takes first place.</td></tr>';
   }
   function setTab(t) {
     st.tab = t;
@@ -227,13 +254,22 @@
   B.$('#q-search').addEventListener('input', e => { st.q = e.target.value; render(); });
   B.$('#q-sort').addEventListener('change', e => { st.sort = e.target.value; render(); });
   const dlg = B.$('#ask-dialog'), f = B.$('#ask-form');
+  let shot = '';
+  f.shot.addEventListener('change', () => {
+    const file = f.shot.files[0]; shot = ''; B.$('#a-prev').hidden = true; if (!file) return;
+    const img = new Image(); img.onload = () => {
+      const k = Math.min(1, 1200 / img.width), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); shot = c.toDataURL('image/jpeg', 0.8); URL.revokeObjectURL(img.src);
+      const pv = B.$('#a-prev'); pv.src = shot; pv.alt = 'Preview of your screenshot'; pv.hidden = false;
+    }; img.src = URL.createObjectURL(file);
+  });
   function ask() { if (!B.requireUser('Join to ask the community. It is free.', ask)) return; dlg.showModal(); f.title.focus(); }
   B.$('#ask-btn').addEventListener('click', ask);
   B.$('#q-list').addEventListener('click', e => { if (e.target.closest('[data-ask]')) ask(); });
   f.addEventListener('submit', e => {
     e.preventDefault(); const s = B.$('.status', f);
     if (!B.validate(f)) { s.textContent = 'Add a title of at least 15 characters, a category and at least 30 characters of detail.'; s.className = 'status is-error'; return; }
-    const q = { id: B.uid('q'), title: f.title.value.trim(), cat: f.cat.value, level: f.level.value, body: f.body.value.trim(), tags: f.tags.value.split(',').map(t => t.trim()).filter(Boolean).slice(0, 5), by: 'me', ts: B.now(), votes: 0, views: 0 };
+    const q = { id: B.uid('q'), title: f.title.value.trim(), cat: f.cat.value, level: f.level.value, body: f.body.value.trim(), sw: f.sw.value.trim(), ver: f.ver.value.trim(), code: f.code.value.replace(/\s+$/, ''), shot: shot || '', tags: f.tags.value.split(',').map(t => t.trim()).filter(Boolean).slice(0, 5), by: 'me', ts: B.now(), votes: 0, views: 0 };
     if (!q.tags.length) q.tags = [q.cat];
     B.upd('my:questions', [], l => [q].concat(l));
     location.href = 'question.html?id=' + q.id;

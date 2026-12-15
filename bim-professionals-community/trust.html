@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guidelines, privacy and terms | BIM Professionals Community</title>
-<meta name="description" content="Community guidelines, privacy and terms for the BIM Professionals Community.">
+<title>Community rules, privacy and terms | BIM Professionals Community</title>
+<meta name="description" content="Community guidelines, privacy, data deletion, copyright, job posting rules, how recommendations work and data sharing with CareerFlix.">
+<link rel="canonical" href="https://bimprofessionals.community/trust/">
+<meta property="og:title" content="Community rules, privacy and terms | BIM Professionals Community">
+<meta property="og:description" content="Community guidelines, privacy, data deletion, copyright, job posting rules, how recommendations work and data sharing with CareerFlix.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#f8f9fc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +49,11 @@
 <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,8 +61,8 @@
 <header class="nav">
   <div class="container nav__in">
     <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
-    <nav class="nav__links" aria-label="Main"><a href="feed.html">Discover</a><a href="questions.html">Q&amp;A</a><a href="groups.html">Groups</a><a href="events.html">Events</a><a href="jobs.html">Jobs</a><a href="learning.html">Learning</a><a href="tools.html">Tools</a>
-      <details class="more"><summary>More</summary><div class="dropdown"><a href="professionals.html">Professionals</a><a href="companies.html">Companies</a><a href="challenges.html">Challenges</a><a href="resources.html">Resource library</a><a href="resume-builder.html">Resume builder</a><a href="cv-score.html">Check resume score</a><a href="employers.html">For employers</a><a href="about.html">About us</a></div></details>
+    <nav class="nav__links" aria-label="Main"><a href="professionals.html">Professionals</a><a href="feed.html">Feed</a><a href="questions.html">Q&amp;A</a><a href="jobs.html">Jobs</a><a href="tools.html">Free tools</a><a href="learning.html">Learning</a><a href="events.html">Events</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="challenges.html">Challenges</a><a href="groups.html">Groups</a><a href="resources.html">BIM resources</a><a href="companies.html">Companies</a><a href="assessments.html">Assessments</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="about.html">About us</a><a href="employers.html">For employers</a><a href="contact.html">Contact</a></div></details>
     </nav>
     <div class="nav__act">
       <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
@@ -61,7 +70,7 @@
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
-  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="feed.html">Discover</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="groups.html">Groups</a></li><li><a href="events.html">Events</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="learning.html">Learning</a></li><li><a href="tools.html">Tools</a></li><li><a href="professionals.html">Professionals</a></li><li><a href="companies.html">Companies</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="resources.html">Resource library</a></li><li><a href="resume-builder.html">Resume builder</a></li><li><a href="cv-score.html">Check resume score</a></li><li><a href="employers.html">For employers</a></li><li><a href="about.html">About us</a></li></ul></nav>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="professionals.html">Professionals</a></li><li><a href="feed.html">Feed</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="tools.html">Free tools</a></li><li><a href="learning.html">Learning</a></li><li><a href="events.html">Events</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="groups.html">Groups</a></li><li><a href="resources.html">BIM resources</a></li><li><a href="companies.html">Companies</a></li><li><a href="assessments.html">Assessments</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="about.html">About us</a></li><li><a href="employers.html">For employers</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 </header>
 <main id="main">
 <section class="page-head">
@@ -69,29 +78,46 @@
     <h1>Guidelines, privacy and terms</h1>
     <p class="lead" style="margin-top:var(--space-md)">How members treat each other, what happens to your information and the rules of using the platform.</p>
     <p class="note" style="margin-top:var(--space-lg)">Draft wording for client review. It is not legal advice and must be checked before launch.</p>
-    <nav aria-label="On this page" class="row" style="margin-top:var(--space-lg)"><a class="chip" href="#guidelines">Community guidelines</a><a class="chip" href="#privacy">Privacy</a><a class="chip" href="#terms">Terms</a></nav>
+    <nav aria-label="On this page" class="row" style="margin-top:var(--space-lg)"><a class="chip" href="#guidelines">Community guidelines</a><a class="chip" href="#moderation">Reporting and moderation</a><a class="chip" href="#privacy">Privacy</a><a class="chip" href="#recommendations">How recommendations work</a><a class="chip" href="#careerflix">CareerFlix</a><a class="chip" href="#deletion">Data deletion</a><a class="chip" href="#copyright">Copyright</a><a class="chip" href="#jobs">Job posting rules</a><a class="chip" href="#terms">Terms</a></nav>
   </div>
 </section>
 <article class="container container--narrow prose page-end">
   <h2 id="guidelines">Community guidelines</h2>
   <p>This is a professional community. Write the way you would speak to a colleague you respect.</p>
   <ul><li>Share knowledge freely, and credit the people and sources you learned from.</li><li>Never share client data, project names under NDA or models you do not have the right to share.</li><li>Ask clear questions: say what you tried, the software and version, and what happened.</li><li>No spam, paid visa or agency offers, or recruitment posts without a named company and city.</li><li>Disagree with the idea, not the person. Harassment of any kind gets you removed.</li><li>Report anything that looks wrong. Moderators review every report.</li></ul>
+  <h2 id="moderation">Reporting and moderation</h2>
+  <p>Every post, comment, question, answer, message, profile and job has a Report button. Reports go to a moderation queue with one of these reasons: spam or advertising, harassment or abuse, misinformation or unsafe technical advice, unauthorised or confidential content, a fake job or employer, or something else.</p>
+  <ul><li>Moderators can hide content, warn, restrict or suspend accounts. Every action is written to an audit log.</li><li>Moderators do not have open access to private conversations. If you report a conversation, only the reported messages are shared with them.</li><li>You can block any member. They are not told, cannot message you, and their posts disappear from your feed.</li></ul>
   <h2 id="privacy">Privacy</h2>
   <p>Your profile is private by default. You choose which sections are public, and your email, phone number and salary expectations are never shown on your public profile.</p>
   <ul><li>We use your profile to match you to roles and groups. You can switch off matching at any time.</li><li>Employers see your contact details only when you apply and choose to share them.</li><li>The CV score tool keeps the text of checked CVs and their scores so the team can review them; the uploaded file itself is not kept.</li><li>You can download or delete your data from your dashboard.</li></ul>
+  <h2 id="recommendations">How recommendations work</h2>
+  <p>Job matches, profile completeness, resume scores and suggested learning are calculated by published rules, not by a black box. Each one is labelled and shows its reasons.</p>
+  <ul><li><b>Job match:</b> skills 60 points, discipline 15, experience level 15, work model and location 10. The job page lists each factor, and if a skill is missing only because your profile does not list it, you can add it with one click.</li><li><b>Profile completeness:</b> nine sections with fixed weights, shown in the profile checker.</li><li><b>Resume score:</b> a 100-point rubric shown line by line.</li><li>If a future feature uses AI, it will be labelled as AI, explain its output and let you correct it.</li></ul>
+  <h2 id="careerflix">Data sharing with CareerFlix</h2>
+  <p>BIM Professionals Community is a community first. CareerFlix, our recruitment partner, can only see a member's information when the member chooses to share it.</p>
+  <ul><li>Sharing with CareerFlix is off by default. You switch it on in Settings and can switch it off at any time.</li><li>Your profile is never added to an employer or recruiter database automatically.</li><li>Applying for a job shares only what you choose for that application: a resume version, public portfolio items and, if you tick it, your contact details.</li></ul>
+  <h2 id="deletion">Data deletion</h2>
+  <p>You can download everything we hold about you and delete your account from Settings.</p>
+  <ul><li>Deletion removes your profile, portfolio, resumes, messages you sent and your application history. Posts and answers can be deleted with the account or kept without your name; you choose.</li><li>Deletion is completed within 30 days. Backups that still hold your data expire within a further 30 days.</li><li>You can also ask by email through the <a class="link" href="contact.html?topic=privacy">contact page</a>, choosing Privacy request.</li></ul>
+  <h2 id="copyright">Copyright</h2>
+  <p>Share only what you have the right to share. Project images, models and drawings usually belong to the client or employer.</p>
+  <ul><li>Portfolio items need a tick confirming you have permission, and you choose whether each item is public.</li><li>Resources and families carry the licence the uploader chose. Check it before use on a project.</li><li>If you own content posted here without permission, use the Report button with "Unauthorised or confidential content", or send a notice through the <a class="link" href="contact.html?topic=copyright">contact page</a>. We remove it while we review.</li></ul>
+  <h2 id="jobs">Job posting rules</h2>
+  <ul><li>Employers must have a verified company profile before roles go live.</li><li>Every role is reviewed for BIM relevance and must describe a real, open position.</li><li>Publishing a salary range is encouraged and shown on every listing that has one.</li><li>Members can report a listing as fake. Reported listings are reviewed and removed if they break these rules.</li></ul>
   <h2 id="terms">Terms</h2>
   <p>Membership is free for professionals. By joining you agree to follow the community guidelines and to share only content you have the right to share.</p>
-  <ul><li>Content you post stays yours. You give the community permission to show it on the platform.</li><li>Job listings link to the employer's own application page. The platform is not a party to any employment agreement.</li><li>Resources in the library are shared by members under the licence they choose. Check it before use on a project.</li><li>Accounts that break the guidelines can be suspended or removed.</li></ul>
+  <ul><li>Content you post stays yours. You give the community permission to show it on the platform.</li><li>The platform is not a party to any employment agreement between members and employers.</li><li>Resources in the library are shared by members under the licence they choose. Check it before use on a project.</li><li>Accounts that break the guidelines can be suspended or removed.</li></ul>
 </article>
 
 </main>
 <footer class="foot">
   <div class="container">
-    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Learn. Connect. Collaborate. Grow.</p></div>
-    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Learn</h3><ul><li><a href="learning.html" data-k="courses paths">Learning hub</a></li><li><a href="learning.html#assessments" data-k="quiz test">Skill assessments</a></li><li><a href="resources.html" data-k="families scripts templates">Resource library</a></li><li><a href="tools.html" data-k="utilities">BIM tools</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li></ul></div><div><h3>Connect</h3><ul><li><a href="feed.html" data-k="posts community">Discover feed</a></li><li><a href="questions.html" data-k="questions answers">Q&amp;A</a></li><li><a href="groups.html" data-k="communities">Groups</a></li><li><a href="events.html" data-k="webinars workshops meetups">Events</a></li><li><a href="professionals.html" data-k="directory people">Professionals</a></li><li><a href="messages.html" data-k="inbox chat">Messages</a></li></ul></div><div><h3>Collaborate</h3><ul><li><a href="challenges.html" data-k="competition leaderboard">Challenges</a></li><li><a href="companies.html" data-k="employers firms">Companies</a></li><li><a href="tool-clash.html" data-k="navisworks">Clash report template</a></li><li><a href="tool-raci.html" data-k="raci">Responsibility matrix</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP checklist</a></li></ul></div><div><h3>Grow</h3><ul><li><a href="jobs.html" data-k="careers vacancies">Jobs</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv score ats">Check resume score</a></li><li><a href="dashboard.html" data-k="account">Your dashboard</a></li><li><a href="employers.html" data-k="hiring post a job">For employers</a></li></ul></div></nav>
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Connect. Learn. Build. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Identity</h3><ul><li><a href="profile.html?id=me" data-k="edit profile">Your BIM profile</a></li><li><a href="portfolio-builder.html" data-k="projects images">Portfolio builder</a></li><li><a href="professionals.html" data-k="directory people">Explore professionals</a></li><li><a href="profile-checker.html" data-k="completeness">Profile checker</a></li><li><a href="settings.html" data-k="visibility consent">Privacy settings</a></li></ul></div><div><h3>Community</h3><ul><li><a href="feed.html" data-k="posts polls">Community feed</a></li><li><a href="questions.html" data-k="questions answers">BIM Q&amp;A</a></li><li><a href="groups.html" data-k="regional software discipline">Groups</a></li><li><a href="events.html" data-k="webinars workshops">Events</a></li><li><a href="challenges.html" data-k="leaderboard">Challenges</a></li><li><a href="messages.html" data-k="inbox">Messages</a></li></ul></div><div><h3>Learning</h3><ul><li><a href="learning.html" data-k="courses paths tutorials">Learning hub</a></li><li><a href="assessments.html" data-k="tests results">Assessments</a></li><li><a href="resources.html" data-k="templates families">BIM resources</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li><li><a href="tool-standards.html" data-k="iso 19650 pas 1192">Standards comparison</a></li></ul></div><div><h3>Career</h3><ul><li><a href="jobs.html" data-k="vacancies">BIM jobs</a></li><li><a href="my-jobs.html" data-k="saved jobs">Applications and alerts</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv analyzer">Resume score</a></li><li><a href="salary-explorer.html" data-k="pay">Salary explorer</a></li><li><a href="employers.html" data-k="hiring">For employers</a></li></ul></div><div><h3>Tools</h3><ul><li><a href="tools.html" data-k="utilities">All free tools</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP template</a></li><li><a href="tool-coordination.html" data-k="clash meeting">Coordination checklist</a></li><li><a href="tool-shortcuts.html" data-k="keyboard">Revit shortcuts</a></li><li><a href="tool-quantity.html" data-k="concrete rebar">Quantity calculator</a></li></ul></div></nav>
     <div class="foot__legal">
       <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
-      <span><a href="about.html">About</a> &nbsp; <a href="trust.html#guidelines">Guidelines</a> &nbsp; <a href="trust.html#privacy">Privacy</a> &nbsp; <a href="trust.html#terms">Terms</a></span>
+      <span class="foot__links"><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="trust.html#guidelines">Community rules</a><a href="trust.html#privacy">Privacy</a><a href="trust.html#terms">Terms</a><a href="trust.html#deletion">Data deletion</a><a href="trust.html#copyright">Copyright</a><a href="sitemap.html">Site map</a><a href="scope.html">Scope coverage</a></span>
     </div>
     
   </div>
@@ -117,6 +143,18 @@
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
+<dialog class="modal" id="report-dialog" aria-labelledby="report-title">
+  <form class="modal__in" id="report-form" novalidate>
+    <div class="modal__head"><h2 id="report-title">Report to the moderators</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="small muted">You are reporting: <b id="report-what"></b></p>
+    <fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600">Why?</legend>
+      <label class="check"><input type="radio" name="reason" value="Spam or advertising"> Spam or advertising</label><label class="check"><input type="radio" name="reason" value="Harassment or abuse"> Harassment or abuse</label><label class="check"><input type="radio" name="reason" value="Misinformation or unsafe technical advice"> Misinformation or unsafe technical advice</label><label class="check"><input type="radio" name="reason" value="Unauthorised or confidential content"> Unauthorised or confidential content</label><label class="check"><input type="radio" name="reason" value="Fake job or employer"> Fake job or employer</label><label class="check"><input type="radio" name="reason" value="Something else"> Something else</label>
+    </fieldset>
+    <div class="field"><label for="report-detail">Anything the moderators should know (optional)</label><textarea class="input" id="report-detail" name="detail" maxlength="600"></textarea></div>
+    <div class="row"><button class="btn" type="submit">Send report</button><span class="small muted">Your name is not shown to the person you report.</span></div>
+  </form>
+</dialog>
+<script src="assets/js/pages.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 

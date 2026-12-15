@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Question | BIM Q&A | BIM Professionals Community</title>
 <meta name="description" content="A BIM question with voted and accepted answers from the community.">
+<link rel="canonical" href="https://bimprofessionals.community/question/">
+<meta property="og:title" content="Question | BIM Q&A | BIM Professionals Community">
+<meta property="og:description" content="A BIM question with voted and accepted answers from the community.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#f8f9fc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +49,11 @@
 <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,8 +61,8 @@
 <header class="nav">
   <div class="container nav__in">
     <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
-    <nav class="nav__links" aria-label="Main"><a href="feed.html">Discover</a><a href="questions.html" aria-current="page">Q&amp;A</a><a href="groups.html">Groups</a><a href="events.html">Events</a><a href="jobs.html">Jobs</a><a href="learning.html">Learning</a><a href="tools.html">Tools</a>
-      <details class="more"><summary>More</summary><div class="dropdown"><a href="professionals.html">Professionals</a><a href="companies.html">Companies</a><a href="challenges.html">Challenges</a><a href="resources.html">Resource library</a><a href="resume-builder.html">Resume builder</a><a href="cv-score.html">Check resume score</a><a href="employers.html">For employers</a><a href="about.html">About us</a></div></details>
+    <nav class="nav__links" aria-label="Main"><a href="professionals.html">Professionals</a><a href="feed.html">Feed</a><a href="questions.html" aria-current="page">Q&amp;A</a><a href="jobs.html">Jobs</a><a href="tools.html">Free tools</a><a href="learning.html">Learning</a><a href="events.html">Events</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="challenges.html">Challenges</a><a href="groups.html">Groups</a><a href="resources.html">BIM resources</a><a href="companies.html">Companies</a><a href="assessments.html">Assessments</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="about.html">About us</a><a href="employers.html">For employers</a><a href="contact.html">Contact</a></div></details>
     </nav>
     <div class="nav__act">
       <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
@@ -61,7 +70,7 @@
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
-  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="feed.html">Discover</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="groups.html">Groups</a></li><li><a href="events.html">Events</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="learning.html">Learning</a></li><li><a href="tools.html">Tools</a></li><li><a href="professionals.html">Professionals</a></li><li><a href="companies.html">Companies</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="resources.html">Resource library</a></li><li><a href="resume-builder.html">Resume builder</a></li><li><a href="cv-score.html">Check resume score</a></li><li><a href="employers.html">For employers</a></li><li><a href="about.html">About us</a></li></ul></nav>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="professionals.html">Professionals</a></li><li><a href="feed.html">Feed</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="tools.html">Free tools</a></li><li><a href="learning.html">Learning</a></li><li><a href="events.html">Events</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="groups.html">Groups</a></li><li><a href="resources.html">BIM resources</a></li><li><a href="companies.html">Companies</a></li><li><a href="assessments.html">Assessments</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="about.html">About us</a></li><li><a href="employers.html">For employers</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 </header>
 <main id="main">
 <div class="container container--narrow page-end" id="qv">
@@ -72,6 +81,7 @@
   <form class="composer" id="answer-form" style="margin-top:var(--space-xl)" novalidate>
     <h3>Your answer</h3>
     <div class="field"><label class="visually-hidden" for="ans-body">Your answer</label><textarea class="input" id="ans-body" name="body" minlength="20" placeholder="Explain the steps that worked for you. Name menus and settings exactly." required></textarea></div>
+    <details><summary class="small">Add code or a formula</summary><div class="field" style="margin-top:var(--space-sm)"><label class="visually-hidden" for="ans-code">Code or formula</label><textarea class="input mono-area" id="ans-code" name="code" rows="4" spellcheck="false"></textarea></div></details>
     <p class="status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Post answer</button><span class="small muted">Answers earn 10 points, plus 15 if accepted.</span></div>
   </form>
@@ -81,11 +91,11 @@
 </main>
 <footer class="foot">
   <div class="container">
-    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Learn. Connect. Collaborate. Grow.</p></div>
-    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Learn</h3><ul><li><a href="learning.html" data-k="courses paths">Learning hub</a></li><li><a href="learning.html#assessments" data-k="quiz test">Skill assessments</a></li><li><a href="resources.html" data-k="families scripts templates">Resource library</a></li><li><a href="tools.html" data-k="utilities">BIM tools</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li></ul></div><div><h3>Connect</h3><ul><li><a href="feed.html" data-k="posts community">Discover feed</a></li><li><a href="questions.html" data-k="questions answers">Q&amp;A</a></li><li><a href="groups.html" data-k="communities">Groups</a></li><li><a href="events.html" data-k="webinars workshops meetups">Events</a></li><li><a href="professionals.html" data-k="directory people">Professionals</a></li><li><a href="messages.html" data-k="inbox chat">Messages</a></li></ul></div><div><h3>Collaborate</h3><ul><li><a href="challenges.html" data-k="competition leaderboard">Challenges</a></li><li><a href="companies.html" data-k="employers firms">Companies</a></li><li><a href="tool-clash.html" data-k="navisworks">Clash report template</a></li><li><a href="tool-raci.html" data-k="raci">Responsibility matrix</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP checklist</a></li></ul></div><div><h3>Grow</h3><ul><li><a href="jobs.html" data-k="careers vacancies">Jobs</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv score ats">Check resume score</a></li><li><a href="dashboard.html" data-k="account">Your dashboard</a></li><li><a href="employers.html" data-k="hiring post a job">For employers</a></li></ul></div></nav>
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Connect. Learn. Build. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Identity</h3><ul><li><a href="profile.html?id=me" data-k="edit profile">Your BIM profile</a></li><li><a href="portfolio-builder.html" data-k="projects images">Portfolio builder</a></li><li><a href="professionals.html" data-k="directory people">Explore professionals</a></li><li><a href="profile-checker.html" data-k="completeness">Profile checker</a></li><li><a href="settings.html" data-k="visibility consent">Privacy settings</a></li></ul></div><div><h3>Community</h3><ul><li><a href="feed.html" data-k="posts polls">Community feed</a></li><li><a href="questions.html" data-k="questions answers">BIM Q&amp;A</a></li><li><a href="groups.html" data-k="regional software discipline">Groups</a></li><li><a href="events.html" data-k="webinars workshops">Events</a></li><li><a href="challenges.html" data-k="leaderboard">Challenges</a></li><li><a href="messages.html" data-k="inbox">Messages</a></li></ul></div><div><h3>Learning</h3><ul><li><a href="learning.html" data-k="courses paths tutorials">Learning hub</a></li><li><a href="assessments.html" data-k="tests results">Assessments</a></li><li><a href="resources.html" data-k="templates families">BIM resources</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li><li><a href="tool-standards.html" data-k="iso 19650 pas 1192">Standards comparison</a></li></ul></div><div><h3>Career</h3><ul><li><a href="jobs.html" data-k="vacancies">BIM jobs</a></li><li><a href="my-jobs.html" data-k="saved jobs">Applications and alerts</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv analyzer">Resume score</a></li><li><a href="salary-explorer.html" data-k="pay">Salary explorer</a></li><li><a href="employers.html" data-k="hiring">For employers</a></li></ul></div><div><h3>Tools</h3><ul><li><a href="tools.html" data-k="utilities">All free tools</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP template</a></li><li><a href="tool-coordination.html" data-k="clash meeting">Coordination checklist</a></li><li><a href="tool-shortcuts.html" data-k="keyboard">Revit shortcuts</a></li><li><a href="tool-quantity.html" data-k="concrete rebar">Quantity calculator</a></li></ul></div></nav>
     <div class="foot__legal">
       <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
-      <span><a href="about.html">About</a> &nbsp; <a href="trust.html#guidelines">Guidelines</a> &nbsp; <a href="trust.html#privacy">Privacy</a> &nbsp; <a href="trust.html#terms">Terms</a></span>
+      <span class="foot__links"><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="trust.html#guidelines">Community rules</a><a href="trust.html#privacy">Privacy</a><a href="trust.html#terms">Terms</a><a href="trust.html#deletion">Data deletion</a><a href="trust.html#copyright">Copyright</a><a href="sitemap.html">Site map</a><a href="scope.html">Scope coverage</a></span>
     </div>
     
   </div>
@@ -111,6 +121,18 @@
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
+<dialog class="modal" id="report-dialog" aria-labelledby="report-title">
+  <form class="modal__in" id="report-form" novalidate>
+    <div class="modal__head"><h2 id="report-title">Report to the moderators</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="small muted">You are reporting: <b id="report-what"></b></p>
+    <fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600">Why?</legend>
+      <label class="check"><input type="radio" name="reason" value="Spam or advertising"> Spam or advertising</label><label class="check"><input type="radio" name="reason" value="Harassment or abuse"> Harassment or abuse</label><label class="check"><input type="radio" name="reason" value="Misinformation or unsafe technical advice"> Misinformation or unsafe technical advice</label><label class="check"><input type="radio" name="reason" value="Unauthorised or confidential content"> Unauthorised or confidential content</label><label class="check"><input type="radio" name="reason" value="Fake job or employer"> Fake job or employer</label><label class="check"><input type="radio" name="reason" value="Something else"> Something else</label>
+    </fieldset>
+    <div class="field"><label for="report-detail">Anything the moderators should know (optional)</label><textarea class="input" id="report-detail" name="detail" maxlength="600"></textarea></div>
+    <div class="row"><button class="btn" type="submit">Send report</button><span class="small muted">Your name is not shown to the person you report.</span></div>
+  </form>
+</dialog>
+<script src="assets/js/pages.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 
@@ -132,17 +154,20 @@
     const saved = B.get('bookmarks', []).some(b => b.id === Q.id);
     B.$('#question').innerHTML = '<article class="answer" style="border-bottom:0">' + voteBox('q:' + Q.id, Q.votes || 0, 'question') +
       '<div class="stack-md"><h1 style="font-size:clamp(1.7rem,1.2rem + 1.6vw,2.5rem);max-width:none">' + B.esc(Q.title) + '</h1>' +
-      '<div class="row"><span class="tag">' + B.esc(Q.cat) + '</span><span class="tag">' + B.esc(Q.level) + '</span>' + (Q.tags || []).filter(t => t !== Q.cat).map(t => '<span class="tag">' + B.esc(t) + '</span>').join('') + '</div>' +
+      '<div class="row"><span class="tag">' + B.esc(Q.cat) + '</span><span class="tag">' + B.esc(Q.level) + '</span>' + (Q.sw ? '<span class="tag tag--kind">' + B.esc(Q.sw + (Q.ver ? ' ' + Q.ver : '')) + '</span>' : '') + (Q.tags || []).filter(t => t !== Q.cat).map(t => '<span class="tag">' + B.esc(t) + '</span>').join('') + '</div>' +
       '<p class="post__body" style="font-size:var(--text-lead)">' + B.esc(Q.body) + '</p>' +
+      (Q.code ? '<pre class="codeblock"><code>' + B.esc(Q.code) + '</code></pre>' : '') +
+      (Q.shot ? '<figure class="qshot"><img src="' + Q.shot + '" alt="Screenshot attached to the question"><figcaption class="small muted">Screenshot from the asker</figcaption></figure>' : '') +
       '<div class="row row--between">' + B.byline(Q.by, 'Asked ' + B.timeAgo(B.tsOf(Q)) + ', ' + ((Q.views || 0) + (B.get('views', {})[Q.id] || 0)) + ' views') +
-      '<button class="btn btn--quiet btn--sm" type="button" id="save-q" aria-pressed="' + saved + '">' + B.icon('bookmark') + (saved ? 'Saved' : 'Save') + '</button></div></div></article>';
+      '<div class="row"><button class="btn btn--quiet btn--sm" type="button" id="save-q" aria-pressed="' + saved + '">' + B.icon('bookmark') + (saved ? 'Saved' : 'Save') + '</button>' + (Q.by !== 'me' ? '<button class="btn btn--ghost btn--sm" type="button" data-report="' + Q.id + '" data-by="' + Q.by + '">' + B.icon('flag') + 'Report</button>' : '') + '</div></div></div></article>';
     const acc = B.get('accepted', {});
     const isAcc = a => acc[Q.id] ? acc[Q.id] === a.id : !!a.accepted;
     const as = B.list('answers').filter(a => a.q === Q.id).sort((a, b) => (isAcc(b) - isAcc(a)) || ((b.votes || 0) + vote('a:' + b.id)) - ((a.votes || 0) + vote('a:' + a.id)));
     B.$('#ans-h').textContent = as.length ? B.plural(as.length, 'answer') : 'No answers yet';
     B.$('#answers').innerHTML = as.length ? as.map(a => '<article class="answer' + (isAcc(a) ? ' is-accepted' : '') + '" id="' + a.id + '">' + voteBox('a:' + a.id, a.votes || 0, 'answer') +
-      '<div class="stack-md">' + (isAcc(a) ? '<span class="badge badge--ok" style="justify-self:start">' + B.icon('check') + 'Accepted answer</span>' : '') +
-      '<p class="post__body">' + B.esc(a.body) + '</p><div class="row row--between">' + B.byline(a.by, 'Answered ' + B.timeAgo(B.tsOf(a))) +
+      '<div class="stack-md">' + (isAcc(a) ? '<span class="badge badge--ok" style="justify-self:start">' + B.icon('check') + 'Accepted answer</span>' : '') + (B.get('admin:disputed', []).includes(a.id) ? '<p class="note small">Moderator note: a technical claim in this answer is being checked. Test it on a copy of your model first.</p>' : '') +
+      '<p class="post__body">' + B.esc(a.body) + '</p>' + (a.code ? '<pre class="codeblock"><code>' + B.esc(a.code) + '</code></pre>' : '') + '<div class="row row--between">' + B.byline(a.by, 'Answered ' + B.timeAgo(B.tsOf(a))) +
+      (a.by !== 'me' ? '<button class="btn btn--ghost btn--xs" type="button" data-report="' + a.id + '" data-by="' + a.by + '" data-kind="Answer">Report</button>' : '') +
       (Q.by === 'me' ? '<button class="btn btn--sm ' + (isAcc(a) ? '' : 'btn--quiet') + '" type="button" data-accept="' + a.id + '">' + (isAcc(a) ? 'Accepted' : 'Accept this answer') + '</button>' : '') + '</div></div></article>').join('') :
       '<div class="empty"><h3>Be the first to answer</h3><p>A clear first answer gets read by everyone who finds this question later.</p></div>';
     const rel = B.list('questions').filter(x => x.id !== Q.id && (x.cat === Q.cat || (x.tags || []).some(t => (Q.tags || []).includes(t)))).slice(0, 5);
@@ -153,18 +178,20 @@
     if (v) { if (!B.requireUser('Join to vote on questions and answers.')) return; const k = v.dataset.vote, d = Number(v.dataset.dir); B.upd('votes', {}, m => { m[k] = m[k] === d ? 0 : d; return m; }); }
     const a = e.target.closest('[data-accept]');
     if (a) B.upd('accepted', {}, m => { m[id] = a.dataset.accept; return m; });
-    if (e.target.closest('#save-q')) { if (!B.requireUser('Join to save questions to your dashboard.')) return; B.upd('bookmarks', [], l => l.some(b => b.id === id) ? l.filter(b => b.id !== id) : l.concat({ type: 'question', id, title: q().title, href: 'question.html?id=' + id })); }
+    if (e.target.closest('#save-q')) { if (!B.requireUser('Join to save questions.')) return; B.toast(B.toggleSave({ id, kind: 'Question', title: q().title, href: 'question.html?id=' + id }) ? 'Saved to your bookmarks.' : 'Removed from bookmarks.'); }
+    const r = e.target.closest('[data-report]');
+    if (r) B.report({ id: r.dataset.report, kind: r.dataset.kind || 'Question', title: r.dataset.kind ? 'An answer on: ' + q().title : q().title, href: 'question.html?id=' + id + (r.dataset.kind ? '#' + r.dataset.report : ''), by: r.dataset.by });
   });
   const f = B.$('#answer-form');
   f.addEventListener('submit', e => {
     e.preventDefault(); const s = B.$('.status', f);
     if (!B.validate(f)) { s.textContent = 'Write at least 20 characters.'; s.className = 'status is-error'; return; }
     if (!B.requireUser('Join to answer. Your answer is kept with your profile.', () => f.requestSubmit())) return;
-    B.upd('my:answers', [], l => l.concat({ id: B.uid('a'), q: id, by: 'me', ts: B.now(), votes: 0, body: f.body.value.trim() }));
+    B.upd('my:answers', [], l => l.concat({ id: B.uid('a'), q: id, by: 'me', ts: B.now(), votes: 0, body: f.body.value.trim(), code: f.code.value.replace(/\s+$/, '') }));
     f.reset(); s.textContent = 'Answer posted.'; s.className = 'status is-ok';
   });
   render();
-  B.on(k => { if (/answers|votes|accepted|bookmarks|questions|examples|user/.test(k)) render(); });
+  B.on(k => { if (/answers|votes|accepted|bookmarks|questions|examples|user|admin:/.test(k)) render(); });
 })();
 </script>
 </body>

@@ -1,0 +1,15 @@
+User-agent: *
+Disallow: /dashboard/
+Disallow: /messages/
+Disallow: /settings/
+Disallow: /admin/
+Disallow: /workspace/
+Disallow: /profile/
+Disallow: /my-jobs/
+Disallow: /saved/
+Disallow: /notifications/
+Disallow: /join/
+Disallow: /scope/
+Disallow: /member/
+Disallow: /*?q=
+Sitemap: https://bimprofessionals.community/sitemap.xml

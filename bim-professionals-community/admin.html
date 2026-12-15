@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin portal | BIM Professionals Community</title>
+<meta name="description" content="Members, moderation, Q&A, groups, jobs, learning, assessments, tools, announcements, analytics, audit log and privacy requests.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Admin portal | BIM Professionals Community">
+<meta property="og:description" content="Members, moderation, Q&A, groups, jobs, learning, assessments, tools, announcements, analytics, audit log and privacy requests.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f8f9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.7-6-11a6 6 0 0 1 12 0c0 5.3-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.6M17.5 14.5A5 5 0 0 1 21 19"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
+    <nav class="nav__links" aria-label="Main"><a href="professionals.html">Professionals</a><a href="feed.html">Feed</a><a href="questions.html">Q&amp;A</a><a href="jobs.html">Jobs</a><a href="tools.html">Free tools</a><a href="learning.html">Learning</a><a href="events.html">Events</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="challenges.html">Challenges</a><a href="groups.html">Groups</a><a href="resources.html">BIM resources</a><a href="companies.html">Companies</a><a href="assessments.html">Assessments</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="about.html">About us</a><a href="employers.html">For employers</a><a href="contact.html">Contact</a></div></details>
+    </nav>
+    <div class="nav__act">
+      <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <div class="nav__act" id="account"><a class="signin" href="join.html#signin">Sign in</a><a class="btn btn--sm btn--join" href="join.html">Join free</a></div>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="professionals.html">Professionals</a></li><li><a href="feed.html">Feed</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="tools.html">Free tools</a></li><li><a href="learning.html">Learning</a></li><li><a href="events.html">Events</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="groups.html">Groups</a></li><li><a href="resources.html">BIM resources</a></li><li><a href="companies.html">Companies</a></li><li><a href="assessments.html">Assessments</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="about.html">About us</a></li><li><a href="employers.html">For employers</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="container stack-sm">
+    <h1>Admin portal</h1>
+    <p class="note">Preview of the admin and moderator role. On the live platform only staff with the admin or moderator role can open this page, and each action is limited by role. Here it works on the examples and on what you create in this browser, so you can try both sides.</p>
+  </div>
+</section>
+<section class="container layout page-end">
+  <aside class="aside" aria-label="Admin sections"><div class="filter-list" id="anav"></div></aside>
+  <div id="apanel" class="stack-lg"></div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="container">
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Connect. Learn. Build. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Identity</h3><ul><li><a href="profile.html?id=me" data-k="edit profile">Your BIM profile</a></li><li><a href="portfolio-builder.html" data-k="projects images">Portfolio builder</a></li><li><a href="professionals.html" data-k="directory people">Explore professionals</a></li><li><a href="profile-checker.html" data-k="completeness">Profile checker</a></li><li><a href="settings.html" data-k="visibility consent">Privacy settings</a></li></ul></div><div><h3>Community</h3><ul><li><a href="feed.html" data-k="posts polls">Community feed</a></li><li><a href="questions.html" data-k="questions answers">BIM Q&amp;A</a></li><li><a href="groups.html" data-k="regional software discipline">Groups</a></li><li><a href="events.html" data-k="webinars workshops">Events</a></li><li><a href="challenges.html" data-k="leaderboard">Challenges</a></li><li><a href="messages.html" data-k="inbox">Messages</a></li></ul></div><div><h3>Learning</h3><ul><li><a href="learning.html" data-k="courses paths tutorials">Learning hub</a></li><li><a href="assessments.html" data-k="tests results">Assessments</a></li><li><a href="resources.html" data-k="templates families">BIM resources</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li><li><a href="tool-standards.html" data-k="iso 19650 pas 1192">Standards comparison</a></li></ul></div><div><h3>Career</h3><ul><li><a href="jobs.html" data-k="vacancies">BIM jobs</a></li><li><a href="my-jobs.html" data-k="saved jobs">Applications and alerts</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv analyzer">Resume score</a></li><li><a href="salary-explorer.html" data-k="pay">Salary explorer</a></li><li><a href="employers.html" data-k="hiring">For employers</a></li></ul></div><div><h3>Tools</h3><ul><li><a href="tools.html" data-k="utilities">All free tools</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP template</a></li><li><a href="tool-coordination.html" data-k="clash meeting">Coordination checklist</a></li><li><a href="tool-shortcuts.html" data-k="keyboard">Revit shortcuts</a></li><li><a href="tool-quantity.html" data-k="concrete rebar">Quantity calculator</a></li></ul></div></nav>
+    <div class="foot__legal">
+      <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
+      <span class="foot__links"><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="trust.html#guidelines">Community rules</a><a href="trust.html#privacy">Privacy</a><a href="trust.html#terms">Terms</a><a href="trust.html#deletion">Data deletion</a><a href="trust.html#copyright">Copyright</a><a href="sitemap.html">Site map</a><a href="scope.html">Scope coverage</a></span>
+    </div>
+    
+  </div>
+</footer>
+<div class="preview-pill" id="preview-pill"><span>Showing example content for design review</span><button type="button">Hide examples</button></div>
+<dialog class="modal gsearch" id="search-dialog" aria-label="Search">
+  <div class="modal__in">
+    <div class="gsearch__box"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="gsearch-input" type="search" placeholder="Search questions, people, jobs, tools, terms" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div>
+    <div class="gresults" id="gsearch-results" role="listbox" aria-label="Results"></div>
+  </div>
+</dialog>
+<dialog class="modal" id="join-dialog" aria-labelledby="join-title">
+  <form class="modal__in" id="join-quick" novalidate>
+    <div class="modal__head"><h2 id="join-title">Join the community</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="muted" id="join-why">Join to take part. It is free for professionals.</p>
+    <div class="form-grid">
+      <div class="field full"><label for="jq-name">Full name</label><input class="input" id="jq-name" name="name" autocomplete="name" required></div>
+      <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
+      <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+    </div>
+    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
+  </form>
+</dialog>
+<dialog class="modal" id="report-dialog" aria-labelledby="report-title">
+  <form class="modal__in" id="report-form" novalidate>
+    <div class="modal__head"><h2 id="report-title">Report to the moderators</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="small muted">You are reporting: <b id="report-what"></b></p>
+    <fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600">Why?</legend>
+      <label class="check"><input type="radio" name="reason" value="Spam or advertising"> Spam or advertising</label><label class="check"><input type="radio" name="reason" value="Harassment or abuse"> Harassment or abuse</label><label class="check"><input type="radio" name="reason" value="Misinformation or unsafe technical advice"> Misinformation or unsafe technical advice</label><label class="check"><input type="radio" name="reason" value="Unauthorised or confidential content"> Unauthorised or confidential content</label><label class="check"><input type="radio" name="reason" value="Fake job or employer"> Fake job or employer</label><label class="check"><input type="radio" name="reason" value="Something else"> Something else</label>
+    </fieldset>
+    <div class="field"><label for="report-detail">Anything the moderators should know (optional)</label><textarea class="input" id="report-detail" name="detail" maxlength="600"></textarea></div>
+    <div class="row"><button class="btn" type="submit">Send report</button><span class="small muted">Your name is not shown to the person you report.</span></div>
+  </form>
+</dialog>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/careers.js"></script>
+<script src="assets/js/learn.js"></script>
+<script>
+(function () {
+  const B = BPC, D = B.D, C = B.careers, Lr = B.learn, esc = B.esc;
+  const SECTIONS = [['overview', 'Analytics'], ['members', 'Members'], ['moderation', 'Moderation queue'], ['qa', 'Q&A'], ['groups', 'Groups'], ['jobs', 'Jobs and employers'], ['learning', 'Learning'], ['assessments', 'Assessments'], ['tools', 'Tools'], ['notify', 'Announcements'], ['audit', 'Audit log'], ['privacy', 'Privacy requests']];
+  let sec = (location.hash || '#overview').slice(1);
+  if (!SECTIONS.some(s => s[0] === sec)) sec = 'overview';
+  const audit = (action, target) => B.upd('admin:audit', [], l => [{ ts: B.now(), action, target, by: B.user() ? B.user().name : 'Admin' }].concat(l).slice(0, 300));
+  const table = (head, rows) => rows.length ? '<div class="table-wrap"><table class="table"><thead><tr>' + head.map(h => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' : '<p class="small muted">Nothing here.</p>';
+  const btn = (act, id, label, q) => '<button class="btn ' + (q ? 'btn--quiet' : 'btn--ghost') + ' btn--xs" type="button" data-act="' + act + '" data-id="' + esc(id) + '">' + label + '</button>';
+  const reports = () => Object.values(B.get('reports', {})).filter(r => r && typeof r === 'object');
+  const counts = () => ({
+    reports: reports().filter(r => r.status === 'Open').length,
+    groups: B.get('my:groups', []).filter(g => g.status === 'Pending review').length,
+    jobs: B.get('my:jobs', []).filter(j => j.status === 'Pending review').length + B.get('my:companies', []).filter(c => !c.verified).length,
+    learning: B.get('my:resources', []).filter(r => r.status === 'Pending review').length + B.get('my:proposals', []).filter(p => p.status === 'Pending review').length + B.list('posts').filter(p => p.kind === 'Tutorial' && !p.approved && !p.rejected).length,
+    assessments: Object.values(B.get('practical', {})).filter(p => p.status === 'Pending review').length,
+    privacy: B.get('privacyRequests', []).filter(r => r.status === 'Open').length
+  });
+  const nav = () => { const c = counts(), map = { moderation: c.reports, groups: c.groups, jobs: c.jobs, learning: c.learning, assessments: c.assessments, privacy: c.privacy }; B.$('#anav').innerHTML = SECTIONS.map(([k, l]) => '<button type="button" data-s="' + k + '" aria-pressed="' + (k === sec) + '"><span>' + l + '</span><span class="count">' + (map[k] ? map[k] : '') + '</span></button>').join(''); };
+
+  const P = {
+    overview() {
+      const people = B.allPeople(), comp = B.completeness().pct;
+      const posts = B.list('posts'), qs = B.list('questions'), ans = B.list('answers'), com = B.list('comments');
+      const solved = qs.filter(q => ans.some(a => a.q === q.id && (a.accepted || B.get('accepted', {})[q.id] === a.id))).length;
+      const prg = B.get('progress', {}), lessons = Object.values(prg).reduce((s, l) => s + l.length, 0), at = Object.values(B.get('attempts', {})).reduce((s, l) => s + l.length, 0);
+      const tools = Object.values(B.get('usage:tools', {})).reduce((a, b) => a + b, 0);
+      const apps = B.get('applications', []).length, saves = B.get('savedJobs', []).length;
+      const days = B.get('activeDays', []), now = B.now();
+      const d7 = days.filter(d => now - new Date(d).getTime() < 7 * B.DAY).length, d30 = days.filter(d => now - new Date(d).getTime() < 30 * B.DAY).length;
+      const rep = reports(), removed = Object.keys(B.get('admin:removed', {})).length;
+      const live = D.LIVE.counts || {};
+      const rows = [
+        ['Registered members', (live.publicProfiles != null ? live.publicProfiles + ' public profile on the live site on 14 December 2026; ' : '') + people.length + ' profiles in this preview', 'Total verified professional accounts'],
+        ['Monthly active members', d30 ? 'You were active on ' + B.plural(d30, 'day') + ' in the last 30' : 'No activity yet', 'Members performing meaningful actions'],
+        ['Profile completion', 'Your profile: ' + comp + '%', 'Share of members with sufficiently completed profiles'],
+        ['Community engagement', posts.length + ' posts, ' + ans.length + ' answers, ' + com.length + ' comments, ' + solved + ' accepted solutions', 'Posts, answers, comments and accepted solutions'],
+        ['Learning engagement', lessons + ' lessons done, ' + at + ' assessment attempts', 'Lessons completed and assessments attempted'],
+        ['Tool usage', B.plural(tools, 'tool session'), 'Resume, portfolio and BIM tool sessions'],
+        ['Job engagement', saves + ' saved, ' + B.plural(apps, 'application'), 'Relevant job views, saves and applications'],
+        ['Member retention', d7 + ' of the last 7 days, ' + d30 + ' of the last 30', '7-day and 30-day returning-member rates'],
+        ['Content quality', rep.length + ' reports, ' + removed + ' items removed', 'Moderation rates and useful-answer feedback'],
+        ['Platform reliability', 'Measured by monitoring on the live platform', 'Uptime, errors and background jobs']
+      ];
+      return '<h2 class="h-sm">Analytics</h2><p class="small muted">The ten success metrics from the scope, computed from what is stored in this browser: the examples plus your own activity. Live numbers come from the database once it is connected.</p>' +
+        '<div class="card card--tint"><p class="small"><b>North-star metric:</b> monthly active professionals who complete at least one meaningful career, learning or community action. In this preview: ' + (d30 && (apps + at + B.get('my:posts', []).length + B.get('my:answers', []).length) ? '1 (you)' : '0') + '.</p></div>' +
+        table(['KPI', 'In this preview', 'How it is measured'], rows.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td><td class="small muted">' + r[2] + '</td></tr>'));
+    },
+    members() {
+      const st = B.get('admin:members', {}), q = (P.mq || '').toLowerCase();
+      const ppl = B.allPeople().filter(p => !q || (B.label(p) + ' ' + (p.city || '') + ' ' + (p.country || '')).toLowerCase().includes(q));
+      return '<h2 class="h-sm">Members</h2><div class="toolbar"><label class="visually-hidden" for="mq">Search members</label><input class="input input--sm" id="mq" type="search" placeholder="Search by name, city or country" value="' + esc(P.mq || '') + '"></div>' +
+        table(['Member', 'Where', 'Status', 'Actions'], ppl.map(p => { const s = st[p.id] || {}; const status = s.status || 'Active'; return '<tr><td><a class="row" style="text-decoration:none" href="member.html?u=' + p.id + '">' + B.av(p, 'sm') + esc(B.label(p)) + '</a> ' + (s.verified || (p.id === 'me' && B.user().verified) ? '<span class="badge badge--ok">Verified</span>' : '') + (p.ex ? B.exBadge(p) : '') + '</td><td class="small">' + esc([p.city, p.country].filter(Boolean).join(', ')) + '</td><td><span class="badge ' + (status === 'Active' ? 'badge--plain' : 'badge--warn') + '">' + status + '</span></td><td><div class="row">' + (s.verified ? '' : btn('m-verify', p.id, 'Verify')) + (status === 'Active' ? btn('m-restrict', p.id, 'Restrict') + btn('m-suspend', p.id, 'Suspend') : btn('m-reinstate', p.id, 'Reinstate', 1)) + '</div></td></tr>'; })) +
+        '<p class="small muted">Restricted members can read but not post or message. Suspended members cannot sign in. Every change is written to the audit log.</p>';
+    },
+    moderation() {
+      const rs = reports().sort((a, b) => (a.status === 'Open' ? 0 : 1) - (b.status === 'Open' ? 0 : 1) || b.ts - a.ts);
+      return '<h2 class="h-sm">Moderation queue</h2><p class="small muted">Reported posts, comments, questions, answers, profiles, jobs and conversations. For conversations, only the reported messages are visible to moderators.</p>' +
+        table(['Reported', 'Reason', 'When', 'Status', 'Actions'], rs.map(r => '<tr><td><span class="tag">' + esc(r.kind || 'Item') + '</span> ' + (r.href ? '<a class="link" href="' + esc(r.href) + '">' + esc(r.title || r.id) + '</a>' : esc(r.title || r.id)) + (r.detail ? '<br><span class="small muted">' + esc(r.detail) + '</span>' : '') + '</td><td class="small">' + esc(r.reason) + '</td><td class="small muted">' + B.timeAgo(r.ts) + '</td><td><span class="badge ' + (r.status === 'Open' ? 'badge--warn' : 'badge--plain') + '">' + esc(r.status) + '</span></td><td><div class="row">' + (r.status === 'Open' ? btn('r-remove', r.id, r.kind === 'Message' ? 'Warn member' : 'Remove content') + btn('r-dismiss', r.id, 'Dismiss', 1) : '') + '</div></td></tr>')) +
+        '<p class="small muted">Nothing reported yet? Use Report on any post, answer or job while signed in, then come back here.</p>';
+    },
+    qa() {
+      const ans = B.list('answers'), dis = B.get('admin:disputed', []);
+      const qs = B.list('questions');
+      return '<h2 class="h-sm">Q&amp;A</h2><p class="small muted">Remove off-topic or unsafe questions, and flag answers whose technical claims need checking. Flagged answers show a moderator note to readers.</p>' +
+        table(['Question', 'Answers', 'Actions'], qs.map(q => { const as = ans.filter(a => a.q === q.id); return '<tr><td><a class="link" href="question.html?id=' + q.id + '">' + esc(q.title) + '</a>' + (as.length ? '<ul class="small stack-sm" style="margin-top:var(--space-xs)">' + as.map(a => '<li class="row row--between"><span>' + esc(B.label(B.person(a.by))) + ': ' + esc(a.body.slice(0, 70)) + '...</span>' + (dis.includes(a.id) ? btn('qa-undispute', a.id, 'Clear flag', 1) : btn('qa-dispute', a.id, 'Flag claim')) + '</li>').join('') + '</ul>' : '') + '</td><td class="num">' + as.length + '</td><td>' + btn('qa-remove', q.id, 'Remove') + '</td></tr>'; }));
+    },
+    groups() {
+      const pend = B.get('my:groups', []), mods = B.get('admin:groupMods', {});
+      const ppl = B.allPeople();
+      return '<h2 class="h-sm">Groups</h2><h3 class="card__title">Proposed groups</h3>' +
+        table(['Group', 'Type', 'Status', 'Actions'], pend.map(g => '<tr><td><b>' + esc(g.name) + '</b><br><span class="small muted">' + esc(g.desc) + '</span></td><td>' + esc(g.kind) + '</td><td><span class="badge badge--plain">' + esc(g.status) + '</span></td><td><div class="row">' + (g.status === 'Pending review' ? btn('g-approve', g.id, 'Approve') + btn('g-reject', g.id, 'Reject', 1) : '') + '</div></td></tr>')) +
+        '<h3 class="card__title" style="margin-top:var(--space-xl)">Moderators and categories</h3>' +
+        table(['Group', 'Category', 'Moderator'], B.allGroups().filter(g => g.status !== 'Pending review').map(g => '<tr><td><a class="link" href="group.html?id=' + g.id + '">' + esc(g.name) + '</a></td><td><label class="visually-hidden" for="gk-' + g.id + '">Category</label><select class="input input--sm" id="gk-' + g.id + '" data-gkind="' + g.id + '">' + ['Discipline', 'Region', 'Software', 'Project collaboration', 'Topic', 'Career stage'].map(k => '<option' + ((B.get('admin:groupKinds', {})[g.id] || g.kind) === k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select></td><td><label class="visually-hidden" for="gm-' + g.id + '">Moderator</label><select class="input input--sm" id="gm-' + g.id + '" data-gmod="' + g.id + '"><option value="">None</option>' + ppl.map(p => '<option value="' + p.id + '"' + (mods[g.id] === p.id ? ' selected' : '') + '>' + esc(B.label(p)) + '</option>').join('') + '</select></td></tr>'));
+    },
+    jobs() {
+      const js = B.get('my:jobs', []), cos = B.get('my:companies', []);
+      return '<h2 class="h-sm">Jobs and employers</h2><h3 class="card__title">Employer verification</h3>' +
+        table(['Company', 'Website and email', 'Status', 'Actions'], cos.map(c => '<tr><td><a class="link" href="company.html?id=' + c.id + '">' + esc(c.name) + '</a></td><td class="small">' + esc(c.web || '') + '<br>' + esc(c.email || '') + '</td><td><span class="badge ' + (c.verified ? 'badge--ok' : 'badge--warn') + '">' + (c.verified ? 'Verified' : 'Pending') + '</span></td><td>' + (c.verified ? btn('c-unverify', c.id, 'Remove verification', 1) : btn('c-verify', c.id, 'Verify')) + '</td></tr>').concat(D.companies.map(c => '<tr><td><a class="link" href="company.html?id=' + c.id + '">' + esc(c.name) + '</a> ' + B.exBadge({ ex: true }) + '</td><td class="small muted">Example company</td><td><span class="badge ' + (c.verified ? 'badge--ok' : 'badge--plain') + '">' + (c.verified ? 'Verified' : 'Not verified') + '</span></td><td></td></tr>'))) +
+        '<h3 class="card__title" style="margin-top:var(--space-xl)">Job review</h3>' +
+        table(['Role', 'Company', 'Salary', 'Status', 'Actions'], js.filter(j => j.co).map(j => '<tr><td><b>' + esc(j.title) + '</b><br><span class="small muted">' + esc(j.city) + ', ' + esc(j.country) + ', ' + esc(j.mode) + '</span></td><td>' + esc(B.company(j.co).name) + (B.company(j.co).verified ? '' : '<br><span class="small muted">Company not verified</span>') + '</td><td class="small">' + (j.salary ? esc(B.salaryText(j.salary)) : 'Not published') + '</td><td><span class="badge badge--plain">' + esc(j.status) + '</span></td><td><div class="row">' + (j.status === 'Pending review' ? btn('j-approve', j.id, 'Approve') + btn('j-reject', j.id, 'Reject', 1) : j.status === 'Live' ? btn('j-close', j.id, 'Take down', 1) : '') + '</div></td></tr>')) +
+        '<p class="small muted">A role can only go live once its company is verified. Reported jobs appear in the moderation queue.</p>';
+    },
+    learning() {
+      const rs = B.get('my:resources', []), pr = B.get('my:proposals', []), tut = B.list('posts').filter(p => p.kind === 'Tutorial');
+      return '<h2 class="h-sm">Learning</h2><h3 class="card__title">Resource uploads</h3>' +
+        table(['Resource', 'Type', 'Status', 'Actions'], rs.map(r => '<tr><td><b>' + esc(r.title) + '</b><br><span class="small muted">' + esc(r.desc || '') + '</span></td><td class="small">' + esc(r.cat) + ', ' + esc(r.ftype) + '</td><td><span class="badge badge--plain">' + esc(r.status) + '</span></td><td><div class="row">' + (r.status === 'Pending review' ? btn('res-approve', r.id, 'Publish') + btn('res-reject', r.id, 'Reject', 1) : '') + '</div></td></tr>')) +
+        '<h3 class="card__title" style="margin-top:var(--space-xl)">Community tutorials</h3>' +
+        table(['Tutorial', 'Author', 'Status', 'Actions'], tut.map(p => '<tr><td class="small">' + esc(p.body.slice(0, 120)) + '...</td><td class="small">' + esc(B.label(B.person(p.by))) + '</td><td><span class="badge ' + (p.approved ? 'badge--ok' : 'badge--plain') + '">' + (p.approved ? 'Approved' : p.rejected ? 'Not approved' : 'Pending review') + '</span></td><td>' + (!p.approved && p.by === 'me' && !p.rejected ? '<div class="row">' + btn('t-approve', p.id, 'Approve') + btn('t-reject', p.id, 'Decline', 1) + '</div>' : '') + '</td></tr>')) +
+        '<h3 class="card__title" style="margin-top:var(--space-xl)">Event proposals</h3>' +
+        table(['Session', 'Type and date', 'Status', 'Actions'], pr.map(p => '<tr><td><b>' + esc(p.title) + '</b><br><span class="small muted">' + esc(p.about) + '</span></td><td class="small">' + esc(p.kind) + ', ' + esc(p.date) + '</td><td><span class="badge badge--plain">' + esc(p.status) + '</span></td><td><div class="row">' + (p.status === 'Pending review' ? btn('e-approve', p.id, 'Approve') + btn('e-reject', p.id, 'Decline', 1) : '') + '</div></td></tr>')) +
+        '<p class="small muted">Courses and the official tutorials are published by the community team from the content system on the live platform.</p>';
+    },
+    assessments() {
+      const as = D.assessments, at = B.get('attempts', {}), pr = B.get('practical', {});
+      return '<h2 class="h-sm">Assessments</h2><div class="card card--tint"><p class="small"><b>Result policy:</b> pass mark ' + B.get('admin:passMark', 70) + '%. Members can retake as often as they like; their best score shows on their profile only if they choose. <label for="pm">Pass mark</label> <input class="input input--sm" id="pm" type="number" min="50" max="100" value="' + B.get('admin:passMark', 70) + '" style="width:5rem"> <span class="muted">Stored for the live platform; this preview marks at 70%.</span></p></div>' +
+        table(['Assessment', 'Type', 'Questions', 'Attempts'], as.map(a => '<tr><td><a class="link" href="assessment.html?id=' + a.id + '">' + esc(a.title) + '</a></td><td class="small">' + esc(a.type) + '</td><td class="num">' + (a.qs ? a.qs.length : a.rubric.length + ' rubric points') + '</td><td class="num">' + (at[a.id] || []).length + '</td></tr>')) +
+        '<h3 class="card__title" style="margin-top:var(--space-xl)">Practical submissions</h3>' +
+        table(['Assessment', 'File', 'Self-check', 'Status', 'Actions'], Object.entries(pr).map(([id, p]) => { const a = as.find(x => x.id === id) || {}; return '<tr><td>' + esc(a.title || id) + '</td><td class="small">' + esc(p.file) + '</td><td class="num">' + p.ticks.length + '/' + (a.rubric || []).length + '</td><td><span class="badge badge--plain">' + esc(p.status) + '</span></td><td><div class="row">' + (p.status === 'Pending review' ? btn('p-pass', id, 'Passed') + btn('p-redo', id, 'Needs work', 1) : '') + '</div></td></tr>'; }));
+    },
+    tools() {
+      const off = B.get('admin:toolsOff', []), use = B.get('usage:tools', {}), lim = B.get('admin:toolLimits', {});
+      return '<h2 class="h-sm">Tools</h2><p class="small muted">Switch a tool off for maintenance (members see a notice on it) and set daily limits for heavy tools. Limits are stored for the live platform; this preview does not enforce them.</p>' +
+        table(['Tool', 'Sessions here', 'Daily limit per member', 'Enabled'], Object.entries(Lr.TOOL_NAMES).map(([k, n]) => '<tr><td><a class="link" href="' + k + '.html">' + esc(n) + '</a></td><td class="num">' + (use[k] || 0) + '</td><td><label class="visually-hidden" for="tl-' + k + '">Daily limit for ' + esc(n) + '</label><input class="input input--sm" id="tl-' + k + '" type="number" min="0" placeholder="No limit" data-limit="' + k + '" value="' + (lim[k] || '') + '" style="width:7rem"></td><td><label class="switch"><input type="checkbox" data-tool="' + k + '"' + (off.includes(k) ? '' : ' checked') + '><span class="switch__track" aria-hidden="true"></span><span class="visually-hidden">' + esc(n) + ' enabled</span></label></td></tr>'));
+    },
+    notify() {
+      const an = B.get('admin:announcements', []);
+      return '<h2 class="h-sm">Announcements</h2><form id="an" class="card stack-md" novalidate><div class="field"><label for="an-t">Message to all members</label><textarea class="input" id="an-t" name="text" minlength="10" maxlength="400" required></textarea></div><div class="field" style="max-width:20rem"><label for="an-l">Link (optional)</label><input class="input" id="an-l" name="href" placeholder="events.html"></div><label class="check"><input type="checkbox" name="email"> Also email members who chose email for account notices</label><div class="row"><button class="btn btn--sm" type="submit">Send announcement</button><span class="status" role="status"></span></div></form>' +
+        '<h3 class="card__title">Sent</h3>' + table(['Message', 'When'], an.map(a => '<tr><td>' + esc(a.text) + '</td><td class="small muted">' + B.timeAgo(a.ts) + '</td></tr>')) +
+        '<p class="small muted">Members control what reaches them in their notification settings. In this preview the announcement arrives in your own notifications.</p>';
+    },
+    audit() {
+      const l = B.get('admin:audit', []);
+      return '<h2 class="h-sm">Audit log</h2><p class="small muted">Every sensitive admin action: verifications, suspensions, removals, approvals and privacy requests. Entries cannot be edited.</p>' + table(['When', 'Action', 'Target', 'By'], l.map(a => '<tr><td class="small muted">' + B.timeAgo(a.ts) + '</td><td>' + esc(a.action) + '</td><td class="small">' + esc(a.target) + '</td><td class="small">' + esc(a.by) + '</td></tr>')) + (l.length ? '<button class="btn btn--quiet btn--sm" type="button" id="audit-csv">' + B.icon('download') + 'Export CSV</button>' : '');
+    },
+    privacy() {
+      const l = B.get('privacyRequests', []);
+      return '<h2 class="h-sm">Privacy requests</h2><p class="small muted">Data export, deletion, visibility and consent requests. Deletions must be completed within 30 days.</p>' +
+        table(['Member', 'Request', 'Received', 'Status', 'Actions'], l.map(r => '<tr><td>' + esc(r.name || r.by) + '</td><td>' + esc(r.type) + '</td><td class="small muted">' + B.timeAgo(r.ts) + '</td><td><span class="badge ' + (r.status === 'Open' ? 'badge--warn' : 'badge--ok') + '">' + esc(r.status) + '</span></td><td>' + (r.status === 'Open' ? btn('pq-done', r.id, 'Mark completed') : '') + '</td></tr>')) +
+        '<p class="small muted">Members make requests from Settings or the contact form.</p>';
+    }
+  };
+  function render() { nav(); B.$('#apanel').innerHTML = P[sec](); }
+  B.$('#anav').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { sec = b.dataset.s; history.replaceState(null, '', '#' + sec); render(); } });
+  const setStatus = (key, id, fn) => B.upd(key, [], l => l.map(x => x.id === id ? fn(Object.assign({}, x)) : x));
+  B.$('#apanel').addEventListener('click', e => {
+    if (e.target.closest('#audit-csv')) { B.download('audit-log.csv', B.csv([['When', 'Action', 'Target', 'By']].concat(B.get('admin:audit', []).map(a => [new Date(a.ts).toISOString(), a.action, a.target, a.by]))), 'text/csv'); return; }
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const id = b.dataset.id, act = b.dataset.act, nm = id2 => B.label(B.person(id2));
+    const mem = (fn, label) => { B.upd('admin:members', {}, m => { m[id] = fn(Object.assign({}, m[id])); return m; }); audit(label, nm(id)); };
+    if (act === 'm-verify') mem(s => Object.assign(s, { verified: true }), 'Verified member');
+    if (act === 'm-restrict') mem(s => Object.assign(s, { status: 'Restricted' }), 'Restricted member');
+    if (act === 'm-suspend') { if (!confirm('Suspend ' + nm(id) + '?')) return; mem(s => Object.assign(s, { status: 'Suspended' }), 'Suspended member'); }
+    if (act === 'm-reinstate') mem(s => Object.assign(s, { status: 'Active' }), 'Reinstated member');
+    if (act === 'r-remove' || act === 'r-dismiss') {
+      const r = B.get('reports', {})[id];
+      B.upd('reports', {}, m => { m[id] = Object.assign({}, m[id], { status: act === 'r-remove' ? (r.kind === 'Message' ? 'Member warned' : 'Removed') : 'Dismissed' }); return m; });
+      if (act === 'r-remove' && r.kind !== 'Message') B.upd('admin:removed', {}, m => { m[id.replace(/^job-/, '')] = true; return m; });
+      audit(act === 'r-remove' ? 'Upheld report: ' + r.reason : 'Dismissed report', (r.kind || '') + ': ' + (r.title || id));
+    }
+    if (act === 'qa-remove') { if (!confirm('Remove this question?')) return; B.upd('admin:removed', {}, m => { m[id] = true; return m; }); audit('Removed question', id); }
+    if (act === 'qa-dispute') { B.upd('admin:disputed', [], l => l.concat(id)); audit('Flagged technical claim', 'Answer ' + id); }
+    if (act === 'qa-undispute') { B.upd('admin:disputed', [], l => l.filter(x => x !== id)); audit('Cleared technical claim flag', 'Answer ' + id); }
+    if (act === 'g-approve' || act === 'g-reject') { setStatus('my:groups', id, g => Object.assign(g, { status: act === 'g-approve' ? 'Approved' : 'Not approved' })); B.notify('community', 'Your group proposal was ' + (act === 'g-approve' ? 'approved. It is now listed.' : 'not approved.'), 'groups.html'); audit(act === 'g-approve' ? 'Approved group' : 'Rejected group', id); }
+    if (act === 'c-verify' || act === 'c-unverify') { const v = act === 'c-verify'; B.upd('my:companies', [], l => l.map(c => c.id === id ? Object.assign({}, c, { verified: v, status: v ? 'Verified' : 'Pending verification' }) : c)); if (v) B.notify('jobs', 'Your company is verified. Its roles now show the verified badge.', 'workspace.html#company'); audit(v ? 'Verified employer' : 'Removed employer verification', id); }
+    if (act === 'j-approve') {
+      const j = B.get('my:jobs', []).find(x => x.id === id);
+      if (!B.company(j.co).verified) { B.toast('Verify the company first. Roles from unverified employers cannot go live.'); return; }
+      setStatus('my:jobs', id, x => Object.assign(x, { status: 'Live', pending: false, ts: B.now(), days: 0 })); B.notify('jobs', 'Your role "' + j.title + '" is live on the job board.', 'job.html?id=' + id); audit('Approved job', j.title);
+    }
+    if (act === 'j-reject' || act === 'j-close') { setStatus('my:jobs', id, x => Object.assign(x, { status: act === 'j-reject' ? 'Not approved' : 'Taken down', pending: act === 'j-reject', closed: act === 'j-close' })); audit(act === 'j-reject' ? 'Rejected job' : 'Took down job', id); }
+    if (act === 'res-approve' || act === 'res-reject') { setStatus('my:resources', id, r => Object.assign(r, { status: act === 'res-approve' ? 'Published' : 'Not approved' })); B.notify('learning', 'Your resource was ' + (act === 'res-approve' ? 'published in the library.' : 'not approved.'), 'resources.html'); audit(act === 'res-approve' ? 'Published resource' : 'Rejected resource', id); }
+    if (act === 't-approve' || act === 't-reject') { setStatus('my:posts', id, p => Object.assign(p, act === 't-approve' ? { approved: true } : { rejected: true })); B.notify('community', act === 't-approve' ? 'Your tutorial was approved and now has the approved badge.' : 'Your tutorial was not approved. It stays in the feed as a regular post.', 'feed.html#post-' + id); audit(act === 't-approve' ? 'Approved tutorial' : 'Declined tutorial', id); }
+    if (act === 'e-approve' || act === 'e-reject') { setStatus('my:proposals', id, p => Object.assign(p, { status: act === 'e-approve' ? 'Approved' : 'Not approved' })); B.notify('events', 'Your session proposal was ' + (act === 'e-approve' ? 'approved. The events team will schedule it with you.' : 'not approved this time.'), 'events.html'); audit(act === 'e-approve' ? 'Approved event proposal' : 'Declined event proposal', id); }
+    if (act === 'p-pass' || act === 'p-redo') {
+      const s = act === 'p-pass' ? 'Passed' : 'Needs work';
+      B.upd('practical', {}, m => { m[id] = Object.assign({}, m[id], { status: s }); return m; });
+      B.upd('attempts', {}, m => { m[id] = (m[id] || []).map((a, i, l) => i === l.length - 1 ? Object.assign({}, a, { status: s }) : a); return m; });
+      B.notify('learning', 'Your practical "' + ((D.assessments.find(a => a.id === id) || {}).title || id) + '" was reviewed: ' + s + '.', 'assessment.html?id=' + id); audit('Reviewed practical: ' + s, id);
+    }
+    if (act === 'pq-done') { setStatus('privacyRequests', id, r => Object.assign(r, { status: 'Completed' })); B.notify('account', 'Your privacy request was completed.', 'settings.html#data'); audit('Completed privacy request', id); }
+    render();
+  });
+  B.$('#apanel').addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.tool) { const k = t.dataset.tool; B.upd('admin:toolsOff', [], l => t.checked ? l.filter(x => x !== k) : l.concat(k)); audit(t.checked ? 'Enabled tool' : 'Disabled tool', Lr.TOOL_NAMES[k]); B.toast('Saved.'); }
+    if (t.dataset.limit) { const k = t.dataset.limit; B.upd('admin:toolLimits', {}, m => { if (t.value) m[k] = Number(t.value); else delete m[k]; return m; }); audit('Set daily limit ' + (t.value || 'none'), Lr.TOOL_NAMES[k]); }
+    if (t.dataset.gmod) { B.upd('admin:groupMods', {}, m => { m[t.dataset.gmod] = t.value; return m; }); audit('Assigned group moderator', t.dataset.gmod + ': ' + (t.value ? B.label(B.person(t.value)) : 'none')); B.toast('Saved.'); }
+    if (t.dataset.gkind) { B.upd('admin:groupKinds', {}, m => { m[t.dataset.gkind] = t.value; return m; }); audit('Changed group category', t.dataset.gkind + ': ' + t.value); B.toast('Saved.'); }
+    if (t.id === 'pm') { B.set('admin:passMark', Number(t.value)); audit('Changed pass mark', t.value + '%'); }
+  });
+  B.$('#apanel').addEventListener('input', e => { if (e.target.id === 'mq') { P.mq = e.target.value; const pos = e.target.selectionStart; render(); const n = B.$('#mq'); n.focus(); n.setSelectionRange(pos, pos); } });
+  B.$('#apanel').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target, st = B.$('.status', f);
+    if (f.id === 'an') { if (!B.validate(f)) { st.textContent = 'Write at least 10 characters.'; st.className = 'status is-error'; return; } const a = { text: f.text.value.trim(), href: f.href.value.trim(), ts: B.now(), email: f.email.checked }; B.upd('admin:announcements', [], l => [a].concat(l)); B.notify('account', 'Announcement: ' + a.text, a.href); audit('Sent announcement', a.text.slice(0, 60)); f.reset(); render(); }
+  });
+  render(); B.on(k => { if (!(document.activeElement && /^(mq|an-|tl-|pm)/.test(document.activeElement.id))) render(); });
+})();
+</script>
+</body>
+</html>

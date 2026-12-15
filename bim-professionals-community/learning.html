@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learning hub | BIM Professionals Community</title>
-<meta name="description" content="Structured BIM learning paths and skill assessments, with your progress saved.">
+<title>BIM learning hub | BIM Professionals Community</title>
+<meta name="description" content="BIM courses, step-by-step tutorials, eight learning paths from fundamentals to career preparation, resources and your saved progress.">
+<link rel="canonical" href="https://bimprofessionals.community/bim-learning/">
+<meta property="og:title" content="BIM learning hub | BIM Professionals Community">
+<meta property="og:description" content="BIM courses, step-by-step tutorials, eight learning paths from fundamentals to career preparation, resources and your saved progress.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#f8f9fc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +49,11 @@
 <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,8 +61,8 @@
 <header class="nav">
   <div class="container nav__in">
     <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
-    <nav class="nav__links" aria-label="Main"><a href="feed.html">Discover</a><a href="questions.html">Q&amp;A</a><a href="groups.html">Groups</a><a href="events.html">Events</a><a href="jobs.html">Jobs</a><a href="learning.html" aria-current="page">Learning</a><a href="tools.html">Tools</a>
-      <details class="more"><summary>More</summary><div class="dropdown"><a href="professionals.html">Professionals</a><a href="companies.html">Companies</a><a href="challenges.html">Challenges</a><a href="resources.html">Resource library</a><a href="resume-builder.html">Resume builder</a><a href="cv-score.html">Check resume score</a><a href="employers.html">For employers</a><a href="about.html">About us</a></div></details>
+    <nav class="nav__links" aria-label="Main"><a href="professionals.html">Professionals</a><a href="feed.html">Feed</a><a href="questions.html">Q&amp;A</a><a href="jobs.html">Jobs</a><a href="tools.html">Free tools</a><a href="learning.html" aria-current="page">Learning</a><a href="events.html">Events</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="challenges.html">Challenges</a><a href="groups.html">Groups</a><a href="resources.html">BIM resources</a><a href="companies.html">Companies</a><a href="assessments.html">Assessments</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="about.html">About us</a><a href="employers.html">For employers</a><a href="contact.html">Contact</a></div></details>
     </nav>
     <div class="nav__act">
       <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
@@ -61,41 +70,62 @@
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
-  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="feed.html">Discover</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="groups.html">Groups</a></li><li><a href="events.html">Events</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="learning.html">Learning</a></li><li><a href="tools.html">Tools</a></li><li><a href="professionals.html">Professionals</a></li><li><a href="companies.html">Companies</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="resources.html">Resource library</a></li><li><a href="resume-builder.html">Resume builder</a></li><li><a href="cv-score.html">Check resume score</a></li><li><a href="employers.html">For employers</a></li><li><a href="about.html">About us</a></li></ul></nav>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="professionals.html">Professionals</a></li><li><a href="feed.html">Feed</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="tools.html">Free tools</a></li><li><a href="learning.html">Learning</a></li><li><a href="events.html">Events</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="groups.html">Groups</a></li><li><a href="resources.html">BIM resources</a></li><li><a href="companies.html">Companies</a></li><li><a href="assessments.html">Assessments</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="about.html">About us</a></li><li><a href="employers.html">For employers</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 </header>
 <main id="main">
 <section class="page-head page-head--photo">
   <div class="container page-head__grid">
     <div class="page-head__text">
       <h1>BIM learning hub</h1>
-      <p class="lead">Follow structured learning paths, track your progress and check your skills with assessments. Eleven categories, from your first Revit view to IFC exchange.</p>
-      <div class="stats" style="--n:3;width:100%" id="my-learning"></div>
+      <p class="lead">Courses, short tutorials and eight learning paths that string them together with the right tools and assessments. Your progress, attempts and achievements are saved to your profile.</p>
+      <div class="stats" style="--n:4;width:100%" id="my-learning"></div>
     </div>
     <figure class="photo eager"><img src="assets/img/ductwork.jpg" alt="A worker on a mobile platform installing overhead ductwork in a services corridor" width="1280" height="960" loading="eager" decoding="async"><figcaption>What the model becomes on site</figcaption></figure>
   </div>
 </section>
-<section class="container section--s" style="padding-top:var(--space-xl)" aria-labelledby="cat-h">
-  <h2 id="cat-h" class="h-sm">Learning categories</h2>
-  <div class="grid grid-4" id="cats" style="margin-top:var(--space-lg)"></div>
+<div class="container">
+  <div class="tabs" role="tablist" aria-label="Learning hub sections" id="ltabs">
+    <button class="tab" role="tab" type="button" data-tab="paths" aria-selected="true">Learning paths</button>
+    <button class="tab" role="tab" type="button" data-tab="courses" aria-selected="false">Courses</button>
+    <button class="tab" role="tab" type="button" data-tab="tutorials" aria-selected="false">Tutorials</button>
+    <button class="tab" role="tab" type="button" data-tab="resources" aria-selected="false">Resources</button>
+    <button class="tab" role="tab" type="button" data-tab="mine" aria-selected="false">My learning</button>
+  </div>
+</div>
+<section class="container page-end" id="p-paths" data-panel="paths">
+  <p class="muted" style="margin-bottom:var(--space-lg);max-width:var(--measure)">Each path mixes courses, tutorials, free tools and an assessment. Steps tick themselves as you finish them, wherever you finish them on the site.</p>
+  <div class="grid grid-2" id="track-list"></div>
 </section>
-<section class="container section" aria-labelledby="paths-h" id="paths">
-  <div class="head head--split"><h2 id="paths-h">Learning paths</h2><div class="row" id="levels" role="group" aria-label="Level"></div></div>
+<section class="container page-end" id="p-courses" data-panel="courses" hidden>
+  <h2 class="h-sm">Categories</h2>
+  <div class="grid grid-4" id="cats" style="margin:var(--space-md) 0 var(--space-2xl)"></div>
+  <div class="head head--split"><h2 class="h-sm" id="courses-h">Courses</h2><div class="row" id="levels" role="group" aria-label="Level"></div></div>
   <p class="results-meta" id="paths-meta" role="status"></p>
   <div class="grid grid-3" id="path-list"></div>
 </section>
-<section class="container section page-end" aria-labelledby="as-h" id="assessments">
-  <div class="head head--split"><h2 id="as-h">Skill assessments</h2><p class="lead">Short checks that mark themselves. Your best score is saved to your dashboard, and you choose whether it shows on your profile.</p></div>
-  <div class="grid grid-3" id="as-list"></div>
+<section class="container page-end" id="p-tutorials" data-panel="tutorials" hidden>
+  <p class="muted" style="margin-bottom:var(--space-lg);max-width:var(--measure)">Short written procedures for one task each. Members can also post tutorials in the feed; moderators review them before they get the approved badge.</p>
+  <div class="grid grid-2" id="tut-list"></div>
+  <h2 class="h-sm" style="margin-top:var(--space-2xl)">Approved community tutorials</h2>
+  <ul class="stack-sm" id="tut-community" style="margin-top:var(--space-md)"></ul>
+</section>
+<section class="container page-end" id="p-resources" data-panel="resources" hidden>
+  <p class="muted" style="margin-bottom:var(--space-lg);max-width:var(--measure)">Templates, families, scripts and guides shared by members and checked by moderators. The full library has search, ratings and filters.</p>
+  <div class="grid grid-3" id="res-list"></div>
+  <div class="row" style="margin-top:var(--space-lg)"><a class="btn btn--sm" href="resources.html">Open the resource library</a><a class="btn btn--quiet btn--sm" href="tool-families.html">Revit family library</a><a class="btn btn--quiet btn--sm" href="tool-dictionary.html">BIM dictionary</a></div>
+</section>
+<section class="container page-end" id="p-mine" data-panel="mine" hidden>
+  <div id="mine"></div>
 </section>
 
 </main>
 <footer class="foot">
   <div class="container">
-    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Learn. Connect. Collaborate. Grow.</p></div>
-    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Learn</h3><ul><li><a href="learning.html" data-k="courses paths">Learning hub</a></li><li><a href="learning.html#assessments" data-k="quiz test">Skill assessments</a></li><li><a href="resources.html" data-k="families scripts templates">Resource library</a></li><li><a href="tools.html" data-k="utilities">BIM tools</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li></ul></div><div><h3>Connect</h3><ul><li><a href="feed.html" data-k="posts community">Discover feed</a></li><li><a href="questions.html" data-k="questions answers">Q&amp;A</a></li><li><a href="groups.html" data-k="communities">Groups</a></li><li><a href="events.html" data-k="webinars workshops meetups">Events</a></li><li><a href="professionals.html" data-k="directory people">Professionals</a></li><li><a href="messages.html" data-k="inbox chat">Messages</a></li></ul></div><div><h3>Collaborate</h3><ul><li><a href="challenges.html" data-k="competition leaderboard">Challenges</a></li><li><a href="companies.html" data-k="employers firms">Companies</a></li><li><a href="tool-clash.html" data-k="navisworks">Clash report template</a></li><li><a href="tool-raci.html" data-k="raci">Responsibility matrix</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP checklist</a></li></ul></div><div><h3>Grow</h3><ul><li><a href="jobs.html" data-k="careers vacancies">Jobs</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv score ats">Check resume score</a></li><li><a href="dashboard.html" data-k="account">Your dashboard</a></li><li><a href="employers.html" data-k="hiring post a job">For employers</a></li></ul></div></nav>
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Connect. Learn. Build. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Identity</h3><ul><li><a href="profile.html?id=me" data-k="edit profile">Your BIM profile</a></li><li><a href="portfolio-builder.html" data-k="projects images">Portfolio builder</a></li><li><a href="professionals.html" data-k="directory people">Explore professionals</a></li><li><a href="profile-checker.html" data-k="completeness">Profile checker</a></li><li><a href="settings.html" data-k="visibility consent">Privacy settings</a></li></ul></div><div><h3>Community</h3><ul><li><a href="feed.html" data-k="posts polls">Community feed</a></li><li><a href="questions.html" data-k="questions answers">BIM Q&amp;A</a></li><li><a href="groups.html" data-k="regional software discipline">Groups</a></li><li><a href="events.html" data-k="webinars workshops">Events</a></li><li><a href="challenges.html" data-k="leaderboard">Challenges</a></li><li><a href="messages.html" data-k="inbox">Messages</a></li></ul></div><div><h3>Learning</h3><ul><li><a href="learning.html" data-k="courses paths tutorials">Learning hub</a></li><li><a href="assessments.html" data-k="tests results">Assessments</a></li><li><a href="resources.html" data-k="templates families">BIM resources</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li><li><a href="tool-standards.html" data-k="iso 19650 pas 1192">Standards comparison</a></li></ul></div><div><h3>Career</h3><ul><li><a href="jobs.html" data-k="vacancies">BIM jobs</a></li><li><a href="my-jobs.html" data-k="saved jobs">Applications and alerts</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv analyzer">Resume score</a></li><li><a href="salary-explorer.html" data-k="pay">Salary explorer</a></li><li><a href="employers.html" data-k="hiring">For employers</a></li></ul></div><div><h3>Tools</h3><ul><li><a href="tools.html" data-k="utilities">All free tools</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP template</a></li><li><a href="tool-coordination.html" data-k="clash meeting">Coordination checklist</a></li><li><a href="tool-shortcuts.html" data-k="keyboard">Revit shortcuts</a></li><li><a href="tool-quantity.html" data-k="concrete rebar">Quantity calculator</a></li></ul></div></nav>
     <div class="foot__legal">
       <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
-      <span><a href="about.html">About</a> &nbsp; <a href="trust.html#guidelines">Guidelines</a> &nbsp; <a href="trust.html#privacy">Privacy</a> &nbsp; <a href="trust.html#terms">Terms</a></span>
+      <span class="foot__links"><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="trust.html#guidelines">Community rules</a><a href="trust.html#privacy">Privacy</a><a href="trust.html#terms">Terms</a><a href="trust.html#deletion">Data deletion</a><a href="trust.html#copyright">Copyright</a><a href="sitemap.html">Site map</a><a href="scope.html">Scope coverage</a></span>
     </div>
     <p class="foot__credits">Photo: <a href="https://commons.wikimedia.org/wiki/File:HVAC_duct_installation_in_the_future_LIRR_passenger_concourse._(CM014B,_03-21-2019)_(33565522128).jpg">HVAC duct installation in the future LIRR passenger concourse. (CM014B, 03-21-2019) (33565522128)</a> by MTA Capital Construction Mega Projects, CC BY 2.0, resized.</p>
   </div>
@@ -121,28 +151,88 @@
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
+<dialog class="modal" id="report-dialog" aria-labelledby="report-title">
+  <form class="modal__in" id="report-form" novalidate>
+    <div class="modal__head"><h2 id="report-title">Report to the moderators</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="small muted">You are reporting: <b id="report-what"></b></p>
+    <fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600">Why?</legend>
+      <label class="check"><input type="radio" name="reason" value="Spam or advertising"> Spam or advertising</label><label class="check"><input type="radio" name="reason" value="Harassment or abuse"> Harassment or abuse</label><label class="check"><input type="radio" name="reason" value="Misinformation or unsafe technical advice"> Misinformation or unsafe technical advice</label><label class="check"><input type="radio" name="reason" value="Unauthorised or confidential content"> Unauthorised or confidential content</label><label class="check"><input type="radio" name="reason" value="Fake job or employer"> Fake job or employer</label><label class="check"><input type="radio" name="reason" value="Something else"> Something else</label>
+    </fieldset>
+    <div class="field"><label for="report-detail">Anything the moderators should know (optional)</label><textarea class="input" id="report-detail" name="detail" maxlength="600"></textarea></div>
+    <div class="row"><button class="btn" type="submit">Send report</button><span class="small muted">Your name is not shown to the person you report.</span></div>
+  </form>
+</dialog>
+<script src="assets/js/pages.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
-
+<script src="assets/js/learn.js"></script>
 <script>
 (function () {
-  const B = BPC, D = B.D;
-  let cat = '', level = '';
+  const B = BPC, D = B.D, Lr = B.learn;
+  let cat = '', level = '', tab = (location.hash || '').slice(1);
+  if (!['paths', 'courses', 'tutorials', 'resources', 'mine'].includes(tab)) tab = tab === 'assessments' ? 'mine' : 'paths';
   const prog = id => (B.get('progress', {})[id] || []).length;
-  function render() {
-    const paths = B.list('paths'), as = B.list('assessments'), best = B.get('assess', {});
-    B.$('#cats').innerHTML = D.LIVE.learningCats.map(c => { const n = paths.filter(p => p.cat === c.id).length; return '<button type="button" class="card card--link catcard" data-cat="' + c.id + '" aria-pressed="' + (cat === c.id) + '"><span class="card__title">' + c.name + '</span><span class="small muted">' + c.desc + '</span><span class="small"><b>' + n + '</b> ' + (n === 1 ? 'path' : 'paths') + '</span></button>'; }).join('');
+  function stats() {
+    const prg = B.get('progress', {}), lessons = Object.values(prg).reduce((s, l) => s + l.length, 0);
+    const at = B.get('attempts', {}), n = Object.values(at).reduce((s, l) => s + l.length, 0);
+    const tr = D.tracks.filter(t => Lr.trackProgress(t).done > 0).length;
+    const ach = B.achievements().filter(a => a.ok).length;
+    B.$('#my-learning').innerHTML = '<div><b>' + tr + '</b><span>Paths started</span></div><div><b>' + lessons + '</b><span>Lessons done</span></div><div><b>' + n + '</b><span>Assessment attempts</span></div><div><b>' + ach + '</b><span>Achievements</span></div>';
+  }
+  function tracks() {
+    B.$('#track-list').innerHTML = D.tracks.map(t => {
+      const p = Lr.trackProgress(t);
+      return '<a class="card card--link" href="track.html?id=' + t.id + '"><span class="small muted">For: ' + B.esc(t.aud) + '</span><h3 class="card__title">' + B.esc(t.title) + '</h3>' +
+        '<ol class="route route--mini">' + p.steps.map(s => '<li class="' + (s.done ? 'is-done' : '') + '"><span class="tag">' + s.type + '</span> ' + B.esc(s.label) + '</li>').join('') + '</ol>' +
+        '<div class="bar"><span style="--v:' + p.pct + '"></span></div><span class="small">' + p.done + ' of ' + p.steps.length + ' steps done</span></a>';
+    }).join('');
+  }
+  function courses() {
+    const paths = B.list('paths');
+    B.$('#cats').innerHTML = D.LIVE.learningCats.map(c => { const n = paths.filter(p => p.cat === c.id).length; return '<button type="button" class="card card--link catcard" data-cat="' + c.id + '" aria-pressed="' + (cat === c.id) + '"><span class="card__title">' + c.name + '</span><span class="small muted">' + c.desc + '</span><span class="small"><b>' + n + '</b> ' + (n === 1 ? 'course' : 'courses') + '</span></button>'; }).join('');
     B.$('#levels').innerHTML = ['', 'Beginner', 'Intermediate', 'Advanced'].map(l => '<button class="chip" type="button" data-l="' + l + '" aria-pressed="' + (level === l) + '">' + (l || 'All levels') + '</button>').join('');
     const list = paths.filter(p => (!cat || p.cat === cat) && (!level || p.level === level));
     const cname = cat ? D.LIVE.learningCats.find(c => c.id === cat).name : '';
-    B.$('#paths-meta').innerHTML = B.plural(list.length, 'path') + (cat ? ' in ' + cname + ' <button class="btn btn--ghost btn--xs" type="button" data-cat="">Show all</button>' : '');
-    B.$('#path-list').innerHTML = list.length ? list.map(p => { const done = prog(p.id), pct = Math.round(done / p.lessons.length * 100); return '<a class="card card--link" href="path.html?id=' + p.id + '"><div class="row"><span class="tag">' + p.level + '</span><span class="small muted">' + p.lessons.length + ' lessons, about ' + p.hours + ' hours</span></div><h3 class="card__title">' + B.esc(p.title) + '</h3><p class="small muted">' + B.esc(D.LIVE.learningCats.find(c => c.id === p.cat).name) + '</p>' + (done ? '<div class="bar"><span style="--v:' + pct + '"></span></div><span class="small">' + pct + '% complete</span>' : '<span class="link small">Start the path</span>') + '</a>'; }).join('') : '<div class="empty"><h3>Learning paths are on their way</h3><p>New paths are published here by the community team. Check back soon.</p></div>';
-    B.$('#as-list').innerHTML = as.length ? as.map(a => { const b = best[a.id]; return '<a class="card card--link" href="assessment.html?id=' + a.id + '"><span class="small muted">' + a.qs.length + ' questions, about ' + a.minutes + ' minutes</span><h3 class="card__title">' + B.esc(a.title) + '</h3>' + (b ? '<span class="badge ' + (b.pct >= 70 ? 'badge--ok' : 'badge--plain') + '">Best score ' + b.pct + '%</span>' : '<span class="link small">Take the assessment</span>') + '</a>'; }).join('') : '<div class="empty"><h3>No assessments are open yet</h3><p>Assessments appear here when the community team publishes them.</p></div>';
-    const prg = B.get('progress', {}), started = Object.keys(prg).filter(k => prg[k].length).length, lessons = Object.values(prg).reduce((s, l) => s + l.length, 0);
-    B.$('#my-learning').innerHTML = '<div><b>' + started + '</b><span>Paths started</span></div><div><b>' + lessons + '</b><span>Lessons done</span></div><div><b>' + Object.keys(best).length + '</b><span>Assessments taken</span></div>';
+    B.$('#paths-meta').innerHTML = B.plural(list.length, 'course') + (cat ? ' in ' + cname + ' <button class="btn btn--ghost btn--xs" type="button" data-cat="">Show all</button>' : '');
+    B.$('#path-list').innerHTML = list.length ? list.map(p => { const done = prog(p.id), pct = Math.round(done / p.lessons.length * 100); return '<a class="card card--link" href="path.html?id=' + p.id + '"><div class="row"><span class="tag">' + p.level + '</span><span class="small muted">' + p.lessons.length + ' lessons, about ' + p.hours + ' hours</span></div><h3 class="card__title">' + B.esc(p.title) + '</h3><p class="small muted">' + B.esc(D.LIVE.learningCats.find(c => c.id === p.cat).name) + '</p>' + (done ? '<div class="bar"><span style="--v:' + pct + '"></span></div><span class="small">' + pct + '% complete</span>' : '<span class="link small">Start the course</span>') + '</a>'; }).join('') : '<div class="empty"><h3>No courses here yet</h3><p>Courses are published by the community team. Try another category.</p></div>';
   }
-  document.addEventListener('click', e => { const c = e.target.closest('[data-cat]'); if (c) { cat = cat === c.dataset.cat ? '' : c.dataset.cat; render(); if (cat) B.$('#paths').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } const l = e.target.closest('[data-l]'); if (l) { level = l.dataset.l; render(); } });
-  render(); B.on(k => { if (/progress|assess|examples/.test(k)) render(); });
+  function tutorials() {
+    const done = B.get('tutorialsDone', []);
+    B.$('#tut-list').innerHTML = D.tutorials.map(t => '<a class="card card--link" href="tutorial.html?id=' + t.id + '"><div class="row"><span class="tag tag--kind">' + B.esc(t.software) + '</span><span class="tag">' + t.level + '</span><span class="small muted">' + t.steps.length + ' steps, about ' + t.mins + ' min</span></div><h3 class="card__title">' + B.esc(t.title) + '</h3><p class="small muted">' + B.esc(t.why) + '</p>' + (done.includes(t.id) ? '<span class="badge badge--ok">' + B.icon('check') + 'Done</span>' : '<span class="link small">Open tutorial</span>') + '</a>').join('');
+    const ct = B.list('posts').filter(p => p.kind === 'Tutorial' && p.approved);
+    B.$('#tut-community').innerHTML = ct.length ? ct.map(p => '<li class="card"><div class="row"><span class="tag tag--ok">' + B.icon('check') + 'Approved</span>' + B.exBadge(p) + '<span class="small muted">' + B.esc(B.label(B.person(p.by))) + '</span></div><p class="small">' + B.esc(p.body.slice(0, 220)) + (p.body.length > 220 ? '...' : '') + '</p><a class="link small" href="feed.html#post-' + p.id + '">Read in the feed</a></li>').join('') : '<li class="small muted">None yet. Post one in the feed with the Tutorial type.</li>';
+  }
+  function resources() {
+    const rs = B.list('resources').filter(r => r.status !== 'Pending review' && r.status !== 'Not approved' && r.vetted !== false).sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 6);
+    B.$('#res-list').innerHTML = rs.map(r => '<a class="card card--link" href="resources.html#' + r.id + '"><div class="row"><span class="tag">' + B.esc(r.cat) + '</span>' + B.exBadge(r) + '</div><h3 class="card__title">' + B.esc(r.title) + '</h3><p class="small muted">' + B.esc(r.software) + ', ' + B.esc(r.ftype) + '</p></a>').join('') || '<p class="muted">No resources yet.</p>';
+  }
+  function mine() {
+    const el = B.$('#mine');
+    if (!B.user()) { el.innerHTML = '<div class="empty"><h2 class="h-sm">Join to keep your progress</h2><p>Courses, tutorials, assessment attempts and achievements are saved to your account.</p><a class="btn btn--sm" href="join.html">Join free</a></div>'; return; }
+    const prg = B.get('progress', {});
+    const started = B.list('paths').filter(p => (prg[p.id] || []).length);
+    const at = B.get('attempts', {});
+    const rows = Object.entries(at).flatMap(([id, l]) => l.map(a => Object.assign({ id }, a))).sort((a, b) => b.ts - a.ts);
+    const name = id => (D.assessments.find(a => a.id === id) || {}).title || id;
+    const ach = B.achievements();
+    el.innerHTML = '<div class="grid grid-2" style="align-items:start">' +
+      '<section class="card stack-md"><h2 class="card__title">Courses in progress</h2>' + (started.length ? '<ul class="stack-md">' + started.map(p => { const n = (prg[p.id] || []).length, pct = Math.round(n / p.lessons.length * 100); return '<li class="stack-sm"><a class="link" href="path.html?id=' + p.id + '">' + B.esc(p.title) + '</a><div class="bar"><span style="--v:' + pct + '"></span></div><span class="small muted">' + n + ' of ' + p.lessons.length + ' lessons</span></li>'; }).join('') + '</ul>' : '<p class="small muted">You have not started a course. Pick a learning path to begin.</p>') + '</section>' +
+      '<section class="card stack-md"><h2 class="card__title">Assessment attempts</h2>' + (rows.length ? '<div class="table-wrap"><table class="table"><thead><tr><th scope="col">Assessment</th><th scope="col">Score</th><th scope="col">When</th></tr></thead><tbody>' + rows.slice(0, 12).map(r => '<tr><td><a class="link" href="assessment.html?id=' + r.id + '">' + B.esc(name(r.id)) + '</a></td><td class="num">' + (r.pct != null ? r.pct + '%' : B.esc(r.status || 'Submitted')) + '</td><td class="small muted">' + B.timeAgo(r.ts) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="small muted">No attempts yet. <a class="link" href="assessments.html">See assessments</a></p>') + '</section></div>' +
+      '<section style="margin-top:var(--space-2xl)"><h2 class="h-sm">Achievements</h2><p class="small muted">Earned from what you do on the site. Each one says exactly how.</p><ul class="achs" style="margin-top:var(--space-md)">' + ach.map(a => '<li class="ach' + (a.ok ? ' is-on' : '') + '">' + B.icon('trophy') + '<b>' + B.esc(a.name) + (a.ok ? '' : ' <span class="small muted">(not yet)</span>') + '</b><span class="small">' + B.esc(a.how) + '</span></li>').join('') + '</ul></section>';
+  }
+  function render() {
+    stats();
+    B.$$('#ltabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    B.$$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== tab);
+    ({ paths: tracks, courses, tutorials, resources, mine })[tab]();
+  }
+  B.$('#ltabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; history.replaceState(null, '', '#' + tab); render(); } });
+  B.$('#p-courses').addEventListener('click', e => {
+    const c = e.target.closest('[data-cat]'), l = e.target.closest('[data-l]');
+    if (c) { cat = cat === c.dataset.cat ? '' : c.dataset.cat; render(); if (cat) B.$('#courses-h').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    if (l) { level = l.dataset.l; render(); }
+  });
+  render(); B.on(k => { if (/progress|assess|attempts|tutorialsDone|usage:tools|practical|entries|attended|registered|examples|user/.test(k)) render(); });
 })();
 </script>
 </body>

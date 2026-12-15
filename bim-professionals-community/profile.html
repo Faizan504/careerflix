@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Profile | BIM Professionals Community</title>
-<meta name="description" content="A BIM professional's public profile: skills, software, experience and community activity.">
+<title>Your BIM profile | BIM Professionals Community</title>
+<meta name="description" content="Edit your BIM profile section by section and choose what is public.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Your BIM profile | BIM Professionals Community">
+<meta property="og:description" content="Edit your BIM profile section by section and choose what is public.">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#f8f9fc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +49,11 @@
 <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,8 +61,8 @@
 <header class="nav">
   <div class="container nav__in">
     <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
-    <nav class="nav__links" aria-label="Main"><a href="feed.html">Discover</a><a href="questions.html">Q&amp;A</a><a href="groups.html">Groups</a><a href="events.html">Events</a><a href="jobs.html">Jobs</a><a href="learning.html">Learning</a><a href="tools.html">Tools</a>
-      <details class="more"><summary>More</summary><div class="dropdown"><a href="professionals.html" aria-current="page">Professionals</a><a href="companies.html">Companies</a><a href="challenges.html">Challenges</a><a href="resources.html">Resource library</a><a href="resume-builder.html">Resume builder</a><a href="cv-score.html">Check resume score</a><a href="employers.html">For employers</a><a href="about.html">About us</a></div></details>
+    <nav class="nav__links" aria-label="Main"><a href="professionals.html">Professionals</a><a href="feed.html">Feed</a><a href="questions.html">Q&amp;A</a><a href="jobs.html">Jobs</a><a href="tools.html">Free tools</a><a href="learning.html">Learning</a><a href="events.html">Events</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="challenges.html">Challenges</a><a href="groups.html">Groups</a><a href="resources.html">BIM resources</a><a href="companies.html">Companies</a><a href="assessments.html">Assessments</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="about.html">About us</a><a href="employers.html">For employers</a><a href="contact.html">Contact</a></div></details>
     </nav>
     <div class="nav__act">
       <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
@@ -61,26 +70,28 @@
       <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
-  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="feed.html">Discover</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="groups.html">Groups</a></li><li><a href="events.html">Events</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="learning.html">Learning</a></li><li><a href="tools.html">Tools</a></li><li><a href="professionals.html">Professionals</a></li><li><a href="companies.html">Companies</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="resources.html">Resource library</a></li><li><a href="resume-builder.html">Resume builder</a></li><li><a href="cv-score.html">Check resume score</a></li><li><a href="employers.html">For employers</a></li><li><a href="about.html">About us</a></li></ul></nav>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="professionals.html">Professionals</a></li><li><a href="feed.html">Feed</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="tools.html">Free tools</a></li><li><a href="learning.html">Learning</a></li><li><a href="events.html">Events</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="groups.html">Groups</a></li><li><a href="resources.html">BIM resources</a></li><li><a href="companies.html">Companies</a></li><li><a href="assessments.html">Assessments</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="about.html">About us</a></li><li><a href="employers.html">For employers</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 </header>
 <main id="main">
-<div class="container page-end" id="pv">
-  <nav aria-label="Breadcrumb" class="page-head" style="padding-bottom:var(--space-lg)"><ol class="crumbs"><li><a href="professionals.html">Professionals</a></li><li id="crumb"></li></ol></nav>
-  <div id="ph"></div>
-  <div class="layout layout--right" style="margin-top:var(--space-2xl)">
-    <div class="stack-lg" id="pmain"></div>
-    <aside class="aside" id="pside" aria-label="Profile details"></aside>
+<section class="page-head">
+  <div class="container page-head__grid">
+    <div class="page-head__text">
+      <h1>Your BIM profile</h1>
+      <p class="lead">One profile powers your public page, your resume, job matching and applications. Each section has its own visibility switch. Contact details, your resume and salary expectations start private.</p>
+    </div>
+    <div class="card meter" id="pc-card"></div>
   </div>
-</div>
+</section>
+<section class="container page-end" id="pv"></section>
 
 </main>
 <footer class="foot">
   <div class="container">
-    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Learn. Connect. Collaborate. Grow.</p></div>
-    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Learn</h3><ul><li><a href="learning.html" data-k="courses paths">Learning hub</a></li><li><a href="learning.html#assessments" data-k="quiz test">Skill assessments</a></li><li><a href="resources.html" data-k="families scripts templates">Resource library</a></li><li><a href="tools.html" data-k="utilities">BIM tools</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li></ul></div><div><h3>Connect</h3><ul><li><a href="feed.html" data-k="posts community">Discover feed</a></li><li><a href="questions.html" data-k="questions answers">Q&amp;A</a></li><li><a href="groups.html" data-k="communities">Groups</a></li><li><a href="events.html" data-k="webinars workshops meetups">Events</a></li><li><a href="professionals.html" data-k="directory people">Professionals</a></li><li><a href="messages.html" data-k="inbox chat">Messages</a></li></ul></div><div><h3>Collaborate</h3><ul><li><a href="challenges.html" data-k="competition leaderboard">Challenges</a></li><li><a href="companies.html" data-k="employers firms">Companies</a></li><li><a href="tool-clash.html" data-k="navisworks">Clash report template</a></li><li><a href="tool-raci.html" data-k="raci">Responsibility matrix</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP checklist</a></li></ul></div><div><h3>Grow</h3><ul><li><a href="jobs.html" data-k="careers vacancies">Jobs</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv score ats">Check resume score</a></li><li><a href="dashboard.html" data-k="account">Your dashboard</a></li><li><a href="employers.html" data-k="hiring post a job">For employers</a></li></ul></div></nav>
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Connect. Learn. Build. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Identity</h3><ul><li><a href="profile.html?id=me" data-k="edit profile">Your BIM profile</a></li><li><a href="portfolio-builder.html" data-k="projects images">Portfolio builder</a></li><li><a href="professionals.html" data-k="directory people">Explore professionals</a></li><li><a href="profile-checker.html" data-k="completeness">Profile checker</a></li><li><a href="settings.html" data-k="visibility consent">Privacy settings</a></li></ul></div><div><h3>Community</h3><ul><li><a href="feed.html" data-k="posts polls">Community feed</a></li><li><a href="questions.html" data-k="questions answers">BIM Q&amp;A</a></li><li><a href="groups.html" data-k="regional software discipline">Groups</a></li><li><a href="events.html" data-k="webinars workshops">Events</a></li><li><a href="challenges.html" data-k="leaderboard">Challenges</a></li><li><a href="messages.html" data-k="inbox">Messages</a></li></ul></div><div><h3>Learning</h3><ul><li><a href="learning.html" data-k="courses paths tutorials">Learning hub</a></li><li><a href="assessments.html" data-k="tests results">Assessments</a></li><li><a href="resources.html" data-k="templates families">BIM resources</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li><li><a href="tool-standards.html" data-k="iso 19650 pas 1192">Standards comparison</a></li></ul></div><div><h3>Career</h3><ul><li><a href="jobs.html" data-k="vacancies">BIM jobs</a></li><li><a href="my-jobs.html" data-k="saved jobs">Applications and alerts</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv analyzer">Resume score</a></li><li><a href="salary-explorer.html" data-k="pay">Salary explorer</a></li><li><a href="employers.html" data-k="hiring">For employers</a></li></ul></div><div><h3>Tools</h3><ul><li><a href="tools.html" data-k="utilities">All free tools</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP template</a></li><li><a href="tool-coordination.html" data-k="clash meeting">Coordination checklist</a></li><li><a href="tool-shortcuts.html" data-k="keyboard">Revit shortcuts</a></li><li><a href="tool-quantity.html" data-k="concrete rebar">Quantity calculator</a></li></ul></div></nav>
     <div class="foot__legal">
       <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
-      <span><a href="about.html">About</a> &nbsp; <a href="trust.html#guidelines">Guidelines</a> &nbsp; <a href="trust.html#privacy">Privacy</a> &nbsp; <a href="trust.html#terms">Terms</a></span>
+      <span class="foot__links"><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="trust.html#guidelines">Community rules</a><a href="trust.html#privacy">Privacy</a><a href="trust.html#terms">Terms</a><a href="trust.html#deletion">Data deletion</a><a href="trust.html#copyright">Copyright</a><a href="sitemap.html">Site map</a><a href="scope.html">Scope coverage</a></span>
     </div>
     
   </div>
@@ -106,92 +117,130 @@
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
+<dialog class="modal" id="report-dialog" aria-labelledby="report-title">
+  <form class="modal__in" id="report-form" novalidate>
+    <div class="modal__head"><h2 id="report-title">Report to the moderators</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="small muted">You are reporting: <b id="report-what"></b></p>
+    <fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600">Why?</legend>
+      <label class="check"><input type="radio" name="reason" value="Spam or advertising"> Spam or advertising</label><label class="check"><input type="radio" name="reason" value="Harassment or abuse"> Harassment or abuse</label><label class="check"><input type="radio" name="reason" value="Misinformation or unsafe technical advice"> Misinformation or unsafe technical advice</label><label class="check"><input type="radio" name="reason" value="Unauthorised or confidential content"> Unauthorised or confidential content</label><label class="check"><input type="radio" name="reason" value="Fake job or employer"> Fake job or employer</label><label class="check"><input type="radio" name="reason" value="Something else"> Something else</label>
+    </fieldset>
+    <div class="field"><label for="report-detail">Anything the moderators should know (optional)</label><textarea class="input" id="report-detail" name="detail" maxlength="600"></textarea></div>
+    <div class="row"><button class="btn" type="submit">Send report</button><span class="small muted">Your name is not shown to the person you report.</span></div>
+  </form>
+</dialog>
+<script src="assets/js/pages.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 
 <script>
 (function () {
   const B = BPC, D = B.D;
-  const id = B.qs('id') || 'me';
-  const FIELDS = [['name', 'Name', 8], ['headline', 'Headline', 10], ['disc', 'Discipline', 6], ['city', 'City', 4], ['country', 'Country', 4], ['exp', 'Years in BIM', 8], ['software', 'Software', 14], ['skills', 'Skills', 14], ['bio', 'About you', 12], ['portfolio', 'Portfolio link', 10], ['experience', 'Experience', 10]];
-  function completeness(p) {
-    let s = 0; const missing = [];
-    FIELDS.forEach(([k, l, w]) => { const v = p[k]; const ok = Array.isArray(v) ? v.length : v !== undefined && v !== '' && v !== null && !(k === 'exp' && Number(v) === 0 && !p.expSet); if (ok) s += w; else missing.push(l); });
-    return { pct: s, missing };
+  const id = B.qs('id');
+  if (id && id !== 'me') { location.replace('member.html?u=' + encodeURIComponent(id)); return; }
+  const LEVELS = ['Basic', 'Intermediate', 'Advanced', 'Expert'];
+  const PTYPES = ['Healthcare', 'Residential', 'Commercial', 'Mixed-use', 'Education', 'Hospitality', 'Data centre', 'Industrial', 'Transport', 'Infrastructure', 'Other'];
+  const SW = ['Revit', 'Navisworks', 'AutoCAD', 'Civil 3D', 'Tekla Structures', 'Dynamo', 'Solibri', 'ACC', 'BIM Collaborate Pro', 'Archicad', 'Rhino', 'Grasshopper', 'Synchro', 'InfraWorks', 'Python', 'Power BI'];
+  const MODELS = ['On-site', 'Hybrid', 'Remote', 'Open to any'];
+  const lines = v => Array.isArray(v) ? v : String(v || '').split(/\n|,/).map(s => s.trim()).filter(Boolean);
+  const e = B.esc;
+  let draft = null, dirty = false;
+
+  function vis(key, label, pv) {
+    return '<label class="switch vis"><input type="checkbox" data-pv="' + key + '"' + (pv[key] ? ' checked' : '') + '><span class="switch__track"></span><span>' + (label || 'Public') + '</span></label>';
   }
-  const listOf = v => Array.isArray(v) ? v : String(v || '').split(',').map(s => s.trim()).filter(Boolean);
-  function activity(pid) {
-    const qs = B.list('questions').filter(q => q.by === pid), as = B.list('answers').filter(a => a.by === pid), ps = B.list('posts').filter(p => p.by === pid);
-    const items = qs.map(q => ({ t: B.tsOf(q), h: 'Asked <a class="link" href="question.html?id=' + q.id + '">' + B.esc(q.title) + '</a>' })).concat(
-      as.map(a => { const q = B.list('questions').find(x => x.id === a.q) || {}; return { t: B.tsOf(a), h: 'Answered <a class="link" href="question.html?id=' + a.q + '#' + a.id + '">' + B.esc(q.title || 'a question') + '</a>' }; }),
-      ps.map(p => ({ t: B.tsOf(p), h: 'Posted in the feed: <a class="link" href="feed.html#post-' + p.id + '">' + B.esc(p.body.slice(0, 80)) + (p.body.length > 80 ? '...' : '') + '</a>' })));
-    return items.sort((a, b) => b.t - a.t);
+  function sec(idn, title, pvKey, inner, hint) {
+    return '<section class="card pf" id="sec-' + idn + '" aria-labelledby="h-' + idn + '"><div class="row row--between"><h2 class="h-sm" id="h-' + idn + '">' + title + '</h2>' + (pvKey ? vis(pvKey, null, draft.privacy) : '<span class="small muted">' + (hint || '') + '</span>') + '</div>' + inner + '</section>';
+  }
+  function field(name, label, val, opt) {
+    opt = opt || {};
+    const idf = 'pf-' + name;
+    const input = opt.area ? '<textarea class="input" id="' + idf + '" name="' + name + '"' + (opt.max ? ' maxlength="' + opt.max + '"' : '') + ' placeholder="' + e(opt.ph || '') + '">' + e(val || '') + '</textarea>'
+      : opt.select ? '<select class="input" id="' + idf + '" name="' + name + '">' + opt.select.map(o => { const v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return '<option value="' + e(v) + '"' + (String(val) === String(v) ? ' selected' : '') + '>' + e(t) + '</option>'; }).join('') + '</select>'
+      : '<input class="input" id="' + idf + '" name="' + name + '" value="' + e(val == null ? '' : val) + '"' + (opt.type ? ' type="' + opt.type + '"' : '') + (opt.req ? ' required' : '') + (opt.list ? ' list="' + opt.list + '"' : '') + ' placeholder="' + e(opt.ph || '') + '"' + (opt.type === 'number' ? ' min="0" max="50"' : '') + '>';
+    return '<div class="field' + (opt.full ? ' full' : '') + '"><label for="' + idf + '">' + label + '</label>' + input + (opt.hint ? '<span class="hint">' + opt.hint + '</span>' : '') + '</div>';
+  }
+  function form() {
+    const p = draft, pv = p.privacy;
+    const swl = p.swl && p.swl.length ? p.swl : (p.software || []).map(n => ({ n, lvl: 'Intermediate' }));
+    const port = B.get('portfolio', []);
+    return '<form class="stack-lg" id="pform" novalidate>' +
+      sec('personal', 'Personal', null, '<div class="form-grid">' + field('name', 'Display name', p.name, { req: true }) + field('headline', 'Headline', p.headline, { ph: 'MEP BIM Coordinator, healthcare projects' }) + field('city', 'City', p.city) + field('country', 'Country', p.country) + '</div>' +
+        '<div class="sub"><div class="row row--between"><b class="small">Optional contact details</b>' + vis('contact', 'Show to signed-in members', pv) + '</div><div class="form-grid">' + field('cemail', 'Contact email', p.cemail, { type: 'email' }) + field('phone', 'Phone', p.phone, { type: 'tel' }) + '</div><p class="small muted">Private by default. Name, headline and location show whenever your profile is public.</p></div>', 'Always shown when public') +
+      sec('professional', 'Professional', 'professional', '<div class="form-grid">' + field('disc', 'BIM discipline', p.disc, { select: D.LIVE.disciplines.map(d => [d.id, d.name]) }) + field('role', 'Current role', p.role, { ph: 'BIM Coordinator' }) + field('exp', 'Years in BIM', p.expSet ? p.exp : '', { type: 'number' }) + field('workModel', 'Preferred work model', p.workModel || '', { select: [['', 'Choose']].concat(MODELS) }) + '</div>') +
+      sec('software', 'Software and proficiency', 'software', '<datalist id="swlist">' + SW.map(s => '<option value="' + s + '">').join('') + '</datalist><ul class="stack-sm" id="swl">' + swl.map((s, i) => '<li class="swrow"><label class="visually-hidden" for="sw-n' + i + '">Software</label><input class="input input--sm" id="sw-n' + i + '" data-sw="n" list="swlist" value="' + e(s.n) + '" placeholder="Revit"><label class="visually-hidden" for="sw-l' + i + '">Proficiency</label><select class="input input--sm" id="sw-l' + i + '" data-sw="lvl">' + LEVELS.map(l => '<option' + (s.lvl === l ? ' selected' : '') + '>' + l + '</option>').join('') + '</select><button class="btn btn--ghost btn--xs" type="button" data-rm-sw="' + i + '">Remove</button></li>').join('') + '</ul><button class="btn btn--quiet btn--sm" type="button" id="add-sw" style="justify-self:start">' + B.icon('plus') + 'Add software</button>') +
+      sec('knowledge', 'BIM knowledge', 'knowledge', '<div class="chips" role="group" aria-label="Standards and practices">' + D.knowledge.map(k => '<label class="chipcheck"><input type="checkbox" name="knowledge" value="' + e(k) + '"' + ((p.knowledge || []).includes(k) ? ' checked' : '') + '><span>' + e(k) + '</span></label>').join('') + '</div>') +
+      sec('projects', 'Project experience', 'projects', '<div class="stack-md" id="projects">' + (p.projects || []).map((x, i) => '<div class="proj" data-proj="' + i + '"><div class="form-grid">' +
+          '<div class="field"><label for="pj-n' + i + '">Project</label><input class="input" id="pj-n' + i + '" data-pj="name" value="' + e(x.name) + '" placeholder="400-bed hospital, Riyadh"></div>' +
+          '<div class="field"><label for="pj-t' + i + '">Type</label><select class="input" id="pj-t' + i + '" data-pj="type">' + PTYPES.map(t => '<option' + (x.type === t ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></div>' +
+          '<div class="field"><label for="pj-r' + i + '">Your role</label><input class="input" id="pj-r' + i + '" data-pj="role" value="' + e(x.role) + '"></div>' +
+          '<div class="field"><label for="pj-y' + i + '">Year</label><input class="input" id="pj-y' + i + '" data-pj="year" value="' + e(x.year) + '" inputmode="numeric" placeholder="2025"></div>' +
+          '<div class="field full"><label for="pj-s' + i + '">Software used</label><input class="input" id="pj-s' + i + '" data-pj="software" value="' + e(x.software) + '"></div>' +
+          '<div class="field full"><label for="pj-d' + i + '">Responsibilities</label><textarea class="input" id="pj-d' + i + '" data-pj="resp" maxlength="600">' + e(x.resp) + '</textarea></div></div>' +
+          '<div class="row row--between"><label class="check"><input type="checkbox" data-pj="evidence"' + (x.evidence ? ' checked' : '') + '> I have permission to share these project details publicly</label><button class="btn btn--ghost btn--xs" type="button" data-rm-proj="' + i + '">Remove project</button></div></div>').join('') + '</div><button class="btn btn--quiet btn--sm" type="button" id="add-proj" style="justify-self:start">' + B.icon('plus') + 'Add a project</button><p class="small muted">Only projects you have permission to share appear on your public profile, even when this section is public.</p>') +
+      sec('skills', 'Skills and credentials', 'skills', '<div class="form-grid">' + field('skills', 'Technical skills', lines(p.skills).join(', '), { full: true, hint: 'Separate with commas. Used for job matching.', ph: 'Clash detection, Search sets, BEP authoring' }) + field('certs', 'Certifications', lines(p.certs).join('\n'), { area: true, ph: 'One per line, with year' }) + field('edu', 'Education', lines(p.edu).join('\n'), { area: true, ph: 'Degree, institution, year' }) + '</div>') +
+      sec('portfolio', 'Portfolio', 'portfolio', '<p class="small">' + (port.length ? B.plural(port.length, 'portfolio item') + ', ' + port.filter(x => x.consent && x.vis === 'public').length + ' public. ' : 'No portfolio items yet. ') + '<a class="link" href="portfolio-builder.html">Open the portfolio builder</a></p>' + field('portfolio', 'External portfolio link', p.portfolio, { type: 'url', ph: 'https://' })) +
+      sec('career', 'Career preferences', 'career', '<fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600">Target roles</legend><div class="chips">' + D.roles.map(r => '<label class="chipcheck"><input type="checkbox" name="targetRoles" value="' + e(r.title) + '"' + ((p.targetRoles || []).includes(r.title) ? ' checked' : '') + '><span>' + e(r.title) + '</span></label>').join('') + '</div></fieldset>' +
+        '<div class="form-grid">' + field('targetCountries', 'Target countries', lines(p.targetCountries).join(', '), { ph: 'UAE, Saudi Arabia, UK' }) + field('salary', 'Salary expectation', p.salary, { ph: 'Never shown publicly', hint: 'Always private. Used only when you choose to share it in an application.' }) + '</div>' +
+        '<div class="privacy-row"><span>Show the Open to work badge</span><label class="switch"><input type="checkbox" name="open"' + (p.open ? ' checked' : '') + '><span class="switch__track"></span><span class="visually-hidden">Open to work</span></label></div>') +
+      sec('about', 'About you', null, field('bio', 'Summary', p.bio, { area: true, max: 900, full: true, ph: 'Two or three sentences on the work you do and the problems you like solving.', hint: 'Shown when your profile is public. <a class="link" href="bio-generator.html">Draft one from your profile</a>.' }), 'Shown when public') +
+      sec('community', 'Community', 'community', '<p class="small muted">Your posts, answers, challenge entries and achievements. Switch off to keep them off your public profile; they still show where you posted them.</p>') +
+      '<section class="card pf" id="sec-visibility" aria-labelledby="h-vis"><h2 class="h-sm" id="h-vis">Profile visibility</h2>' +
+        '<div class="privacy-row"><span><b>Public profile</b><br><span class="muted">Appears in the professionals directory and at your public link.</span></span><label class="switch"><input type="checkbox" name="public"' + (p.public ? ' checked' : '') + '><span class="switch__track"></span><span class="visually-hidden">Public profile</span></label></div>' +
+        field('slug', 'Public link name', p.slug || B.slug(p.name), { hint: 'Your link on the live site: bimprofessionals.community/professionals/<b id="slug-out">' + e(p.slug || B.slug(p.name)) + '</b>/' }) +
+        '<div class="privacy-row"><span>Let employers I apply to open my resume</span>' + vis('resume', '', pv) + '</div>' +
+        '<p class="small muted">Candidate search by employers and sharing with CareerFlix are separate consents in <a class="link" href="settings.html#privacy">settings</a>. Both are off until you turn them on.</p></section>' +
+      '<div class="savebar"><button class="btn" type="submit">Save profile</button><a class="btn btn--quiet" href="member.html?u=me">' + B.icon('eye') + 'Preview public profile</a><span class="status" role="status" id="pstatus"></span></div></form>';
+  }
+  function collect() {
+    const f = B.$('#pform'); const d = Object.fromEntries(new FormData(f));
+    const p = Object.assign({}, B.get('profile', {}));
+    ['name', 'headline', 'city', 'country', 'cemail', 'phone', 'disc', 'role', 'workModel', 'portfolio', 'salary', 'bio'].forEach(k => p[k] = (d[k] || '').trim());
+    p.slug = B.slug(d.slug || p.name) || B.slug(p.name);
+    p.expSet = d.exp !== '' && d.exp != null; p.exp = p.expSet ? Number(d.exp) : undefined;
+    p.swl = B.$$('#swl .swrow').map(r => ({ n: B.$('[data-sw=n]', r).value.trim(), lvl: B.$('[data-sw=lvl]', r).value })).filter(x => x.n);
+    p.software = p.swl.map(x => x.n);
+    p.knowledge = B.$$('[name=knowledge]:checked', f).map(i => i.value);
+    p.targetRoles = B.$$('[name=targetRoles]:checked', f).map(i => i.value);
+    p.projects = B.$$('[data-proj]', f).map(r => { const o = {}; B.$$('[data-pj]', r).forEach(i => o[i.dataset.pj] = i.type === 'checkbox' ? i.checked : i.value.trim()); return o; });
+    p.skills = lines(d.skills); p.certs = lines(d.certs); p.edu = lines(d.edu); p.targetCountries = lines(d.targetCountries);
+    p.open = !!d.open; p.public = !!d.public;
+    p.privacy = Object.assign({}, p.privacy); B.$$('[data-pv]', f).forEach(i => p.privacy[i.dataset.pv] = i.checked);
+    return p;
+  }
+  function meter() {
+    const c = B.completeness(draft || B.get('profile', {}));
+    B.$('#pc-card').innerHTML = '<div class="row row--between"><h2 class="card__title">Profile ' + c.pct + '% complete</h2><a class="link small" href="profile-checker.html">Why?</a></div><div class="bar"><span style="--v:' + c.pct + '"></span></div><ul class="seclist">' + c.secs.map(s => '<li class="' + (s.ok ? 'ok' : '') + '"><a href="#sec-' + s.id + '">' + (s.ok ? B.icon('check') : '<span class="dot" aria-hidden="true"></span>') + s.label + '</a></li>').join('') + '</ul>';
   }
   function render() {
-    const mine = id === 'me';
-    if (mine && !B.user()) { B.$('#pv').innerHTML = '<div class="empty" style="margin-top:var(--space-2xl)"><h1 style="font-size:var(--text-section)">Create your BIM profile</h1><p>Join free to build a profile, choose what is public and get matched to roles.</p><a class="btn" href="join.html">Join free</a></div>'; return; }
-    const p = mine ? B.me() : B.person(id);
-    if (!mine && p.ex && !B.examples()) { B.$('#pv').innerHTML = '<div class="empty" style="margin-top:var(--space-2xl)"><h1 style="font-size:var(--text-section)">Profile not shown</h1><p>This is an example profile and examples are hidden.</p><a class="btn btn--sm" href="professionals.html">Live directory</a></div>'; return; }
-    document.title = B.label(p) + ' | Professionals';
-    B.$('#crumb').textContent = mine ? 'Your profile' : B.label(p);
-    const priv = (mine ? B.get('profile', {}).privacy : null) || { exp: true, skills: true, activity: true };
-    const sw = listOf(p.software), sk = listOf(p.skills);
-    B.$('#ph').innerHTML = '<div class="profile-head">' + B.av(p, 'lg') + '<div class="stack-sm"><h1 style="max-width:none">' + B.esc(B.label(p)) + '</h1><p class="lead" style="max-width:none">' + B.esc(p.headline || (B.DISC[p.disc] || {}).name || '') + (p.city ? ', ' + B.esc(p.city) : '') + (p.country && !p.ex ? ', ' + B.esc(p.country) : '') + '</p><div class="row">' + (p.real ? '<span class="badge badge--accent">Live profile on bimprofessionals.community</span>' : '') + B.exBadge(p) + (p.open ? '<span class="badge badge--ok">Open to work</span>' : '') + (mine ? '<span class="badge badge--plain">' + (B.get('profile', {}).public ? 'Public' : 'Private') + '</span>' : '') + '</div></div>' +
-      (mine ? '<a class="btn btn--quiet" href="#edit">' + 'Edit profile</a>' : '<a class="btn" href="messages.html?to=' + encodeURIComponent(p.id) + '">' + B.icon('mail') + 'Message</a>') + '</div>';
-    const acts = activity(p.id).slice(0, 8);
-    const groups = D.groups.filter(g => (B.examples() && g.members.includes(p.id)) || (mine && B.get('groups', []).includes(g.id)));
-    const entries = B.list('challenges').flatMap(c => (c.entries || []).concat(B.get('entries', {})[c.id] && mine ? [B.get('entries', {})[c.id]] : []).filter(e => e.by === p.id).map(e => ({ c, e })));
-    let main = '';
-    if (p.bio) main += '<section><h2 class="h-sm">About</h2><p class="lead" style="margin-top:var(--space-sm)">' + B.esc(p.bio) + '</p></section>';
-    if (p.experience && (priv.exp || !mine)) main += '<section><h2 class="h-sm">Experience</h2><p class="post__body" style="margin-top:var(--space-sm)">' + B.esc(p.experience) + '</p></section>';
-    main += '<section><h2 class="h-sm">Community activity</h2>' + (acts.length ? '<ul class="stack-sm" style="margin-top:var(--space-md)">' + acts.map(a => '<li class="actrow small"><span>' + a.h + '</span><span class="muted">' + B.timeAgo(a.t) + '</span></li>').join('') + '</ul>' : '<p class="muted" style="margin-top:var(--space-sm)">No public activity yet.</p>') + '</section>';
-    if (entries.length) main += '<section><h2 class="h-sm">Challenge entries</h2><ul class="stack-sm" style="margin-top:var(--space-md)">' + entries.map(x => '<li class="small"><a class="link" href="challenges.html#' + x.c.id + '">' + B.esc(x.c.title) + '</a>: ' + B.esc(x.e.title) + '</li>').join('') + '</ul></section>';
-    if (mine) main += editor();
-    B.$('#pmain').innerHTML = main;
-    let side = '<div class="card card--tint"><dl class="kv"><dt>Discipline</dt><dd>' + B.esc((B.DISC[p.disc] || {}).name || '') + '</dd><dt>Experience</dt><dd>' + (p.exp != null ? p.exp + ' years' : 'Not shared') + '</dd>' + (p.stage ? '<dt>Career stage</dt><dd>' + B.esc(p.stage) + '</dd>' : '') + '<dt>Contact</dt><dd>Never shown publicly</dd></dl></div>';
-    if (sw.length || sk.length) side += '<div class="card"><h2 class="card__title">Software and skills</h2><div class="tags">' + sw.map(s => '<span class="tag">' + B.esc(s) + '</span>').join('') + sk.map(s => '<span class="tag">' + B.esc(s) + '</span>').join('') + '</div></div>';
-    if (groups.length) side += '<div class="card"><h2 class="card__title">Groups</h2><ul class="stack-sm">' + groups.map(g => '<li><a class="link small" href="group.html?id=' + g.id + '">' + B.esc(g.name) + '</a></li>').join('') + '</ul></div>';
-    if (mine) { const c = completeness(B.get('profile', {})); side = '<div class="card meter"><h2 class="card__title">Profile ' + c.pct + '% complete</h2><div class="bar"><span style="--v:' + c.pct + '"></span></div>' + (c.missing.length ? '<p class="small muted">Add: ' + c.missing.join(', ') + '.</p>' : '<p class="small">Complete profiles get better job matches.</p>') + '</div>' + side; }
-    B.$('#pside').innerHTML = side;
-    if (mine) bindEditor();
+    if (!B.user()) { B.$('#pv').innerHTML = '<div class="empty"><h2 class="h-sm">Create your BIM profile</h2><p>Join free to build a profile, choose what is public and get matched to roles.</p><a class="btn btn--sm" href="join.html">Join free</a></div>'; B.$('#pc-card').hidden = true; return; }
+    draft = draft || Object.assign({}, B.get('profile', {}));
+    draft.privacy = Object.assign({ professional: true, software: true, knowledge: true, projects: true, skills: true, portfolio: true, career: false, community: true, contact: false, resume: false }, draft.privacy);
+    B.$('#pv').innerHTML = form();
+    meter();
+    if (location.hash && render.jump !== true) { render.jump = true; const t = B.$(location.hash === '#edit' ? '#pform' : location.hash); if (t) t.scrollIntoView(); }
   }
-  function editor() {
-    const p = B.get('profile', {}), pv = p.privacy || {};
-    const sw = s => '<label class="switch"><input type="checkbox" name="pv-' + s[0] + '"' + (pv[s[0]] ? ' checked' : '') + '><span class="switch__track"></span><span>' + s[1] + '</span></label>';
-    return '<section id="edit" class="card" style="scroll-margin-top:96px"><h2 class="h-sm">Edit your profile</h2><form class="stack-md" id="pform" novalidate><div class="form-grid">' +
-      '<div class="field"><label for="pf-name">Name</label><input class="input" id="pf-name" name="name" value="' + B.esc(p.name || '') + '" required></div>' +
-      '<div class="field"><label for="pf-head">Headline</label><input class="input" id="pf-head" name="headline" value="' + B.esc(p.headline || '') + '" placeholder="MEP BIM Coordinator"></div>' +
-      '<div class="field"><label for="pf-disc">Discipline</label><select class="input" id="pf-disc" name="disc">' + D.LIVE.disciplines.map(d => '<option value="' + d.id + '"' + (p.disc === d.id ? ' selected' : '') + '>' + d.name + '</option>').join('') + '</select></div>' +
-      '<div class="field"><label for="pf-exp">Years in BIM</label><input class="input" id="pf-exp" name="exp" type="number" min="0" max="50" value="' + B.esc(p.exp != null ? p.exp : '') + '"></div>' +
-      '<div class="field"><label for="pf-city">City</label><input class="input" id="pf-city" name="city" value="' + B.esc(p.city || '') + '"></div>' +
-      '<div class="field"><label for="pf-country">Country</label><input class="input" id="pf-country" name="country" value="' + B.esc(p.country || '') + '"></div>' +
-      '<div class="field full"><label for="pf-sw">Software</label><input class="input" id="pf-sw" name="software" value="' + B.esc(listOf(p.software).join(', ')) + '" placeholder="Revit, Navisworks, Dynamo"><span class="hint">Separate with commas. Used for job matching.</span></div>' +
-      '<div class="field full"><label for="pf-sk">Skills</label><input class="input" id="pf-sk" name="skills" value="' + B.esc(listOf(p.skills).join(', ')) + '" placeholder="Clash detection, ISO 19650, BEP authoring"></div>' +
-      '<div class="field full"><label for="pf-bio">About you</label><textarea class="input" id="pf-bio" name="bio" maxlength="600">' + B.esc(p.bio || '') + '</textarea></div>' +
-      '<div class="field full"><label for="pf-xp">Experience</label><textarea class="input" id="pf-xp" name="experience" placeholder="Role, company, years and the projects you worked on">' + B.esc(p.experience || '') + '</textarea></div>' +
-      '<div class="field full"><label for="pf-port">Portfolio link</label><input class="input" id="pf-port" name="portfolio" type="url" value="' + B.esc(p.portfolio || '') + '" placeholder="https://"></div></div>' +
-      '<fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600;margin-bottom:var(--space-xs)">Privacy</legend>' +
-      '<div class="privacy-row"><span>Show my profile in the professionals directory</span><label class="switch"><input type="checkbox" name="public"' + (p.public ? ' checked' : '') + '><span class="switch__track"></span><span class="visually-hidden">Public profile</span></label></div>' +
-      '<div class="privacy-row"><span>Open to work badge</span><label class="switch"><input type="checkbox" name="open"' + (p.open ? ' checked' : '') + '><span class="switch__track"></span><span class="visually-hidden">Open to work</span></label></div>' +
-      '<div class="privacy-row"><span>Show experience to members</span>' + sw(['exp', '']) + '</div>' +
-      '<div class="privacy-row"><span>Let verified employers see my contact details after I apply</span>' + sw(['contact', '']) + '</div>' +
-      '<p class="small muted">Email, phone and salary expectations are never shown on your public profile.</p></fieldset>' +
-      '<div class="row"><button class="btn" type="submit">Save profile</button><span class="status" role="status"></span></div></form></section>';
-  }
-  function bindEditor() {
-    const f = B.$('#pform'); if (!f) return;
-    f.addEventListener('submit', e => {
-      e.preventDefault(); if (!B.validate(f)) return;
-      const d = Object.fromEntries(new FormData(f));
-      const old = B.get('profile', {});
-      const p = Object.assign({}, old, { name: d.name.trim(), headline: d.headline.trim(), disc: d.disc, exp: d.exp === '' ? undefined : Number(d.exp), expSet: d.exp !== '', city: d.city.trim(), country: d.country.trim(), software: listOf(d.software), skills: listOf(d.skills), bio: d.bio.trim(), experience: d.experience.trim(), portfolio: d.portfolio.trim(), public: !!d.public, open: !!d.open, privacy: { exp: !!d['pv-exp'], contact: !!d['pv-contact'] } });
-      B.set('profile', p); B.upd('user', null, u => Object.assign(u || {}, { name: p.name, disc: p.disc, country: p.country, city: p.city }));
-      B.toast('Profile saved.');
-    });
-  }
+  B.$('#pv').addEventListener('click', ev => {
+    const t = ev.target.closest('button'); if (!t || t.type === 'submit') return;
+    if (t.id === 'add-sw') { draft = collect(); draft.swl.push({ n: '', lvl: 'Intermediate' }); render(); B.$$('#swl [data-sw=n]').pop().focus(); }
+    if (t.dataset.rmSw != null) { draft = collect(); const all = B.$$('#swl .swrow'); const i = all.indexOf(t.closest('.swrow')); draft.swl = B.$$('#swl .swrow').map(r => ({ n: B.$('[data-sw=n]', r).value.trim(), lvl: B.$('[data-sw=lvl]', r).value })).filter((x, j) => j !== i); render(); }
+    if (t.id === 'add-proj') { draft = collect(); draft.projects.push({ name: '', type: 'Healthcare', role: '', year: '', software: '', resp: '', evidence: false }); render(); B.$$('#projects [data-pj=name]').pop().focus(); }
+    if (t.dataset.rmProj != null) { if (!confirm('Remove this project?')) return; draft = collect(); draft.projects.splice(Number(t.dataset.rmProj), 1); render(); }
+  });
+  B.$('#pv').addEventListener('input', ev => {
+    dirty = true; const st = B.$('#pstatus'); if (st) { st.textContent = 'Unsaved changes'; st.className = 'status'; }
+    if (ev.target.name === 'slug' || ev.target.name === 'name') B.$('#slug-out').textContent = B.slug(B.$('#pf-slug').value || B.$('#pf-name').value);
+  });
+  B.$('#pv').addEventListener('change', () => { if (B.$('#pform')) { draft = collect(); meter(); } });
+  B.$('#pv').addEventListener('submit', ev => {
+    ev.preventDefault(); const f = ev.target; if (!B.validate(f)) return;
+    const p = collect(); draft = p; dirty = false;
+    B.set('profile', p); B.upd('user', null, u => Object.assign(u || {}, { name: p.name, disc: p.disc, country: p.country, city: p.city }));
+    const st = B.$('#pstatus'); st.textContent = 'Saved ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '.'; st.className = 'status is-ok';
+    meter();
+  });
+  addEventListener('beforeunload', ev => { if (dirty) { ev.preventDefault(); ev.returnValue = ''; } });
   render();
-  B.on(k => { if (/examples|questions|answers|posts|groups|entries/.test(k) || (k === 'user' && id !== 'me')) render(); if ((k === 'profile' || k === 'user') && id === 'me' && !(document.activeElement && document.activeElement.closest('#pform'))) render(); });
-  if (location.hash === '#edit') setTimeout(() => { const e = B.$('#edit'); if (e) e.scrollIntoView(); }, 60);
+  B.on(k => { if (k === 'user') { draft = null; render(); } if (k === 'portfolio' && !dirty) { draft = null; render(); } });
 })();
 </script>
 </body>
