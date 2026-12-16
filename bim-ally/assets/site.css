@@ -308,3 +308,18 @@ footer a:hover{color:#fff}
 }
 @media (max-width:600px){.grid-3,.grid-4{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* three conversion paths (strategy §13) */
+.paths3{background:var(--sand-2);padding:2.4rem 0;border-top:1px solid var(--line)}
+.paths3 .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.paths3 .hand{grid-column:1/-1;font-size:1.45rem;margin-bottom:.2rem}
+.paths3 a{position:relative;display:flex;flex-direction:column;gap:.15rem;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:1.2rem 3rem 1.2rem 1.3rem;transition:all .25s}
+.paths3 a:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-3px)}
+.paths3 a span{font-size:.72rem;color:var(--clay)}
+.paths3 a b{font-family:"Bricolage Grotesque";font-size:1.15rem}
+.paths3 a small{color:var(--muted);font-size:.85rem}.paths3 a:hover small{color:#aab7c0}
+.paths3 a svg{position:absolute;right:1.1rem;top:1.2rem;width:20px;color:var(--clay)}
+@media (max-width:980px){.paths3 .wrap{grid-template-columns:1fr}}
+/* legal */
+.legal{max-width:760px}.legal h2{font-size:1.5rem;margin:2.2rem 0 .7rem}.legal p,.legal li{color:var(--muted);margin-bottom:.8rem}.legal ul{padding-left:1.2rem}
+.ind-row .pills{margin-top:1rem}

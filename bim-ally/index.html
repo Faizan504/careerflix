@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIM Ally | BIM Staffing, Outsourcing &amp; BIM Services Dubai</title>
 <meta name="description" content="Dubai-based BIM staffing and outsourcing partner offering onsite and remote BIM engineers, dedicated BIM teams, modeling, coordination and project delivery across the UAE and GCC.">
+<link rel="canonical" href="https://bim-ally.com/">
+<meta property="og:title" content="BIM Ally | BIM Staffing, Outsourcing &amp; BIM Services Dubai"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -67,13 +69,14 @@ h1,h2,h3,h4{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter
 .hero-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=2000&q=70") center/cover;opacity:.22;filter:grayscale(.3)}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 50%,#000 30%,transparent 75%)}
 .hero-inner{position:relative;flex:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:2rem;padding-top:120px;padding-bottom:60px}
-.kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.85rem;color:#c9d3da;margin-bottom:1.4rem}
+.kicker{font:inherit;font-weight:500;letter-spacing:0;line-height:1.4;display:inline-flex;align-items:center;gap:.6rem;font-size:.85rem;color:#c9d3da;margin-bottom:1.4rem}
 .kicker i{width:28px;height:1px;background:var(--clay)}
-.hero h1{font-size:clamp(2.6rem,5.6vw,5rem);font-weight:800}
-.hero h1 .u{position:relative;white-space:nowrap}
-.hero h1 .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.35em}
+.hero .hero-title{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter-spacing:-.02em;font-size:clamp(2.6rem,5.6vw,5rem);font-weight:800}
+.hero .hero-title .u{position:relative;white-space:nowrap}
+.hero .hero-title .u svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.35em}
 .hero p.lead{font-size:1.15rem;color:#cfd8de;max-width:34rem;margin:1.6rem 0 2.2rem}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+.team-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;font-family:"Caveat",cursive;font-size:1.45rem;color:#ffb199}.team-link svg{width:18px}.team-link:hover{color:#fff}
 .hero-proof{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.4rem;font-size:.86rem;color:#aab7c0}
 .hero-proof span{display:flex;align-items:center;gap:.45rem}
 .hero-proof svg{width:16px;height:16px;color:var(--clay)}
@@ -234,6 +237,27 @@ input[type=range]{accent-color:var(--clay);padding:0;background:none;border:0}
 .ind h4{font-size:1.2rem;margin-bottom:.25rem}
 .ind p{font-size:.86rem;color:var(--muted)}
 
+/* ---------- PORTFOLIO ---------- */
+.portfolio{padding:2rem 0 6rem}
+.pf-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:1rem}
+.pf{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem;isolation:isolate}
+.pf.big{grid-row:span 2}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.pf::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(15,28,38,.9));z-index:-1}
+.pf:hover img{transform:scale(1.07)}
+.pf span{font:600 .7rem "JetBrains Mono";color:#ffb199}
+.pf h3{font-size:1.35rem;margin:.2rem 0}.pf p{font-size:.86rem;color:#cfd8de}
+@media (max-width:980px){.pf-grid{grid-template-columns:1fr;grid-template-rows:none}.pf{min-height:240px}.pf.big{grid-row:auto}}
+/* ---------- THREE PATHS ---------- */
+.paths3{background:var(--sand-2);padding:2.4rem 0;border-top:1px solid var(--line)}
+.paths3 .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.paths3 .hand{grid-column:1/-1;font-size:1.45rem}
+.paths3 a{position:relative;display:flex;flex-direction:column;gap:.15rem;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:1.2rem 3rem 1.2rem 1.3rem;transition:all .25s}
+.paths3 a:hover{background:var(--ink);color:#fff;transform:translateY(-3px)}
+.paths3 a span{font:600 .72rem "JetBrains Mono";color:var(--clay)}.paths3 a b{font-family:"Bricolage Grotesque";font-size:1.15rem}
+.paths3 a small{color:var(--muted);font-size:.85rem}.paths3 a svg{position:absolute;right:1.1rem;top:1.2rem;width:20px;color:var(--clay)}
+@media (max-width:980px){.paths3 .wrap{grid-template-columns:1fr}}
+
 /* ---------- SOFTWARE ---------- */
 .software{padding:5rem 0;background:var(--sand)}
 .sw-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:2.5rem}
@@ -326,7 +350,7 @@ footer a:hover{color:#fff}
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav">
   <div class="wrap">
-    <a href="#" class="logo" aria-label="BIM Ally home">
+    <a href="index.html" class="logo" aria-label="BIM Ally home">
       <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
         <path d="M6 30 20 8l14 22" stroke="#e0562b" stroke-width="3.2" stroke-linejoin="round"/>
         <path d="M12 30h16M15 24h10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
@@ -348,20 +372,21 @@ footer a:hover{color:#fff}
   </div>
 </nav>
 
-<div id="mm" class="mm"><a href="about.html">About</a><a href="bim-services.html">BIM Services</a><a href="bim-staffing-services.html">BIM Staffing</a><a href="bim-project-delivery.html">Project Delivery</a><a href="industries.html">Industries</a><a href="projects.html">Projects</a><a href="resources.html">Resources</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="hire-bim-engineers.html">Hire BIM Professionals</a></div>
+<div id="mm" class="mm"><a href="about.html">About</a><a href="bim-services.html">BIM Services</a><a href="bim-staffing-services.html">BIM Staffing</a><a href="bim-project-delivery.html">Project Delivery</a><a href="industries.html">Industries</a><a href="projects.html">Projects</a><a href="resources.html">Resources</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a href="dedicated-bim-team.html">Dedicated BIM Teams</a><a class="btn btn-primary" href="hire-bim-engineers.html">Hire BIM Professionals</a></div>
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="wrap hero-inner">
     <div>
-      <div class="kicker hero-in"><i></i> Dubai-based &nbsp;·&nbsp; Working across the UAE &amp; GCC</div>
-      <h1 class="hero-in">Your extended <span class="u">BIM team.<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path id="scribble" d="M4 20 C 60 6, 140 4, 296 14 M20 26 C 110 16, 200 16, 280 22" stroke="#e0562b" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span><br>Your projects, delivered.</h1>
-      <p class="lead hero-in">BIM engineers who join your team on site or remotely, and full BIM delivery when you'd rather hand the work over. Architecture, structure, MEP and infrastructure, for consultants, contractors and developers.</p>
+      <h1 class="kicker hero-in"><i></i> Your extended BIM team for staffing, outsourcing &amp; project delivery</h1>
+      <p class="hero-title hero-in">Your extended <span class="u">BIM team.<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path id="scribble" d="M4 20 C 60 6, 140 4, 296 14 M20 26 C 110 16, 200 16, 280 22" stroke="#e0562b" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span><br>Your projects, delivered.</p>
+      <p class="lead hero-in"><b style="color:#fff">BIM services, dedicated BIM professionals and complete project delivery across the UAE &amp; GCC.</b> BIM engineers who join your team on site or remotely, and full BIM delivery when you'd rather hand the work over. Architecture, structure, MEP and infrastructure, for consultants, contractors and developers.</p>
       <div class="hero-ctas hero-in">
         <a href="#hire" class="btn btn-primary">Hire BIM Professionals <i data-lucide="users"></i></a>
-        <a href="contact.html#proposal" class="btn btn-ghost">Request a BIM Proposal <i data-lucide="file-text"></i></a>
+        <a href="contact.html#proposal" class="btn btn-ghost">Request BIM Proposal <i data-lucide="file-text"></i></a>
       </div>
+      <a href="dedicated-bim-team.html#team-form" class="hero-in team-link">or build a dedicated BIM team <i data-lucide="arrow-right"></i></a>
       <div class="hero-proof hero-in">
         <span><i data-lucide="map-pin"></i> Dubai-based</span>
         <span><i data-lucide="hard-hat"></i> Onsite &amp; remote teams</span>
@@ -390,7 +415,7 @@ footer a:hover{color:#fff}
     <h2 class="rv">How can we support your project?</h2>
     <div class="chips rv">
       <a class="chip" href="hire-bim-engineers.html"><i data-lucide="user-plus"></i>Hire BIM Engineers</a>
-      <a class="chip" href="bim-modeling-outsourcing.html"><i data-lucide="package-check"></i>Outsource BIM Projects</a>
+      <a class="chip" href="bim-modeling-services.html"><i data-lucide="package-check"></i>Outsource BIM Projects</a>
       <a class="chip" href="architectural-bim.html"><i data-lucide="box"></i>BIM Modeling</a>
       <a class="chip" href="bim-coordination.html"><i data-lucide="git-merge"></i>BIM Coordination</a>
       <a class="chip" href="shop-drawings.html"><i data-lucide="ruler"></i>Shop Drawings</a>
@@ -605,6 +630,23 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- ============ PORTFOLIO ============ -->
+<section class="portfolio" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="rv">Project portfolio.</h2>
+      <p class="rv">A few of the scopes our teams deliver. <a href="projects.html" style="color:var(--clay);font-weight:600">See the full portfolio →</a><br><span class="sample">SAMPLE · REPLACE WITH APPROVED PROJECTS</span></p>
+    </div>
+    <div class="pf-grid">
+      <a href="projects.html" class="pf big rv"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1100&q=72" alt="Mixed-use tower" loading="lazy"><span>COORDINATION · DUBAI</span><h3>Mixed-use tower</h3><p>6-discipline weekly coordination, design to construction.</p></a>
+      <a href="projects.html" class="pf rv"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=72" alt="Hospital wing" loading="lazy"><span>MEP BIM · DUBAI</span><h3>Hospital wing</h3><p>Full MEP model incl. medical gases.</p></a>
+      <a href="projects.html" class="pf rv"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=72" alt="Villa community" loading="lazy"><span>ARCHITECTURAL · ABU DHABI</span><h3>Villa community</h3><p>6 typologies, automated sheets.</p></a>
+      <a href="projects.html" class="pf rv"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=72" alt="Logistics warehouse" loading="lazy"><span>STRUCTURAL · JEBEL ALI</span><h3>Logistics warehouse</h3><p>Steel model &amp; erection drawings.</p></a>
+      <a href="projects.html" class="pf rv"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=72" alt="Office refurbishment" loading="lazy"><span>SCAN-TO-BIM · DIFC</span><h3>Office refurbishment</h3><p>3 floors from point cloud.</p></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ SOFTWARE ============ -->
 <section class="software">
   <div class="wrap">
@@ -681,27 +723,35 @@ footer a:hover{color:#fff}
       <p>Tell us what you're building and where you're stretched. We'll come back with people or a plan, usually within one working day.</p>
       <div class="hero-ctas">
         <a href="#hire" class="btn btn-primary">Hire BIM Professionals <i data-lucide="users"></i></a>
-        <a href="contact.html#proposal" class="btn btn-ghost">Request Project Proposal <i data-lucide="mail"></i></a>
+        <a href="dedicated-bim-team.html#team-form" class="btn btn-ghost">Build a Dedicated Team <i data-lucide="users-round"></i></a>
+        <a href="contact.html#proposal" class="btn btn-ghost">Outsource a BIM Project <i data-lucide="file-text"></i></a>
       </div>
     </div>
   </div>
 </section>
+
+<section class="paths3"><div class="wrap">
+  <p class="hand">three ways in. pick the one that sounds like you →</p>
+  <a href="hire-bim-engineers.html"><span>01</span><b>Hire BIM Professionals</b><small>Need one or more BIM resources</small><i data-lucide="arrow-up-right"></i></a>
+  <a href="dedicated-bim-team.html#team-form"><span>02</span><b>Build a Dedicated BIM Team</b><small>Need ongoing or multi-discipline capacity</small><i data-lucide="arrow-up-right"></i></a>
+  <a href="contact.html#proposal"><span>03</span><b>Outsource a BIM Project</b><small>Need a defined scope and deliverables</small><i data-lucide="arrow-up-right"></i></a>
+</div></section>
 
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="#" class="logo" style="color:#fff;margin-bottom:1rem">
+        <a href="index.html" class="logo" style="color:#fff;margin-bottom:1rem">
           <svg class="logo-mark" viewBox="0 0 40 40" fill="none"><path d="M6 30 20 8l14 22" stroke="#e0562b" stroke-width="3.2" stroke-linejoin="round"/><path d="M12 30h16M15 24h10" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>BIM&nbsp;Ally</a>
         <p style="max-width:28ch">Your BIM Ally. Every step of the way. BIM staffing, outsourcing and project delivery from Dubai.</p>
         <p class="mono" style="margin-top:1rem;font-size:.8rem">Dubai: <span id="footClock">--:--</span> GST</p>
       </div>
       <div><h5>Services</h5><ul><li><a href="architectural-bim.html">Architectural BIM</a></li><li><a href="structural-bim.html">Structural BIM</a></li><li><a href="mep-bim-services.html">MEP BIM</a></li><li><a href="bim-coordination.html">BIM Coordination</a></li><li><a href="scan-to-bim.html">Scan-to-BIM</a></li></ul></div>
       <div><h5>Staffing</h5><ul><li><a href="onsite-bim-staffing.html">Onsite BIM Staffing</a></li><li><a href="remote-bim-engineers.html">Remote BIM Engineers</a></li><li><a href="dedicated-bim-team.html">Dedicated BIM Teams</a></li><li><a href="bim-team-augmentation.html">Team Augmentation</a></li><li><a href="careers.html">Careers</a></li></ul></div>
-      <div><h5>Company</h5><ul><li><a href="about.html">About BIM Ally</a></li><li><a href="projects.html">Projects</a></li><li><a href="resources.html">BIM Insights</a></li><li><a href="#">Company Profile (PDF)</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About BIM Ally</a></li><li><a href="projects.html">Projects</a></li><li><a href="resources.html">BIM Insights</a></li><li><a href="assets/BIM-Ally-Company-Profile.pdf" download>Company Profile (PDF)</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="yr"></span> BIM Ally. Dubai, United Arab Emirates.</span><span><a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+    <div class="foot-bottom"><span>© <span id="yr"></span> BIM Ally. Dubai, United Arab Emirates.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="sitemap.xml">Sitemap</a></span></div>
   </div>
 </footer>
 

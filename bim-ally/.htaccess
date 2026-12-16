@@ -1,0 +1,10 @@
+# Apache: serve clean URLs (/bim-services/ -> bim-services.html) and redirect .html to clean URLs
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^_build/ - [F,L]
+RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?] [NC]
+RewriteCond %1 !^(index|404)$
+RewriteRule ^ /%1/ [R=301,L]
+RewriteRule ^([a-z0-9-]+)/?$ $1.html [L]

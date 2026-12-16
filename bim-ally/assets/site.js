@@ -43,6 +43,10 @@
   document.querySelectorAll('input[type=date]').forEach(d => { if (!d.value) d.value = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10); });
   document.querySelectorAll('.form form').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
+    for (const inp of f.querySelectorAll('input[type=file][data-max-mb]')) {
+      const total = [...inp.files].reduce((n, x) => n + x.size, 0), max = +inp.dataset.maxMb * 1048576;
+      if (total > max) { alert(`Files are too large: please keep uploads under ${inp.dataset.maxMb} MB, or send a download link in the notes.`); return; }
+    }
     if (f.querySelector('.hp')?.value) return; // honeypot
     // TODO: POST to CRM / sales inbox endpoint (see strategy §10)
     f.closest('.form').classList.add('sent'); f.closest('.form').scrollIntoView({ behavior: 'smooth', block: 'center' });

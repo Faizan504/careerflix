@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import *  # noqa
-from layout import _checks
+from layout import _checks, _opts
 from services import SERVICE_PAGES, SAMPLE
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -94,8 +94,8 @@ body = hero([(None, "BIM Services")], "BIM services, <em>discipline by disciplin
             "towers", "tower", ["Revit", "Navisworks", "Tekla", "Civil 3D", "ACC", "ISO 19650"], ("drag to rotate", "every discipline, one model"), legend([("Structure", "#e0562b"), ("Envelope", "#9fc4dc")]))
 body += f'''
 <section class="s"><div class="wrap">
-  {sec_head("Eight services. One coordinated model.", "Each service works on its own, but they're designed to fit together, so your architectural, structural and MEP models actually agree.")}
-  {cards(svc_cards, 4)}
+  {sec_head("Nine services. One coordinated model.", "Each service works on its own, but they're designed to fit together, so your architectural, structural and MEP models actually agree.")}
+  {cards(svc_cards, 3)}
 </div></section>
 <section class="s bg-ink"><div class="wrap">
   {sec_head("Three ways to buy the same expertise.", "Every service on this page is available as a managed package or as people who join your team.")}
@@ -203,7 +203,7 @@ for s in STAFF:
     <p class="rv">Fill in what you know. A real person in Dubai reads every request and replies within one working day.</p>
     <span class="hand rv">rough answers are fine. we'll ask.</span>
     <p class="rv mono" style="font-size:.85rem;margin-top:1.4rem"><span class="dot"></span>Dubai <span data-live="clock">--:--</span> · <span data-live="office">…</span></p></div>
-  {staffing_form()}
+  {team_form() if s["slug"] == "dedicated-bim-team.html" else staffing_form()}
 </div></section>
 {faq(s["faqs"], f"{s['name']} FAQs.")}
 {cta(primary=("#staffing-form", "Request BIM Resources", "users"), related=rel([x for x in ["onsite-bim-staffing.html", "remote-bim-engineers.html", "dedicated-bim-team.html", "bim-team-augmentation.html"] if x != s["slug"]]))}'''
@@ -301,6 +301,13 @@ COMMERCIAL = f'''<div class="grid-3">
   <div class="card rv">{i("timer")}<h3>Time &amp; materials</h3><p>For evolving scopes. Transparent weekly reporting of hours against progress.</p></div>
 </div>'''
 
+DELIVERY_STEPS = [("Enquiry & discovery", "Project context, objectives and available inputs understood."),
+                  ("Scope definition", "Disciplines, exclusions, deliverables, LOD/LOI and assumptions confirmed."),
+                  ("Proposal & mobilization", "Commercial terms, milestones, responsibilities and channels agreed."),
+                  ("Production", "Models and drawings developed to the agreed standards and workflows."),
+                  ("QA/QC & coordination", "Model quality reviewed, issues resolved, checks recorded."),
+                  ("Submission & closeout", "Deliverables submitted, comments tracked, scope closed.")]
+
 DELIV = [
   dict(slug="bim-project-delivery.html", name="BIM Project Delivery", crumb="Project Delivery", bg="towers", variant="tower",
        title="BIM Project Delivery & Outsourcing UAE | End-to-End BIM | BIM Ally",
@@ -311,18 +318,21 @@ DELIV = [
               "That's what project delivery is. We scope it with you, staff it, manage it, check it and deliver it, reporting progress against milestones you can hold us to."],
        hand="one contact. one schedule. one model.",
        what=[("package-check", "End-to-end BIM delivery", "All disciplines from kickoff to final model.", "bim-project-delivery.html"),
-             ("box", "BIM modeling outsourcing", "Production capacity for defined modeling packages.", "bim-modeling-outsourcing.html"),
+             ("box", "BIM modeling outsourcing", "Production capacity for defined modeling packages.", "bim-modeling-services.html"),
              ("git-merge", "Coordination & clash resolution", "Managed coordination with closed-out issues.", "bim-coordination.html"),
              ("ruler", "Shop drawing production", "Approval-ready packages per trade.", "shop-drawings.html"),
              ("scan-line", "Scan-to-BIM & as-built", "Existing-condition and record models.", "scan-to-bim.html"),
              ("shield-check", "BIM QA & model auditing", "Independent checks of any model.", "bim-quality-assurance.html"),
-             ("building-2", "Architectural, structural & MEP delivery", "Discipline packages run by our leads.", "bim-services.html"),
-             ("milestone", "Infrastructure BIM outsourcing", "Roads, utilities and civil packages.", "infrastructure-bim.html")],
+             ("building-2", "Architectural BIM project delivery", "Architectural packages run by our leads.", "architectural-bim.html"),
+             ("columns-3", "Structural BIM project delivery", "Concrete, steel and rebar packages.", "structural-bim.html"),
+             ("fan", "MEP BIM project delivery", "Coordinated MEP models and CSDs.", "mep-bim-services.html"),
+             ("milestone", "Infrastructure BIM outsourcing", "Roads, utilities and civil packages.", "infrastructure-bim.html"),
+             ("globe-2", "Offshore BIM production", "Scalable remote production, managed from Dubai.", "offshore-bim-production.html")],
        faqs=[("Who is our point of contact?", "A named BIM Ally delivery lead who owns the schedule, the team and the quality of what we issue."),
              ("How do you report progress?", "Weekly progress against the milestone plan, with model snapshots and an open-issues list."),
              ("What happens if inputs change mid-project?", "We assess the impact and agree any change in scope, time or cost before proceeding."),
              ("Can you deliver to our client directly?", "Yes, or under your name. We agree the interface in the proposal.")]),
-  dict(slug="bim-modeling-outsourcing.html", name="BIM Modeling Outsourcing", crumb="BIM Modeling Outsourcing", bg="plans", variant="frame",
+  dict(slug="bim-modeling-services.html", name="BIM Modeling Outsourcing", crumb="BIM Modeling Outsourcing", bg="plans", variant="frame",
        title="BIM Modeling Outsourcing | Revit Modeling Packages | BIM Ally",
        desc="BIM modeling outsourcing for consultants and contractors: architectural, structural and MEP Revit modeling packages delivered to milestone and standard.",
        h1="Outsource the modeling. <em>Keep the design decisions.</em>",
@@ -340,6 +350,24 @@ DELIV = [
              ("How do you ensure quality?", "Every package passes our internal QA checklist before issue, and we include a QA report with each delivery."),
              ("Can you work on our server?", "Yes, or in ACC / BIM 360, or we deliver files to your CDE at agreed milestones."),
              ("How are packages priced?", "Usually fixed price per package once inputs are confirmed.")]),
+  dict(slug="offshore-bim-production.html", name="Offshore BIM Production", crumb="Offshore BIM Production", bg="code", variant="network",
+       title="Offshore BIM Production | Managed Remote BIM Capacity | BIM Ally",
+       desc="Offshore BIM production managed by BIM Ally in Dubai: scalable remote modeling and drawing capacity with local project management, QA and a single point of contact.",
+       h1="Offshore BIM production, <em>managed from Dubai.</em>",
+       lead="Scalable remote production capacity for large modeling and drawing volumes, with a Dubai-based lead who owns the schedule, the QA and the conversation with you.",
+       intro=["Some scopes are simply big: hundreds of sheets, repetitive typologies, tight programmes. Remote production makes that volume affordable, but only if someone local is accountable for it.",
+              "That's how we run it. Production happens remotely; scoping, coordination, QA and client contact stay with a BIM Ally lead in Dubai, working in your time zone and your standards."],
+       hand="remote production. local accountability.",
+       what=[("layers", "High-volume modeling", "Typologies, repetitive floors and large building programmes.", "bim-modeling-services.html"),
+             ("file-stack", "Drawing production", "Documentation and shop drawing sets at volume.", "shop-drawings.html"),
+             ("repeat", "CAD to BIM conversion", "Legacy drawings rebuilt as parametric models.", "architectural-bim.html"),
+             ("shield-check", "Dubai-based QA", "Every package checked locally before it reaches you.", "bim-quality-assurance.html"),
+             ("clock", "GCC-hours coordination", "A lead available in your working day.", None),
+             ("lock", "Secure data handling", "Work inside your CDE under NDA and your security policy.", None)],
+       faqs=[("Where is offshore production carried out?", "Production locations are confirmed per project in the proposal, together with how data is handled. Project management and QA remain with BIM Ally in Dubai."),
+             ("How do you keep quality consistent?", "Your templates and standards, a documented QA checklist, and a Dubai-based review before every issue."),
+             ("Is offshore production cheaper?", "For large, well-defined volumes it usually is. For small or fast-changing scopes, onsite or remote staffing may be better value."),
+             ("Can we speak to the production team directly?", "Yes, if you want to. Most clients prefer one point of contact, but there's no wall between you and the people doing the work.")]),
   dict(slug="bim-quality-assurance.html", name="BIM QA & Model Auditing", crumb="BIM QA & Model Auditing", bg="code", variant="clash",
        title="BIM Quality Assurance & Model Auditing | BIM Ally UAE",
        desc="Independent BIM quality assurance and model auditing: model health checks, BEP and LOD compliance, clash status and ISO 19650-aligned information checks.",
@@ -370,11 +398,11 @@ for s in DELIV:
 </div></section>
 <section class="s bg-sand"><div class="wrap">
   {sec_head("What we can deliver.", "Each item can be delivered on its own or combined into one managed package.")}
-  {cards(s["what"], 4 if len(s["what"]) == 8 else 3)}
+  {cards(s["what"], 4 if len(s["what"]) >= 8 else 3)}
 </div></section>
 <section class="s bg-ink"><div class="wrap">
   {sec_head("Milestones you can hold us to.", "Every delivery project follows the same controlled stages.")}
-  {steps([("Scope","Inputs reviewed, assumptions listed, scope agreed."),("Plan","Milestones, team and QA plan issued."),("Produce","Weekly progress with model snapshots."),("Check","Internal QA before every milestone issue."),("Accept","Your review, comments closed, sign-off.")])}
+  {steps(DELIVERY_STEPS)}
 </div></section>
 <section class="s"><div class="wrap">
   {sec_head("Commercial models.", "We'll recommend the one that matches how well-defined your scope is.")}
@@ -388,7 +416,7 @@ for s in DELIV:
 </div></section>
 {faq(s["faqs"], f"{s['name']} FAQs.")}
 {cta("Hand us the scope.", "We'll hand back a plan, a price and a named lead who owns the outcome.", ("#project-form", "Request Project Proposal", "file-text"), ("hire-bim-engineers.html", "Hire BIM Engineers instead", "users"),
-     rel([x for x in ["bim-project-delivery.html", "bim-modeling-outsourcing.html", "bim-quality-assurance.html", "bim-coordination.html"] if x != s["slug"]]))}'''
+     rel([x for x in ["bim-project-delivery.html", "bim-modeling-services.html", "offshore-bim-production.html", "bim-quality-assurance.html"] if x != s["slug"]]))}'''
     emit(s["slug"], s["title"], s["desc"], "delivery", body, three=True)
 
 
@@ -455,12 +483,21 @@ IND = [("commercial", "towers", "Commercial & High-Rise", "Office towers, mixed-
        ("hospitality", "hotel", "Hospitality & Interiors", "Hotels, resorts and interior fit-out.", "Hotels combine high-spec interiors with dense MEP in tight ceiling voids. We coordinate both, then produce fit-out and joinery shop drawings.", ["Guest room modeling", "FF&E coordination", "Joinery shop drawings", "Ceiling MEP coordination"]),
        ("healthcare", "hospital", "Healthcare & Education", "Hospitals, schools and universities.", "Hospitals are among the most MEP-dense buildings there are. Schools and campuses often have to be built around live operations. Both reward careful BIM.", ["Medical gas & MEP", "Equipment coordination", "Phased 4D sequencing", "As-built handover for FM"]),
        ("industrial", "warehouse", "Industrial & Logistics", "Warehouses, factories and industrial buildings.", "Large-span steel, heavy MEP and process services. We model structure and services together so racking, cranes and ducts don't collide.", ["Steel portal frames", "Process & utility MEP", "Racking coordination", "External works"])]
+IND_X = {"commercial": (["Architectural", "Structural", "MEP", "Coordination"], ["Coordinated models", "CSDs", "Façade shop drawings", "4D sequences"]),
+         "residential": (["Architectural", "Structural", "MEP"], ["Typology models", "Documentation sets", "RC shop drawings", "Quantities"]),
+         "infrastructure": (["Infrastructure", "Structural", "Coordination"], ["Corridor models", "Utility conflict reports", "Plan & profile drawings"]),
+         "hospitality": (["Architectural", "MEP", "Interiors"], ["Interior models", "Joinery drawings", "Ceiling CSDs"]),
+         "healthcare": (["MEP", "Architectural", "BIM Management"], ["Coordinated MEP models", "Equipment layouts", "COBie handover"]),
+         "industrial": (["Structural", "MEP", "Infrastructure"], ["Steel models", "Erection drawings", "External works models"])}
 body = hero([(None, "Industries")], "Industries we <em>build models for.</em>",
             "From villa communities to hospitals and logistics hubs, we adapt BIM to how each sector actually builds.",
             [("contact.html#proposal", "Discuss your project", "message-circle"), ("projects.html", "See project examples", "folder-open")], "skyline")
 body += '<section class="s"><div class="wrap">' + "".join(f'''<div class="ind-row" id="{k}">
   <div class="photo parallax rv"><img src="{img(im, 1100)}" alt="{t}" loading="lazy"></div>
   <div class="rv"><span class="mono" style="color:var(--clay);font-size:.8rem">{n:02d} / {len(IND):02d}</span><h2>{t}</h2><p class="muted" style="font-weight:600;margin-bottom:.8rem">{sub}</p><p class="muted" style="margin-bottom:1.2rem">{p}</p>{checks(pts)}
+    <p class="mono" style="font-size:.72rem;color:var(--clay);margin-top:1.3rem">DISCIPLINES</p><div class="pills">{"".join(f"<span>{x}</span>" for x in IND_X[k][0])}</div>
+    <p class="mono" style="font-size:.72rem;color:var(--clay);margin-top:1rem">TYPICAL DELIVERABLES</p><div class="pills">{"".join(f"<span>{x}</span>" for x in IND_X[k][1])}</div>
+    <p class="stat-note"><span class="sample">ADD VERIFIED PROJECT EXAMPLE</span></p>
     <a class="btn btn-ghost" style="margin-top:1.5rem" href="contact.html#proposal">Talk about a {t.split(" &")[0].lower()} project {i("arrow-right")}</a></div>
 </div>''' for n, (k, im, t, sub, p, pts) in enumerate(IND, 1)) + "</div></section>" + cta()
 emit("industries.html", "Industries We Serve | BIM for Buildings, Infrastructure & Healthcare | BIM Ally",
@@ -596,21 +633,23 @@ body += f'''
     <div class="card rv">{i("clock")}<h3>Right now</h3><p class="mono"><b data-live="clocks">--:--:--</b> GST<br><span data-live="office">…</span><br><span data-live="weather">…</span></p></div>
   </div>
   <div data-tabs>
-    <div class="tabs rv"><button data-t="resources" class="on">{i("users")} Request BIM Resources</button><button data-t="proposal">{i("file-text")} Request Project Proposal</button><button data-t="general">{i("message-square")} Contact Us</button></div>
+    <div class="tabs rv"><button data-t="resources" class="on">{i("users")} Request BIM Resources</button><button data-t="team">{i("users-round")} Build a Dedicated Team</button><button data-t="proposal">{i("file-text")} Request Project Proposal</button><button data-t="general">{i("message-square")} Contact Us</button></div>
     <div class="split">
       <div>
         <div class="tabpane on" id="resources">{staffing_form()}</div>
+        <div class="tabpane" id="team">{team_form()}</div>
         <div class="tabpane" id="proposal">{project_form()}</div>
         <div class="tabpane" id="general">{general}</div>
       </div>
       <div class="prose">
         <h2 class="h2 rv">Not sure which form?</h2>
         <p class="rv"><b>Request BIM Resources</b> if you want people to join your team and you'll direct the work.</p>
+        <p class="rv"><b>Build a Dedicated Team</b> if you need several people, or capacity that lasts the whole project.</p>
         <p class="rv"><b>Request Project Proposal</b> if you want us to deliver a defined scope and own the outcome.</p>
         <p class="rv"><b>Contact Us</b> for anything else. We'll point it to the right person.</p>
         <span class="hand rv">or just WhatsApp us. honestly, it's quicker.</span>
         <div class="photo tilt rv" style="height:300px;margin-top:2rem"><span class="tape"></span><img src="{img("meeting", 900)}" alt="" loading="lazy"></div>
-        <a class="btn btn-ghost rv" style="margin-top:2rem" href="#">{i("download")} Download company profile (PDF)</a>
+        <a class="btn btn-ghost rv" style="margin-top:2rem" href="assets/BIM-Ally-Company-Profile.pdf" download>{i("download")} Download company profile (PDF)</a>
       </div>
     </div>
   </div>
@@ -622,11 +661,77 @@ body += f'''
   <p class="stat-note rv">Map shows central Dubai. Replace with the office pin once the address is confirmed.</p>
 </div></section>'''
 emit("contact.html", "Contact BIM Ally | Request BIM Resources or a Project Proposal | Dubai",
-     "Contact BIM Ally in Dubai to request BIM resources, a BIM project proposal, or general information. We reply within one working day.", "contact", body)
+     "Contact BIM Ally in Dubai to request BIM resources, a BIM project proposal, or general information. We reply within one working day.", "contact", body, no_paths=True)
 
+
+
+# =====================================================================
+# LEGAL + 404  (launch checklist §12)
+# =====================================================================
+def legal(slug, title, h1, sections):
+    body = hero([(None, h1)], h1, "Draft for review. Have the final wording approved by BIM Ally's legal advisor before launch.", [("contact.html", "Questions? Contact us", "mail")], "office")
+    body += '<section class="s"><div class="wrap legal">' + '<p><span class="sample">DRAFT · LEGAL REVIEW REQUIRED</span></p>' + "".join(f"<h2>{h}</h2>{b}" for h, b in sections) + "<p><em>Last updated: [date]</em></p></div></section>"
+    emit(slug, f"{title} | BIM Ally", f"BIM Ally {title.lower()}.", "", body)
+
+legal("privacy.html", "Privacy Policy", "Privacy Policy", [
+  ("Who we are", "<p>BIM Ally ([legal entity name, licence number]) is based in Dubai, United Arab Emirates. This policy explains how we handle personal data submitted through bim-ally.com.</p>"),
+  ("What we collect", "<ul><li>Enquiry details you submit: name, company, email, phone, country and project information.</li><li>Files you upload, such as job descriptions, drawings or CVs.</li><li>Basic analytics data (pages visited, device type) via Google Analytics 4, where you consent.</li></ul>"),
+  ("Why we use it", "<p>To respond to your enquiry, prepare proposals, match BIM professionals to requirements, process job applications and improve the website. We do not sell personal data.</p>"),
+  ("Candidate data", "<p>CVs are used only for recruitment. Clients see anonymized profiles only; personal details are shared only with the candidate's agreement.</p>"),
+  ("Retention & security", "<p>Enquiries are kept for [x] months and CVs for [x] months unless you ask us to delete them sooner. Uploaded files are stored securely with restricted access.</p>"),
+  ("Your rights", "<p>You can ask to access, correct or delete your data at any time by emailing <a href=\"mailto:privacy@bim-ally.com\">privacy@bim-ally.com</a>. We handle requests in line with UAE Federal Decree-Law No. 45 of 2021 on personal data protection and other applicable law.</p>")])
+legal("terms.html", "Terms of Use", "Terms of Use", [
+  ("Using this website", "<p>The content on bim-ally.com is provided for general information about BIM Ally's services. It does not form an offer or contract.</p>"),
+  ("Proposals & engagements", "<p>All services are provided under a separate written agreement, proposal or contract, which takes precedence over anything on this website.</p>"),
+  ("Intellectual property", "<p>Website content, branding and graphics belong to BIM Ally or its licensors. Project images are shown with permission of their owners.</p>"),
+  ("Uploads", "<p>By uploading files you confirm you have the right to share them. Do not upload confidential information beyond what is needed for your enquiry.</p>"),
+  ("Liability", "<p>We take care to keep information accurate but don't guarantee it is complete or current. To the extent permitted by law, BIM Ally is not liable for losses from use of this website.</p>"),
+  ("Governing law", "<p>These terms are governed by the laws of the Emirate of Dubai and the federal laws of the UAE.</p>")])
+
+body = f'''<header class="phero short" style="min-height:80vh;display:flex;align-items:center"><div class="phero-grid"></div><div class="wrap phero-inner">
+  <div><p class="mono hero-in" style="color:var(--clay)">ERROR 404 · ELEMENT NOT FOUND IN MODEL</p><h1 class="hero-in">This page has <em>clashed</em> with nothing.</h1>
+  <p class="lead hero-in">The link may be old, or the page has moved. Try one of these instead.</p>
+  <div class="ctas hero-in"><a class="btn btn-primary" href="index.html">Back to home {i("home")}</a><a class="btn btn-ghost" href="bim-services.html">BIM services {i("box")}</a><a class="btn btn-ghost" href="contact.html">Contact {i("mail")}</a></div>
+  <p class="hand hero-in" style="font-size:1.6rem;margin-top:2rem">we'd have caught this in coordination.</p></div></div></header>'''
+emit("404.html", "Page not found | BIM Ally", "The page you were looking for could not be found.", "", body, no_paths=True)
+
+# =====================================================================
+# SEO / server files
+# =====================================================================
+def clean(slug): return "" if slug == "index.html" else slug.replace(".html", "/")
+PRIORITY = {"index.html": "1.0", "bim-staffing-services.html": ".9", "hire-bim-engineers.html": ".9", "dedicated-bim-team.html": ".9", "remote-bim-engineers.html": ".9",
+            "onsite-bim-staffing.html": ".9", "bim-team-augmentation.html": ".9", "bim-services.html": ".8", "bim-modeling-services.html": ".8", "mep-bim-services.html": ".8",
+            "bim-coordination.html": ".8", "bim-project-delivery.html": ".8"}
+urls = ["index.html"] + sorted(k for k in PAGES if k != "404.html")
+SITEMAP = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+    f"  <url><loc>https://bim-ally.com/{clean(u)}</loc><priority>{PRIORITY.get(u, '.6')}</priority></url>\n" for u in urls) + "</urlset>\n"
+ROBOTS = "User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: https://bim-ally.com/sitemap.xml\n"
+HTACCESS = """# Apache: serve clean URLs (/bim-services/ -> bim-services.html) and redirect .html to clean URLs
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^_build/ - [F,L]
+RewriteCond %{THE_REQUEST} \\s/+([a-z0-9-]+)\\.html[\\s?] [NC]
+RewriteCond %1 !^(index|404)$
+RewriteRule ^ /%1/ [R=301,L]
+RewriteRule ^([a-z0-9-]+)/?$ $1.html [L]
+"""
+NGINX = """# nginx: clean URLs for the static BIM Ally site (place inside your server { } block)
+root /var/www/bim-ally;
+index index.html;
+error_page 404 /404.html;
+location /_build/ { deny all; }
+location ~ ^/(?!index|404)([a-z0-9-]+)\\.html$ { return 301 /$1/; }
+location / { try_files $uri $uri.html $uri/ =404; }
+location ~ ^/([a-z0-9-]+)/$ { try_files /$1.html =404; }
+location /assets/ { expires 30d; add_header Cache-Control "public"; }
+"""
 
 # ---------- write ----------
 for slug, html in PAGES.items():
     with open(os.path.join(OUT, slug), "w", encoding="utf-8") as f:
         f.write(html)
+for name, txt in [("sitemap.xml", SITEMAP), ("robots.txt", ROBOTS), (".htaccess", HTACCESS), ("nginx.conf.example", NGINX)]:
+    open(os.path.join(OUT, name), "w").write(txt)
 print(f"wrote {len(PAGES)} pages:", ", ".join(sorted(PAGES)))
