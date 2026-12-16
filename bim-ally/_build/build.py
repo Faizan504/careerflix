@@ -91,7 +91,7 @@ svc_cards = [(ALL[x["slug"]][1], x["name"], x["lead"].split(". ")[0] + ".", x["s
 body = hero([(None, "BIM Services")], "BIM services, <em>discipline by discipline.</em>",
             "Architectural, structural, MEP and infrastructure BIM, plus coordination, shop drawings, Scan-to-BIM and BIM management. Modeled to your standards, checked before it leaves us.",
             [("contact.html#proposal", "Request a proposal", "file-text"), ("hire-bim-engineers.html", "Hire BIM engineers", "user-plus")],
-            "towers", "tower", ["Revit", "Navisworks", "Tekla", "Civil 3D", "ACC", "ISO 19650"], ("drag to rotate", "every discipline, one model"), legend([("Structure", "#e0562b"), ("Envelope", "#9fc4dc")]))
+            "towers", "disciplines", ["Revit", "Navisworks", "Tekla", "Civil 3D", "ACC", "ISO 19650"], ("drag to rotate", "every discipline, one model"), legend([("Structure", "#e0562b"), ("MEP", "#4fb3ff"), ("Envelope", "#9fc4dc")]))
 body += f'''
 <section class="s"><div class="wrap">
   {sec_head("Nine services. One coordinated model.", "Each service works on its own, but they're designed to fit together, so your architectural, structural and MEP models actually agree.")}
@@ -123,7 +123,7 @@ emit("bim-services.html", "BIM Services UAE | Modeling, Coordination, Shop Drawi
 # STAFFING PAGES
 # =====================================================================
 STAFF = [
-  dict(slug="onsite-bim-staffing.html", name="Onsite BIM Staffing",
+  dict(slug="onsite-bim-staffing.html", variant="site", note2="on site with your crew", leg=[("Crew", "#ffc542"), ("Structure", "#9aa5ad")], name="Onsite BIM Staffing",
        title="Onsite BIM Staffing Dubai | BIM Engineers at Your Office or Site | BIM Ally",
        desc="Onsite BIM staffing in Dubai and the UAE: BIM engineers, coordinators and managers working from your office or construction site.",
        h1="Onsite BIM engineers, <em>at your desk or on your site.</em>", bg="siteteam",
@@ -135,7 +135,7 @@ STAFF = [
              ("Can they work on a construction site?", "Yes. Site-based roles are common, and we confirm PPE, site access and induction requirements with you up front."),
              ("What hours do they work?", "Your office or site hours, including the weekend pattern your project runs on."),
              ("Can we extend or end the assignment?", "Yes, within the notice terms agreed in the contract. Most clients extend.")]),
-  dict(slug="remote-bim-engineers.html", name="Remote BIM Engineers",
+  dict(slug="remote-bim-engineers.html", variant="globe", note2="every line ends in Dubai", leg=[("Dubai hub", "#e0562b"), ("Remote", "#f4efe6")], name="Remote BIM Engineers",
        title="Remote BIM Engineers | Dedicated Remote BIM Staff | BIM Ally",
        desc="Hire remote BIM engineers dedicated to your projects: Revit, Navisworks and Civil 3D professionals working in your CDE and standards.",
        h1="Remote BIM engineers <em>who work like they're down the hall.</em>", bg="code",
@@ -147,7 +147,7 @@ STAFF = [
              ("How do you handle data security?", "Engineers work inside your environment (VPN, VDI or CDE) under an NDA, so files stay where your policy says."),
              ("What time zone do they work in?", "Hours are agreed to overlap with your team, typically GCC business hours."),
              ("Can a remote engineer visit site?", "Occasional visits can be arranged; if you need regular site presence, onsite or hybrid staffing is a better fit.")]),
-  dict(slug="dedicated-bim-team.html", name="Dedicated BIM Teams",
+  dict(slug="dedicated-bim-team.html", variant="team", note2="one team, one model", leg=[("Your model", "#e0562b"), ("Team", "#4fb3ff")], name="Dedicated BIM Teams",
        title="Dedicated BIM Team UAE | Your Own Extended BIM Team | BIM Ally",
        desc="Build a dedicated BIM team in the UAE: BIM managers, coordinators and modelers assigned to one client or project, onsite or remote.",
        h1="A dedicated BIM team <em>that only works for you.</em>", bg="meeting",
@@ -159,7 +159,7 @@ STAFF = [
              ("Who leads the team?", "Usually a BIM Ally team lead who reports to your project or BIM manager; you can also lead directly."),
              ("Can the team be split between onsite and remote?", "Yes. A common setup is a coordinator onsite with modelers working remotely."),
              ("How is this different from project delivery?", "With a dedicated team, you direct the work. With project delivery, we take responsibility for a defined scope.")]),
-  dict(slug="bim-team-augmentation.html", name="BIM Team Augmentation",
+  dict(slug="bim-team-augmentation.html", variant="augment", note2="capacity, added", leg=[("Your team", "#8d9aa4"), ("BIM Ally", "#e0562b")], name="BIM Team Augmentation",
        title="BIM Team Augmentation Services | Add BIM Capacity Fast | BIM Ally",
        desc="BIM team augmentation: add experienced BIM engineers to your existing team for peaks, deadlines and specialist skills, short or long term.",
        h1="Extra BIM capacity, <em>slotted into the team you already have.</em>", bg="scaffold",
@@ -176,8 +176,8 @@ STAFF = [
 for s in STAFF:
     body = hero([("bim-staffing-services.html", "BIM Staffing"), (None, s["name"])], s["h1"], s["lead"],
                 [("#staffing-form", "Request BIM resources", "users"), ("bim-staffing-services.html", "Compare staffing models", "git-compare")],
-                s["bg"], "network", ["Onsite", "Remote", "Hybrid", "Short or long term"], ("drag to rotate", "your project at the centre"),
-                legend([("Project", "#e0562b"), ("BIM pros", "#f4efe6")]))
+                s["bg"], s["variant"], ["Onsite", "Remote", "Hybrid", "Short or long term"], ("drag to rotate", s["note2"]),
+                legend(s["leg"]))
     body += f'''
 <section class="s"><div class="wrap split">
   <div class="prose"><h2 class="h2 rv">When {s["name"].lower()} makes sense</h2>
@@ -265,7 +265,7 @@ emit("bim-staffing-services.html", "BIM Staffing Services UAE | Onsite & Remote 
 # ---- Hire BIM engineers (form page) ----
 body = hero([("bim-staffing-services.html", "BIM Staffing"), (None, "Hire BIM Engineers")], "Hire BIM engineers <em>in Dubai &amp; across the GCC.</em>",
             "Tell us the discipline, software and start date. We'll send screened, anonymized profiles you can interview before anyone joins.",
-            [("#staffing-form", "Start your request", "arrow-down"), ("https://wa.me/", "WhatsApp us", "message-circle")], "electric")
+            [("#staffing-form", "Start your request", "arrow-down"), ("https://wa.me/", "WhatsApp us", "message-circle")], "electric", "profiles", ["Anonymized profiles", "Screened", "Interview first"], ("", "anonymized until you shortlist"), legend([("Shortlisted", "#3ddc84"), ("Profiles", "#f4efe6")]))
 body += f'''
 <section class="s bg-sand"><div class="wrap split">
   <div>
@@ -289,7 +289,7 @@ body += f'''
       ("Can I upload a job description?", "Yes, the form accepts PDF or Word job descriptions."),
       ("What does it cost?", "Staffing is charged as a monthly or agreed resource fee depending on role, seniority and duration. We'll quote once we understand the requirement.")])}'''
 emit("hire-bim-engineers.html", "Hire BIM Engineers Dubai | Request BIM Professionals | BIM Ally",
-     "Hire BIM engineers in Dubai and the GCC. Request screened, anonymized BIM profiles for onsite or remote roles: managers, coordinators, modelers and CAD.", "staffing", body)
+     "Hire BIM engineers in Dubai and the GCC. Request screened, anonymized BIM profiles for onsite or remote roles: managers, coordinators, modelers and CAD.", "staffing", body, three=True)
 
 
 # =====================================================================
@@ -308,8 +308,11 @@ DELIVERY_STEPS = [("Enquiry & discovery", "Project context, objectives and avail
                   ("QA/QC & coordination", "Model quality reviewed, issues resolved, checks recorded."),
                   ("Submission & closeout", "Deliverables submitted, comments tracked, scope closed.")]
 
+DLEG = {"milestones": [("Milestones", "#e0562b"), ("Progress", "#ffc542")], "modular": [("Elements", "#f4efe6"), ("Slabs", "#e0562b")],
+        "pipeline": [("In production", "#e0562b"), ("QA passed", "#3ddc84")], "audit": [("Passed", "#3ddc84"), ("Issue", "#ff3b30")]}
+
 DELIV = [
-  dict(slug="bim-project-delivery.html", name="BIM Project Delivery", crumb="Project Delivery", bg="towers", variant="tower",
+  dict(slug="bim-project-delivery.html", name="BIM Project Delivery", crumb="Project Delivery", bg="towers", variant="milestones",
        title="BIM Project Delivery & Outsourcing UAE | End-to-End BIM | BIM Ally",
        desc="End-to-end BIM project delivery and outsourcing in the UAE and GCC: managed multidisciplinary BIM production, construction-stage BIM and milestone-based deliverables.",
        h1="End-to-end BIM delivery. <em>You set the scope, we own the outcome.</em>",
@@ -332,7 +335,7 @@ DELIV = [
              ("How do you report progress?", "Weekly progress against the milestone plan, with model snapshots and an open-issues list."),
              ("What happens if inputs change mid-project?", "We assess the impact and agree any change in scope, time or cost before proceeding."),
              ("Can you deliver to our client directly?", "Yes, or under your name. We agree the interface in the proposal.")]),
-  dict(slug="bim-modeling-services.html", name="BIM Modeling Outsourcing", crumb="BIM Modeling Outsourcing", bg="plans", variant="frame",
+  dict(slug="bim-modeling-services.html", name="BIM Modeling Outsourcing", crumb="BIM Modeling Outsourcing", bg="plans", variant="modular",
        title="BIM Modeling Outsourcing | Revit Modeling Packages | BIM Ally",
        desc="BIM modeling outsourcing for consultants and contractors: architectural, structural and MEP Revit modeling packages delivered to milestone and standard.",
        h1="Outsource the modeling. <em>Keep the design decisions.</em>",
@@ -350,7 +353,7 @@ DELIV = [
              ("How do you ensure quality?", "Every package passes our internal QA checklist before issue, and we include a QA report with each delivery."),
              ("Can you work on our server?", "Yes, or in ACC / BIM 360, or we deliver files to your CDE at agreed milestones."),
              ("How are packages priced?", "Usually fixed price per package once inputs are confirmed.")]),
-  dict(slug="offshore-bim-production.html", name="Offshore BIM Production", crumb="Offshore BIM Production", bg="code", variant="network",
+  dict(slug="offshore-bim-production.html", name="Offshore BIM Production", crumb="Offshore BIM Production", bg="code", variant="pipeline",
        title="Offshore BIM Production | Managed Remote BIM Capacity | BIM Ally",
        desc="Offshore BIM production managed by BIM Ally in Dubai: scalable remote modeling and drawing capacity with local project management, QA and a single point of contact.",
        h1="Offshore BIM production, <em>managed from Dubai.</em>",
@@ -368,7 +371,7 @@ DELIV = [
              ("How do you keep quality consistent?", "Your templates and standards, a documented QA checklist, and a Dubai-based review before every issue."),
              ("Is offshore production cheaper?", "For large, well-defined volumes it usually is. For small or fast-changing scopes, onsite or remote staffing may be better value."),
              ("Can we speak to the production team directly?", "Yes, if you want to. Most clients prefer one point of contact, but there's no wall between you and the people doing the work.")]),
-  dict(slug="bim-quality-assurance.html", name="BIM QA & Model Auditing", crumb="BIM QA & Model Auditing", bg="code", variant="clash",
+  dict(slug="bim-quality-assurance.html", name="BIM QA & Model Auditing", crumb="BIM QA & Model Auditing", bg="code", variant="audit",
        title="BIM Quality Assurance & Model Auditing | BIM Ally UAE",
        desc="Independent BIM quality assurance and model auditing: model health checks, BEP and LOD compliance, clash status and ISO 19650-aligned information checks.",
        h1="BIM QA &amp; model auditing: <em>a second pair of eyes</em> before it matters.",
@@ -390,7 +393,7 @@ DELIV = [
 for s in DELIV:
     trail = [(None, s["crumb"])] if s["slug"] == "bim-project-delivery.html" else [("bim-project-delivery.html", "Project Delivery"), (None, s["crumb"])]
     body = hero(trail, s["h1"], s["lead"], [("#project-form", "Request Project Proposal", "file-text"), ("bim-staffing-services.html", "Prefer to hire staff?", "users")],
-                s["bg"], s["variant"], ["Fixed price", "Milestones", "T&M", "QA included"], ("drag to rotate", ""), "")
+                s["bg"], s["variant"], ["Fixed price", "Milestones", "T&M", "QA included"], ("drag to rotate", ""), legend(DLEG[s["variant"]]))
     body += f'''
 <section class="s"><div class="wrap split">
   <div class="prose"><h2 class="h2 rv">How {s["name"].lower()} works</h2>{"".join(f'<p class="rv">{p}</p>' for p in s["intro"])}<span class="hand rv">{s["hand"]}</span></div>
@@ -491,7 +494,7 @@ IND_X = {"commercial": (["Architectural", "Structural", "MEP", "Coordination"], 
          "industrial": (["Structural", "MEP", "Infrastructure"], ["Steel models", "Erection drawings", "External works models"])}
 body = hero([(None, "Industries")], "Industries we <em>build models for.</em>",
             "From villa communities to hospitals and logistics hubs, we adapt BIM to how each sector actually builds.",
-            [("contact.html#proposal", "Discuss your project", "message-circle"), ("projects.html", "See project examples", "folder-open")], "skyline")
+            [("contact.html#proposal", "Discuss your project", "message-circle"), ("projects.html", "See project examples", "folder-open")], "skyline", "city", ["Commercial", "Residential", "Infrastructure", "Hospitality", "Healthcare", "Industrial"], ("drag to rotate", "six sectors, one block"), "")
 body += '<section class="s"><div class="wrap">' + "".join(f'''<div class="ind-row" id="{k}">
   <div class="photo parallax rv"><img src="{img(im, 1100)}" alt="{t}" loading="lazy"></div>
   <div class="rv"><span class="mono" style="color:var(--clay);font-size:.8rem">{n:02d} / {len(IND):02d}</span><h2>{t}</h2><p class="muted" style="font-weight:600;margin-bottom:.8rem">{sub}</p><p class="muted" style="margin-bottom:1.2rem">{p}</p>{checks(pts)}
@@ -501,7 +504,7 @@ body += '<section class="s"><div class="wrap">' + "".join(f'''<div class="ind-ro
     <a class="btn btn-ghost" style="margin-top:1.5rem" href="contact.html#proposal">Talk about a {t.split(" &")[0].lower()} project {i("arrow-right")}</a></div>
 </div>''' for n, (k, im, t, sub, p, pts) in enumerate(IND, 1)) + "</div></section>" + cta()
 emit("industries.html", "Industries We Serve | BIM for Buildings, Infrastructure & Healthcare | BIM Ally",
-     "BIM services for commercial, residential, infrastructure, hospitality, healthcare, education and industrial projects across the UAE and GCC.", "industries", body)
+     "BIM services for commercial, residential, infrastructure, hospitality, healthcare, education and industrial projects across the UAE and GCC.", "industries", body, three=True)
 
 
 # =====================================================================
@@ -519,7 +522,7 @@ PROJ = [("towers", "commercial coordination", "Mixed-use tower", "Dubai", "Coord
 FILT = [("all", "All"), ("commercial", "Commercial"), ("residential", "Residential"), ("infrastructure", "Infrastructure"), ("hospitality", "Hospitality"), ("healthcare", "Healthcare & Education"), ("industrial", "Industrial")]
 body = hero([(None, "Projects")], "Project portfolio &amp; <em>BIM deliverables.</em>",
             "A look at the kind of work our teams deliver across the UAE and GCC: models, coordination, shop drawings and more.",
-            [("contact.html#proposal", "Start a project", "file-text"), ("#deliverables", "Sample deliverables", "file-search")], "towers")
+            [("contact.html#proposal", "Start a project", "file-text"), ("#deliverables", "Sample deliverables", "file-search")], "towers", "portfolio", ["Models", "Coordination", "Shop drawings", "Scan-to-BIM"], ("", "a little model shelf"), "")
 body += f'''
 <section class="s"><div class="wrap">
   <p class="rv" style="background:var(--sand);border:1.5px dashed var(--line);border-radius:12px;padding:1rem 1.3rem;font-size:.9rem;margin-bottom:2.5rem">{i("info")} <b>Note for launch:</b> entries below are representative example scopes. Replace each with approved project credentials, client permissions and real deliverable images before publishing.</p>
@@ -538,7 +541,7 @@ body += f'''
 </div></section>
 {cta("Want your project here next?", "Tell us what you're working on. We'll show you relevant examples on a call.", ("contact.html#proposal", "Request Project Proposal", "file-text"), ("hire-bim-engineers.html", "Hire BIM Engineers", "users"))}'''
 emit("projects.html", "BIM Projects & Case Studies | Portfolio | BIM Ally",
-     "BIM Ally project portfolio, case studies and BIM deliverables across commercial, residential, infrastructure, healthcare and industrial projects in the UAE and GCC.", "projects", body)
+     "BIM Ally project portfolio, case studies and BIM deliverables across commercial, residential, infrastructure, healthcare and industrial projects in the UAE and GCC.", "projects", body, three=True)
 
 
 # =====================================================================
@@ -552,7 +555,7 @@ POSTS = [("plans2", "STAFFING", "Onsite vs remote BIM engineers: how to choose",
          ("rebar", "STRUCTURAL", "When is full 3D rebar modeling worth it?", "Congested zones, precast and fabrication: a decision guide.")]
 body = hero([(None, "Resources")], "BIM insights, FAQs &amp; <em>software expertise.</em>",
             "Practical notes from our team on staffing, coordination and delivery, plus straight answers to the questions buyers ask most.",
-            [("#insights", "Read insights", "book-open"), ("#faq", "Jump to FAQs", "help-circle")], "plans2")
+            [("#insights", "Read insights", "book-open"), ("#faq", "Jump to FAQs", "help-circle")], "plans2", "library", ["Insights", "FAQs", "Software"], ("drag to rotate", "notes from the team"), "")
 body += f'''
 <section class="s" id="insights"><div class="wrap">
   {sec_head("BIM insights.", "Written by people who do the work. <span class='sample'>ARTICLE TOPICS · DRAFTS TO BE WRITTEN</span>")}
@@ -573,7 +576,7 @@ body += f'''
       ("How do I get a quote?", "Use the Hire BIM Professionals or Request Project Proposal forms. We reply within one working day.")], "Frequently asked questions.")}
 {cta()}'''
 emit("resources.html", "BIM Resources | Insights, FAQs & Software Expertise | BIM Ally",
-     "BIM insights, frequently asked questions about BIM staffing and outsourcing, and BIM Ally's software expertise across Revit, Navisworks, Tekla and Civil 3D.", "resources", body)
+     "BIM insights, frequently asked questions about BIM staffing and outsourcing, and BIM Ally's software expertise across Revit, Navisworks, Tekla and Civil 3D.", "resources", body, three=True)
 
 
 # =====================================================================
@@ -584,7 +587,7 @@ JOBS = [("MEP BIM Coordinator", "mep", "Dubai · Onsite", "6+ years"), ("Structu
         ("BIM Manager", "mgmt", "Riyadh · Onsite", "10+ years"), ("Rebar Detailer (Tekla)", "str", "Remote", "3+ years")]
 body = hero([(None, "Careers")], "Do good BIM work, <em>on projects you can point at.</em>",
             "Join a team that places BIM professionals on some of the region's most interesting projects, with the support of a BIM company behind you.",
-            [("#positions", "Open positions", "briefcase"), ("#cv", "Submit your CV", "upload")], "scaffold", "network", ["Onsite", "Remote", "UAE & GCC"], ("drag to rotate", "find your node"), "")
+            [("#positions", "Open positions", "briefcase"), ("#cv", "Submit your CV", "upload")], "scaffold", "ladder", ["Onsite", "Remote", "UAE & GCC"], ("drag to rotate", "one step at a time"), "")
 body += f'''
 <section class="s"><div class="wrap">
   {sec_head("Why engineers join BIM Ally.", "Short version: varied projects, real support, and people who understand what you do.")}
@@ -623,7 +626,7 @@ general = f'''<div class="form rv"><form><h3>Send us a message</h3><p>General qu
   <button class="btn btn-primary" type="submit">Send message {i("send")}</button></form>{OK}</div>'''
 body = hero([(None, "Contact")], "Let's talk about <em>your project.</em>",
             "Request BIM resources, ask for a project proposal or just send a question. A person in our Dubai team replies within one working day.",
-            [("#resources", "Request BIM resources", "users"), ("#proposal", "Request a proposal", "file-text")], "skyline")
+            [("#resources", "Request BIM resources", "users"), ("#proposal", "Request a proposal", "file-text")], "skyline", "pin", ["Dubai", "UAE", "GCC"], ("you are here", ""), legend([("Dubai", "#e0562b"), ("GCC", "#f4efe6")]))
 body += f'''
 <section class="s"><div class="wrap">
   <div class="grid-4" style="margin-bottom:4rem">
@@ -661,7 +664,7 @@ body += f'''
   <p class="stat-note rv">Map shows central Dubai. Replace with the office pin once the address is confirmed.</p>
 </div></section>'''
 emit("contact.html", "Contact BIM Ally | Request BIM Resources or a Project Proposal | Dubai",
-     "Contact BIM Ally in Dubai to request BIM resources, a BIM project proposal, or general information. We reply within one working day.", "contact", body, no_paths=True)
+     "Contact BIM Ally in Dubai to request BIM resources, a BIM project proposal, or general information. We reply within one working day.", "contact", body, no_paths=True, three=True)
 
 
 

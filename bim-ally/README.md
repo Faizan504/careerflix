@@ -43,7 +43,7 @@ python3 _build/build.py
 - `_build/services.py`: content for the service pages
 - `_build/build.py`: every other page, plus the sitemap, robots.txt and server config files
 - `_build/layout.py`: the shared menu, footer, forms and sections
-- `_build/hero3d.js`: the 3D hero scenes
+- `_build/hero3d.js`: the 3D hero scenes, one per page (26 in all). Each page picks its scene with `data-variant`
 - `_build/company-profile.html`: the source of `assets/BIM-Ally-Company-Profile.pdf`. To update the PDF, edit this file and print it to PDF with background graphics turned on.
 
 ## Before launch (scope §12)
