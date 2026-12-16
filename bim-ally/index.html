@@ -49,7 +49,10 @@ h1,h2,h3,h4{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter
 .nav-links a:hover::after{width:100%}
 .nav:not(.scrolled){color:#fff}
 .nav .btn{padding:.65rem 1.1rem;font-size:.9rem}
-.burger{display:none;background:none;border:0;color:inherit}
+.burger{display:none;background:none;border:0;color:inherit;cursor:pointer}
+.mm{position:fixed;inset:76px 0 0;background:var(--paper);z-index:49;padding:1.5rem 4vw;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s}
+.mm.open{transform:none}.mm a{padding:1rem 0;border-bottom:1px solid var(--line);font-weight:600;font-size:1.15rem}.mm .btn{margin-top:1.5rem;justify-content:center;color:#fff}
+.nav-links{gap:1.5rem}
 
 /* ---------- LIVE BAR ---------- */
 .livebar{background:var(--ink);color:#c9d3da;font-size:.78rem;overflow:hidden;white-space:nowrap;border-bottom:1px solid #22333f}
@@ -171,7 +174,7 @@ input[type=range]{accent-color:var(--clay);padding:0;background:none;border:0}
 .sec-head h2{font-size:clamp(2rem,3.8vw,3.2rem)}
 .sec-head p{color:var(--muted)}
 .svc-list{border-top:1.5px solid var(--ink)}
-.svc{display:grid;grid-template-columns:80px 1.1fr 1.6fr 50px;align-items:center;gap:1.5rem;padding:1.7rem 0;border-bottom:1px solid var(--line);position:relative;cursor:pointer}
+.svc{color:inherit;display:grid;grid-template-columns:80px 1.1fr 1.6fr 50px;align-items:center;gap:1.5rem;padding:1.7rem 0;border-bottom:1px solid var(--line);position:relative;cursor:pointer}
 .svc .n{font:600 .85rem "JetBrains Mono";color:var(--muted)}
 .svc h3{font-size:1.5rem;transition:transform .35s}
 .svc p{color:var(--muted);font-size:.95rem}
@@ -331,18 +334,21 @@ footer a:hover{color:#fff}
       BIM&nbsp;Ally
     </a>
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#services">BIM Services</a>
-      <a href="#hire">BIM Staffing</a>
-      <a href="#delivery">Project Delivery</a>
-      <a href="#industries">Industries</a>
-      <a href="#faq">FAQs</a>
+      <a href="about.html">About</a>
+      <a href="bim-services.html">BIM Services</a>
+      <a href="bim-staffing-services.html">BIM Staffing</a>
+      <a href="bim-project-delivery.html">Project Delivery</a>
+      <a href="industries.html">Industries</a>
+      <a href="projects.html">Projects</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact</a>
     </div>
-    <a href="#hire" class="btn btn-primary">Hire BIM Professionals <i data-lucide="arrow-up-right"></i></a>
-    <button class="burger" aria-label="Menu"><i data-lucide="menu"></i></button>
+    <a href="hire-bim-engineers.html" class="btn btn-primary">Hire BIM Professionals <i data-lucide="arrow-up-right"></i></a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('mm').classList.toggle('open')"><i data-lucide="menu"></i></button>
   </div>
 </nav>
 
+<div id="mm" class="mm"><a href="about.html">About</a><a href="bim-services.html">BIM Services</a><a href="bim-staffing-services.html">BIM Staffing</a><a href="bim-project-delivery.html">Project Delivery</a><a href="industries.html">Industries</a><a href="projects.html">Projects</a><a href="resources.html">Resources</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a class="btn btn-primary" href="hire-bim-engineers.html">Hire BIM Professionals</a></div>
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="hero-bg"></div>
@@ -354,7 +360,7 @@ footer a:hover{color:#fff}
       <p class="lead hero-in">BIM engineers who join your team on site or remotely, and full BIM delivery when you'd rather hand the work over. Architecture, structure, MEP and infrastructure, for consultants, contractors and developers.</p>
       <div class="hero-ctas hero-in">
         <a href="#hire" class="btn btn-primary">Hire BIM Professionals <i data-lucide="users"></i></a>
-        <a href="#delivery" class="btn btn-ghost">Request a BIM Proposal <i data-lucide="file-text"></i></a>
+        <a href="contact.html#proposal" class="btn btn-ghost">Request a BIM Proposal <i data-lucide="file-text"></i></a>
       </div>
       <div class="hero-proof hero-in">
         <span><i data-lucide="map-pin"></i> Dubai-based</span>
@@ -383,13 +389,13 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <h2 class="rv">How can we support your project?</h2>
     <div class="chips rv">
-      <a class="chip" href="#hire"><i data-lucide="user-plus"></i>Hire BIM Engineers</a>
-      <a class="chip" href="#delivery"><i data-lucide="package-check"></i>Outsource BIM Projects</a>
-      <a class="chip" href="#services"><i data-lucide="box"></i>BIM Modeling</a>
-      <a class="chip" href="#services"><i data-lucide="git-merge"></i>BIM Coordination</a>
-      <a class="chip" href="#services"><i data-lucide="ruler"></i>Shop Drawings</a>
-      <a class="chip" href="#services"><i data-lucide="scan-line"></i>Scan-to-BIM</a>
-      <a class="chip" href="#hire"><i data-lucide="users-round"></i>Dedicated BIM Team</a>
+      <a class="chip" href="hire-bim-engineers.html"><i data-lucide="user-plus"></i>Hire BIM Engineers</a>
+      <a class="chip" href="bim-modeling-outsourcing.html"><i data-lucide="package-check"></i>Outsource BIM Projects</a>
+      <a class="chip" href="architectural-bim.html"><i data-lucide="box"></i>BIM Modeling</a>
+      <a class="chip" href="bim-coordination.html"><i data-lucide="git-merge"></i>BIM Coordination</a>
+      <a class="chip" href="shop-drawings.html"><i data-lucide="ruler"></i>Shop Drawings</a>
+      <a class="chip" href="scan-to-bim.html"><i data-lucide="scan-line"></i>Scan-to-BIM</a>
+      <a class="chip" href="dedicated-bim-team.html"><i data-lucide="users-round"></i>Dedicated BIM Team</a>
     </div>
   </div>
 </section>
@@ -422,7 +428,7 @@ footer a:hover{color:#fff}
       <p class="rv">One trusted partner, three ways to engage. Start with one engineer and grow into a full team, or hand us a defined scope from day one.</p>
     </div>
     <div class="path-cards">
-      <a href="#services" class="path tilt rv">
+      <a href="bim-services.html" class="path tilt rv">
         <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=75" alt="Rebar and MEP works on a construction deck" loading="lazy">
         <span class="num">01 / SERVICES</span>
         <h3>BIM Services &amp; Engineering Support</h3>
@@ -430,7 +436,7 @@ footer a:hover{color:#fff}
         <ul><li>Arch</li><li>Structural</li><li>MEP</li><li>Infra</li><li>Scan-to-BIM</li></ul>
         <span class="go">Explore services <i data-lucide="arrow-right"></i></span>
       </a>
-      <a href="#hire" class="path featured tilt rv">
+      <a href="bim-staffing-services.html" class="path featured tilt rv">
         <span class="flag">Most requested</span>
         <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=900&q=75" alt="Construction crew working on scaffolding" loading="lazy">
         <span class="num">02 / STAFFING</span>
@@ -439,7 +445,7 @@ footer a:hover{color:#fff}
         <ul><li>BIM Managers</li><li>Coordinators</li><li>Modelers</li><li>CAD</li></ul>
         <span class="go">Hire BIM engineers <i data-lucide="arrow-right"></i></span>
       </a>
-      <a href="#contact" class="path tilt rv">
+      <a href="bim-project-delivery.html" class="path tilt rv">
         <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=75" alt="Glass high-rise towers seen from below" loading="lazy">
         <span class="num">03 / DELIVERY</span>
         <h3>BIM Project Delivery &amp; Outsourcing</h3>
@@ -507,14 +513,14 @@ footer a:hover{color:#fff}
       <p class="rv">Every package is modeled to your BEP, checked before it leaves us, and delivered in the formats your team actually opens: RVT, NWD, IFC, DWG, PDF.</p>
     </div>
     <div class="svc-list">
-      <div class="svc rv" data-img="photo-1600585154340-be6161a56a0c"><span class="n">01</span><h3>Architectural BIM</h3><p>Revit modeling, façade, interiors, landscape and full architectural documentation sets.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
-      <div class="svc rv" data-img="photo-1504307651254-35680f356dfd"><span class="n">02</span><h3>Structural BIM</h3><p>Concrete and steel models, reinforcement modeling and structural shop drawings in Revit &amp; Tekla.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
-      <div class="svc rv" data-img="photo-1513828583688-c52646db42da"><span class="n">03</span><h3>MEP BIM</h3><p>HVAC, electrical, plumbing and firefighting, modeled and coordinated as one system.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
-      <div class="svc rv" data-img="photo-1512453979798-5ea266f8880c"><span class="n">04</span><h3>Infrastructure BIM</h3><p>Civil 3D roads, drainage, utilities and bridges, with infrastructure coordination.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
-      <div class="svc rv" data-img="photo-1541888946425-d81bb19240f5"><span class="n">05</span><h3>BIM Coordination</h3><p>Federated models, clash detection, model reviews and coordination reports your team can act on.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
-      <div class="svc rv" data-img="photo-1503387837-b154d5074bd2"><span class="n">06</span><h3>Shop Drawings</h3><p>Architectural, structural, MEP, rebar, fit-out and joinery drawings ready for approval.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
-      <div class="svc rv" data-img="photo-1497366216548-37526070297c"><span class="n">07</span><h3>Scan-to-BIM</h3><p>Point cloud to model: existing conditions and as-built BIM for renovations and fit-outs.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
-      <div class="svc rv" data-img="photo-1581094794329-c8112a89af12"><span class="n">08</span><h3>BIM Management &amp; 4D/5D</h3><p>BEPs, model audits, ISO 19650-aligned information management, sequencing and quantity takeoffs.</p><span class="arr"><i data-lucide="arrow-right"></i></span></div>
+      <a href="architectural-bim.html" class="svc rv" data-img="photo-1600585154340-be6161a56a0c"><span class="n">01</span><h3>Architectural BIM</h3><p>Revit modeling, façade, interiors, landscape and full architectural documentation sets.</p><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+      <a href="structural-bim.html" class="svc rv" data-img="photo-1504307651254-35680f356dfd"><span class="n">02</span><h3>Structural BIM</h3><p>Concrete and steel models, reinforcement modeling and structural shop drawings in Revit &amp; Tekla.</p><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+      <a href="mep-bim-services.html" class="svc rv" data-img="photo-1513828583688-c52646db42da"><span class="n">03</span><h3>MEP BIM</h3><p>HVAC, electrical, plumbing and firefighting, modeled and coordinated as one system.</p><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+      <a href="infrastructure-bim.html" class="svc rv" data-img="photo-1512453979798-5ea266f8880c"><span class="n">04</span><h3>Infrastructure BIM</h3><p>Civil 3D roads, drainage, utilities and bridges, with infrastructure coordination.</p><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+      <a href="bim-coordination.html" class="svc rv" data-img="photo-1541888946425-d81bb19240f5"><span class="n">05</span><h3>BIM Coordination</h3><p>Federated models, clash detection, model reviews and coordination reports your team can act on.</p><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+      <a href="shop-drawings.html" class="svc rv" data-img="photo-1503387837-b154d5074bd2"><span class="n">06</span><h3>Shop Drawings</h3><p>Architectural, structural, MEP, rebar, fit-out and joinery drawings ready for approval.</p><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+      <a href="scan-to-bim.html" class="svc rv" data-img="photo-1497366216548-37526070297c"><span class="n">07</span><h3>Scan-to-BIM</h3><p>Point cloud to model: existing conditions and as-built BIM for renovations and fit-outs.</p><span class="arr"><i data-lucide="arrow-right"></i></span></a>
+      <a href="bim-management.html" class="svc rv" data-img="photo-1581094794329-c8112a89af12"><span class="n">08</span><h3>BIM Management &amp; 4D/5D</h3><p>BEPs, model audits, ISO 19650-aligned information management, sequencing and quantity takeoffs.</p><span class="arr"><i data-lucide="arrow-right"></i></span></a>
     </div>
   </div>
   <div class="svc-preview" id="svcPreview"><img alt=""></div>
@@ -548,7 +554,7 @@ footer a:hover{color:#fff}
           <dt>Pricing</dt><dd>Fixed-price, milestone, or time &amp; materials</dd>
           <dt>We're accountable for</dt><dd>Scope, milestones and deliverable quality</dd>
         </dl>
-        <a href="#contact" class="btn btn-ghost">Request Project Proposal <i data-lucide="arrow-right"></i></a>
+        <a href="contact.html#proposal" class="btn btn-ghost">Request Project Proposal <i data-lucide="arrow-right"></i></a>
       </div>
     </div>
     <div class="models">
@@ -654,7 +660,7 @@ footer a:hover{color:#fff}
   <div class="wrap faq-grid">
     <div>
       <h2 class="rv">Questions we hear a lot.</h2>
-      <p class="rv" style="color:var(--muted);margin-top:1rem">Something else? <a href="#contact" style="color:var(--clay);font-weight:600">Ask us directly →</a></p>
+      <p class="rv" style="color:var(--muted);margin-top:1rem">Something else? <a href="contact.html" style="color:var(--clay);font-weight:600">Ask us directly →</a></p>
     </div>
     <div class="rv">
       <details open><summary>How quickly can a BIM engineer start?<span><i data-lucide="plus"></i></span></summary><p>It depends on the role and location. Remote resources are usually the fastest to place. For onsite roles we'll confirm a realistic start date on our first call rather than promise one up front.</p></details>
@@ -675,7 +681,7 @@ footer a:hover{color:#fff}
       <p>Tell us what you're building and where you're stretched. We'll come back with people or a plan, usually within one working day.</p>
       <div class="hero-ctas">
         <a href="#hire" class="btn btn-primary">Hire BIM Professionals <i data-lucide="users"></i></a>
-        <a href="mailto:info@bim-ally.com" class="btn btn-ghost">Request Project Proposal <i data-lucide="mail"></i></a>
+        <a href="contact.html#proposal" class="btn btn-ghost">Request Project Proposal <i data-lucide="mail"></i></a>
       </div>
     </div>
   </div>
@@ -691,9 +697,9 @@ footer a:hover{color:#fff}
         <p style="max-width:28ch">Your BIM Ally. Every step of the way. BIM staffing, outsourcing and project delivery from Dubai.</p>
         <p class="mono" style="margin-top:1rem;font-size:.8rem">Dubai: <span id="footClock">--:--</span> GST</p>
       </div>
-      <div><h5>Services</h5><ul><li><a href="#">Architectural BIM</a></li><li><a href="#">Structural BIM</a></li><li><a href="#">MEP BIM</a></li><li><a href="#">BIM Coordination</a></li><li><a href="#">Scan-to-BIM</a></li></ul></div>
-      <div><h5>Staffing</h5><ul><li><a href="#">Onsite BIM Staffing</a></li><li><a href="#">Remote BIM Engineers</a></li><li><a href="#">Dedicated BIM Teams</a></li><li><a href="#">Team Augmentation</a></li><li><a href="#">Careers</a></li></ul></div>
-      <div><h5>Company</h5><ul><li><a href="#">About BIM Ally</a></li><li><a href="#">Projects</a></li><li><a href="#">BIM Insights</a></li><li><a href="#">Company Profile (PDF)</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h5>Services</h5><ul><li><a href="architectural-bim.html">Architectural BIM</a></li><li><a href="structural-bim.html">Structural BIM</a></li><li><a href="mep-bim-services.html">MEP BIM</a></li><li><a href="bim-coordination.html">BIM Coordination</a></li><li><a href="scan-to-bim.html">Scan-to-BIM</a></li></ul></div>
+      <div><h5>Staffing</h5><ul><li><a href="onsite-bim-staffing.html">Onsite BIM Staffing</a></li><li><a href="remote-bim-engineers.html">Remote BIM Engineers</a></li><li><a href="dedicated-bim-team.html">Dedicated BIM Teams</a></li><li><a href="bim-team-augmentation.html">Team Augmentation</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="about.html">About BIM Ally</a></li><li><a href="projects.html">Projects</a></li><li><a href="resources.html">BIM Insights</a></li><li><a href="#">Company Profile (PDF)</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr"></span> BIM Ally. Dubai, United Arab Emirates.</span><span><a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
   </div>
