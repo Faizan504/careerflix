@@ -275,3 +275,14 @@ function aec7d_body_class( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'aec7d_body_class' );
+
+/**
+ * New uploads get alt text straight away (from the file title), so no image is ever published without one.
+ */
+function aec7d_upload_alt( $post_id ) {
+	if ( wp_attachment_is_image( $post_id ) && ! get_post_meta( $post_id, '_wp_attachment_image_alt', true ) ) {
+		$alt = ucwords( trim( preg_replace( '/[-_]+|\s+/', ' ', preg_replace( '/\.[a-z0-9]+$/i', '', get_the_title( $post_id ) ) ) ) );
+		update_post_meta( $post_id, '_wp_attachment_image_alt', sanitize_text_field( $alt ) );
+	}
+}
+add_action( 'add_attachment', 'aec7d_upload_alt' );

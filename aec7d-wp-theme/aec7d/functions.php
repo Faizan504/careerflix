@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AEC7D_VERSION', '1.0.0' );
+define( 'AEC7D_VERSION', '1.1.0' );
 define( 'AEC7D_DIR', get_template_directory() );
 define( 'AEC7D_URI', get_template_directory_uri() );
 

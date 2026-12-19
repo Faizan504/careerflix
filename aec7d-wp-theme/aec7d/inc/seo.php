@@ -35,10 +35,20 @@ function aec7d_seo_desc( $id = 0 ) {
 	if ( ! $d && $id ) {
 		$d = has_excerpt( $id ) ? get_the_excerpt( $id ) : wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', $id ) ) ), 28, '…' );
 	}
+	if ( ! $d && ( is_category() || is_tag() || is_tax() ) ) {
+		$d = term_description();
+		if ( ! trim( wp_strip_all_tags( $d ) ) ) {
+			$d = sprintf( 'AEC7D articles on %s: practical BIM guidance for construction projects in Dubai, the UAE and the wider GCC.', single_term_title( '', false ) );
+		}
+	}
 	if ( ! $d && ( is_front_page() || is_home() ) ) {
 		$d = get_bloginfo( 'description' );
 	}
-	return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( aec7d_resolve( (string) $d ) ) ) );
+	$d = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( aec7d_resolve( (string) $d ) ) ) );
+	if ( mb_strlen( $d ) > 160 ) {
+		$d = rtrim( mb_substr( $d, 0, 157 ), " ,.;:-" ) . '…';
+	}
+	return $d;
 }
 
 function aec7d_document_title( $title ) {
@@ -50,6 +60,14 @@ function aec7d_document_title( $title ) {
 }
 add_filter( 'pre_get_document_title', 'aec7d_document_title', 20 );
 
+/* Titles without a custom meta title read "Page name | AEC7D". */
+add_filter(
+	'document_title_separator',
+	function () {
+		return '|';
+	}
+);
+
 /* ---------------------------------------------------------------- <head> output */
 
 function aec7d_head_meta() {
@@ -59,12 +77,16 @@ function aec7d_head_meta() {
 	if ( ! $img && $id && has_post_thumbnail( $id ) ) {
 		$img = get_the_post_thumbnail_url( $id, 'large' );
 	}
+	if ( ! $img ) {
+		$img = 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&h=630&q=80';
+	}
+	$img_alt = is_front_page() ? 'Dubai skyline: AEC7D BIM services, BIM staffing and project delivery across the UAE and GCC' : ( $id ? wp_strip_all_tags( aec7d_meta( $id, 'h1' ) ? aec7d_meta( $id, 'h1' ) : get_the_title( $id ) ) : get_bloginfo( 'name' ) );
 	echo "\n<!-- AEC7D SEO -->\n";
 	if ( ! aec7d_seo_plugin_active() ) {
 		if ( $desc ) {
 			echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
 		}
-		$robots = ( is_search() || is_404() ) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+		$robots = ( is_search() || is_404() || is_author() || is_date() || is_tag() || is_paged() ) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 		echo '<meta name="robots" content="' . esc_attr( $robots ) . '">' . "\n";
 		if ( is_front_page() ) {
 			echo '<link rel="canonical" href="' . esc_url( home_url( '/' ) ) . '">' . "\n";
@@ -81,6 +103,9 @@ function aec7d_head_meta() {
 			'og:description' => $desc,
 			'og:url'         => $url,
 			'og:image'       => $img,
+			'og:image:alt'   => $img_alt,
+			'article:published_time' => is_singular( 'post' ) ? get_the_date( 'c', $id ) : '',
+			'article:modified_time'  => is_singular( 'post' ) ? get_the_modified_date( 'c', $id ) : '',
 		);
 		foreach ( $og as $k => $v ) {
 			if ( $v ) {
@@ -88,9 +113,19 @@ function aec7d_head_meta() {
 			}
 		}
 		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+		foreach ( array( 'twitter:title' => $title, 'twitter:description' => $desc, 'twitter:image' => $img, 'twitter:image:alt' => $img_alt ) as $k => $v ) {
+			if ( $v ) {
+				echo '<meta name="' . esc_attr( $k ) . '" content="' . esc_attr( $v ) . '">' . "\n";
+			}
+		}
+		if ( $id && is_singular() ) {
+			echo '<link rel="alternate" hreflang="en-ae" href="' . esc_url( $url ) . '">' . "\n" . '<link rel="alternate" hreflang="x-default" href="' . esc_url( $url ) . '">' . "\n";
+		} elseif ( is_front_page() ) {
+			echo '<link rel="alternate" hreflang="en-ae" href="' . esc_url( home_url( '/' ) ) . '">' . "\n" . '<link rel="alternate" hreflang="x-default" href="' . esc_url( home_url( '/' ) ) . '">' . "\n";
+		}
 	}
 	// GEO: region signals for Dubai-based business.
-	echo '<meta name="geo.region" content="AE-DU">' . "\n" . '<meta name="geo.placename" content="Dubai">' . "\n";
+	echo '<meta name="geo.region" content="AE-DU">' . "\n" . '<meta name="geo.placename" content="Dubai">' . "\n" . '<meta name="geo.position" content="25.2048;55.2708">' . "\n" . '<meta name="ICBM" content="25.2048, 55.2708">' . "\n";
 	echo '<link rel="alternate" type="text/plain" title="LLMs.txt" href="' . esc_url( home_url( '/llms.txt' ) ) . '">' . "\n";
 	aec7d_schema( $id );
 }

@@ -48,10 +48,13 @@ function aec7d_run_import( $update = false ) {
 	$cat_id = 0;
 	$term   = term_exists( 'BIM Guides', 'category' );
 	if ( ! $term ) {
-		$term = wp_insert_term( 'BIM Guides', 'category', array( 'slug' => 'bim-guides', 'description' => 'Practical guides on BIM staffing, BEPs, LOD and coordination in the UAE and GCC.' ) );
+		$term = wp_insert_term( 'BIM Guides', 'category', array( 'slug' => 'bim-guides', 'description' => 'Practical BIM guides from AEC7D on BIM staffing, BIM execution plans, LOD and clash coordination for construction projects in Dubai, the UAE and the GCC.' ) );
 	}
 	if ( ! is_wp_error( $term ) ) {
 		$cat_id = (int) ( is_array( $term ) ? $term['term_id'] : $term );
+		if ( ! trim( term_description( $cat_id ) ) || $update ) {
+			wp_update_term( $cat_id, 'category', array( 'description' => 'Practical BIM guides from AEC7D on BIM staffing, BIM execution plans, LOD and clash coordination for construction projects in Dubai, the UAE and the GCC.' ) );
+		}
 	}
 
 	// Parents first.
