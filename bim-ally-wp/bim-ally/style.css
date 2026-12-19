@@ -1,0 +1,21 @@
+/*
+Theme Name: BIM Ally
+Theme URI: https://bim-ally.com/
+Author: BIM Ally
+Description: Conversion-focused theme for BIM Ally, a Dubai-based BIM staffing, outsourcing and project delivery company. Includes 3D page heroes, BIM Services / Projects / Jobs post types, staffing, team and proposal enquiry forms, built-in SEO and GEO (location and AI-search) markup, and a one-click demo importer (Appearance → BIM Ally Setup).
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bim-ally
+Tags: business, custom-menu, featured-images, threaded-comments, translation-ready
+*/
+
+/* Main styles live in assets/site.css (all pages) and assets/home.css (front page). */
+.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-wrap:normal!important}
+.screen-reader-text:focus{background:#fff;clip:auto!important;clip-path:none;color:#0f1c26;display:block;height:auto;left:8px;padding:12px 20px;top:8px;width:auto;z-index:100000}
+.alignleft{float:left;margin:0 1.5rem 1rem 0}.alignright{float:right;margin:0 0 1rem 1.5rem}.aligncenter{display:block;margin-inline:auto}
+.wp-caption-text,.gallery-caption{font-size:.85rem;color:#5d6872}
+.sticky,.bypostauthor{}

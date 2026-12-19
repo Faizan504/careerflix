@@ -1,0 +1,46 @@
+/* BIM Ally — WordPress-specific styles (blog, archives, comments, editor content). */
+footer .h5{color:#fff;font:600 .8rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.1rem}
+article.s.post{display:block;background:none;border:0;border-radius:0;overflow:visible}
+.article-split{grid-template-columns:minmax(0,1fr) 320px}
+.prose-wp{max-width:760px;font-size:1.06rem}
+.article-split .prose-wp{max-width:none}
+.prose-wp>*+*{margin-top:1.1rem}
+.prose-wp p,.prose-wp li{color:#34414b;font-size:1.06rem;line-height:1.7}
+.prose-wp h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-top:2.4rem}
+.prose-wp h3{font-size:1.3rem;margin-top:1.8rem}
+.prose-wp ul,.prose-wp ol{padding-left:1.3rem;display:grid;gap:.45rem}
+.prose-wp li::marker{color:var(--clay);font-weight:600}
+.prose-wp a:not(.btn){color:var(--clay-d);text-decoration:underline;text-underline-offset:3px}
+.prose-wp blockquote{border-left:4px solid var(--clay);padding:.4rem 0 .4rem 1.2rem;font-family:"Bricolage Grotesque";font-size:1.3rem}
+.prose-wp img{border-radius:10px;height:auto}
+.prose-wp figure figcaption,.wp-caption-text{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.prose-wp table{width:100%;border-collapse:collapse;font-size:.95rem}
+.prose-wp th,.prose-wp td{border-bottom:1px solid var(--line);padding:.6rem;text-align:left}
+.prose-wp code{font-family:"JetBrains Mono";background:var(--sand);padding:.1rem .35rem;border-radius:4px;font-size:.9em}
+.prose-wp details.q{margin-top:0}
+.prose-wp .btn{margin:.3rem .4rem .3rem 0}
+.post-tags{margin-top:2rem}
+.post-tags a{font:500 .76rem "JetBrains Mono";background:var(--sand);padding:.3rem .6rem;border-radius:6px;text-decoration:none!important;color:var(--ink)!important}
+.label{font:600 .72rem "JetBrains Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--clay)}
+.pagination,.nav-links.pagination{display:flex;gap:.4rem;justify-content:center;margin-top:3rem;flex-wrap:wrap}
+.pagination .page-numbers{min-width:44px;height:44px;display:grid;place-items:center;padding:0 .8rem;border:1.5px solid var(--line);border-radius:999px;font-weight:600;background:#fff}
+.pagination .page-numbers.current,.pagination a.page-numbers:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+.search-form{display:flex;gap:.6rem;max-width:560px}
+.search-form input{flex:1;padding:.9rem 1.2rem;border:1.5px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.search-form input:focus{outline:2px solid var(--clay);outline-offset:2px}
+.comments-area{margin-top:1rem}
+.comment-list{list-style:none;display:grid;gap:1.2rem;padding:0}
+.comment-list .comment-body{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.comment-list .children{list-style:none;padding-left:1.5rem;margin-top:1rem}
+.comment-author img{border-radius:50%;display:inline-block;vertical-align:middle;margin-right:.5rem}
+.comment-respond input[type=text],.comment-respond input[type=email],.comment-respond input[type=url],.comment-respond textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.comment-respond .submit{background:var(--clay);color:#fff;border:0;border-radius:999px;padding:.9rem 1.4rem;font-weight:600;cursor:pointer}
+.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important}
+.skip-link:focus{clip:auto;clip-path:none;height:auto;width:auto;position:fixed!important;top:10px;left:10px;z-index:1000;background:#fff;padding:.8rem 1.2rem;border-radius:8px}
+.alignleft{float:left;margin:0 1.5rem 1rem 0}.alignright{float:right;margin:0 0 1rem 1.5rem}.aligncenter{margin-inline:auto;display:block}
+.alignwide{width:min(1100px,92vw);margin-inline:auto}.alignfull{width:100vw;margin-left:calc(50% - 50vw)}
+.form-msg{margin-top:1rem;padding:.9rem 1.1rem;border-radius:10px;font-weight:500}
+.form-msg.ok{background:#e5f4ea;color:#1d6b3a}.form-msg.err{background:#fbe6e0;color:#9a3412}
+body.admin-bar .nav{top:32px}
+@media (max-width:782px){body.admin-bar .nav{top:46px}}
+@media (max-width:980px){.article-split{grid-template-columns:1fr}.glance{position:static}}
