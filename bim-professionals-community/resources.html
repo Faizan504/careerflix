@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resource library | BIM Professionals Community</title>
 <meta name="description" content="Approved families, scripts, templates, checklists and sample models from the community.">
-<link rel="canonical" href="https://bimprofessionals.community/resources/">
+<link rel="canonical" href="https://bimprofessionals.community/resources.html">
 <meta property="og:title" content="Resource library | BIM Professionals Community">
 <meta property="og:description" content="Approved families, scripts, templates, checklists and sample models from the community.">
 <meta property="og:type" content="website">
@@ -105,7 +105,7 @@
       <div class="field"><label for="u-c">Category</label><select class="input" id="u-c" name="cat" required></select></div>
       <div class="field"><label for="u-s">Software</label><input class="input" id="u-s" name="software" placeholder="Revit 2025" required></div>
       <div class="field full"><label for="u-d">What it does</label><textarea class="input" id="u-d" name="desc" required minlength="20"></textarea></div>
-      <div class="field full"><label for="u-f">File</label><input class="input" id="u-f" name="file" type="file" required style="padding-top:12px"><span class="hint">Up to 25 MB. In this preview the file stays on your computer: only its name and size are recorded.</span></div>
+      <div class="field full"><label for="u-f">File</label><input class="input" id="u-f" name="file" type="file" required style="padding-top:12px"><span class="hint" data-live-text="File storage comes with the full platform. For now only the name and size are shared, and moderators review the listing.">Up to 25 MB. In this preview the file stays on your computer: only its name and size are recorded.</span></div>
     </div>
     <label class="check"><input type="checkbox" name="rights" required> I made this or have the right to share it, and it contains no client data</label>
     <p class="status" role="status"></p>
@@ -141,8 +141,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -162,13 +164,15 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D, L = D.LIVE;
   let cat = '';
   B.$('#u-c').innerHTML = '<option value="">Choose a category</option>' + L.resourceCats.map(c => '<option>' + c + '</option>').join('');
   B.$('#r-sort').innerHTML = L.resourceSort.map(s => '<option>' + s + '</option>').join('');
-  const rating = r => { const mine = B.get('ratings', {})[r.id]; return mine ? ((r.rating || 0) * (r.ratings || 0) + mine) / ((r.ratings || 0) + 1) : (r.rating || 0); };
-  const dls = r => (r.downloads || 0) + (B.get('downloads', {})[r.id] || 0);
+  const nRatings = r => (Number(r.ratings) || 0) + B.agg('ratings', r.id).n + (B.get('ratings', {})[r.id] ? 1 : 0);
+  const rating = r => { const mine = B.get('ratings', {})[r.id] || 0, o = B.agg('ratings', r.id), base = (Number(r.rating) || 0) * (Number(r.ratings) || 0), n = nRatings(r); return n ? (base + o.sum + mine) / n : 0; };
+  const dls = r => (Number(r.downloads) || 0) + B.agg('downloads', r.id) + (B.get('downloads', {})[r.id] || 0);
   function render() {
     const all = B.list('resources').filter(r => r.status !== 'Pending review' && r.status !== 'Not approved' && r.vetted !== false), bm = B.get('bookmarks', []);
     const opt = (sel, label, vals) => { const v = B.$(sel).value; B.$(sel).innerHTML = '<option value="">' + label + '</option>' + vals.map(x => '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>').join(''); };
@@ -181,7 +185,7 @@
     B.$('#r-list').innerHTML = list.length ? list.map(r => {
       const mine = B.get('ratings', {})[r.id] || 0, saved = bm.some(b => b.id === r.id);
       return '<article class="card" id="' + r.id + '"><div class="row"><span class="tag">' + B.esc(r.cat) + '</span><span class="file">' + r.ftype + ', ' + r.size + '</span>' + B.exBadge(r) + '</div><h3 class="card__title">' + B.esc(r.title) + '</h3><p class="small muted">' + B.esc(r.desc) + '</p>' +
-        '<p class="card__meta"><span>' + B.esc(r.software) + '</span><span>' + dls(r) + ' downloads</span><span>' + (r.ratings || mine ? rating(r).toFixed(1) + ' of 5' : 'Not rated yet') + '</span><span>by ' + B.esc(B.label(B.person(r.by))) + '</span></p>' +
+        '<p class="card__meta"><span>' + B.esc(r.software) + '</span><span>' + dls(r) + ' downloads</span><span>' + (nRatings(r) ? rating(r).toFixed(1) + ' of 5' : 'Not rated yet') + '</span><span>by ' + B.esc(B.label(B.person(r.by))) + '</span></p>' +
         '<div class="stars" role="group" aria-label="Rate ' + B.esc(r.title) + '">' + [1, 2, 3, 4, 5].map(n => '<button type="button" data-rate="' + r.id + '" data-n="' + n + '" aria-label="' + n + ' of 5" aria-pressed="' + (n <= mine) + '">' + B.icon('star', n <= mine ? 'ic--fill' : '') + '</button>').join('') + '</div>' +
         '<div class="card__foot"><button class="btn btn--sm" type="button" data-dl="' + r.id + '">' + B.icon('download') + 'Download</button><button class="btn btn--ghost btn--sm" type="button" data-bm="' + r.id + '" aria-pressed="' + saved + '">' + B.icon('bookmark') + (saved ? 'Bookmarked' : 'Bookmark') + '</button></div></article>';
     }).join('') : '<div class="empty"><h3>' + (all.length ? 'No resources match' : 'The library is just getting started') + '</h3><p>' + (all.length ? 'Clear a filter or search for something else.' : 'Be the first to share a family, script or template.') + '</p><a class="btn btn--sm" href="#upload">Upload a resource</a></div>';
@@ -206,6 +210,7 @@
   render(); B.on(k => { if (/resources|ratings|downloads|bookmarks|examples/.test(k)) render(); });
   if (location.hash && location.hash !== '#upload') setTimeout(() => { const t = B.$(location.hash); if (t) { t.scrollIntoView({ block: 'center' }); t.style.borderColor = 'var(--color-accent)'; } }, 60);
 })();
+});
 </script>
 </body>
 </html>

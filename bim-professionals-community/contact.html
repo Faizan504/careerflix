@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | BIM Professionals Community</title>
 <meta name="description" content="Contact the BIM Professionals Community team: general questions, privacy requests, employer verification, copyright notices and problems.">
-<link rel="canonical" href="https://bimprofessionals.community/contact/">
+<link rel="canonical" href="https://bimprofessionals.community/contact.html">
 <meta property="og:title" content="Contact | BIM Professionals Community">
 <meta property="og:description" content="Contact the BIM Professionals Community team: general questions, privacy requests, employer verification, copyright notices and problems.">
 <meta property="og:type" content="website">
@@ -128,8 +128,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -149,6 +151,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, f = B.$('#cf');
   const EXTRA = {
@@ -165,11 +168,21 @@
     e.preventDefault(); const s = B.$('.status', f);
     if (!B.validate(f)) { s.textContent = 'Choose a topic and fill the highlighted fields. The message needs at least 20 characters.'; s.className = 'status is-error'; return; }
     const wasPrivacy = f.topic.value === 'privacy';
+    if (B.live()) {
+      const btn = B.$('button[type=submit]', f); btn.disabled = true;
+      B.call('contact', { topic: f.topic.value, name: f.name.value, email: f.email.value, msg: f.msg.value, extra: f.extra ? f.extra.value : '' }).then(() => {
+        if (wasPrivacy && u) B.upd('privacyRequests', [], l => l.concat({ id: B.uid('pq'), by: 'me', name: f.name.value.trim(), type: (f.extra ? f.extra.value : 'Privacy') + ' (contact form)', ts: B.now(), status: 'Open' }));
+        f.reset(); sync(); if (u) { f.name.value = u.name || ''; f.email.value = u.email || ''; }
+        s.textContent = 'Sent. The team replies to your email address.'; s.className = 'status is-ok';
+      }).catch(er => { s.textContent = er.message; s.className = 'status is-error'; }).then(() => { btn.disabled = false; });
+      return;
+    }
     if (wasPrivacy) B.upd('privacyRequests', [], l => l.concat({ id: B.uid('pq'), by: u ? 'me' : f.email.value, name: f.name.value.trim(), type: f.extra.value + ' (contact form)', ts: B.now(), status: 'Open' }));
     f.reset(); sync(); if (u) { f.name.value = u.name || ''; f.email.value = u.email || ''; }
     s.textContent = 'Nothing was sent: the form is not connected in this preview.' + (wasPrivacy ? ' Your privacy request is recorded in the admin portal so you can see that step.' : ''); s.className = 'status is-ok';
   });
 })();
+});
 </script>
 </body>
 </html>

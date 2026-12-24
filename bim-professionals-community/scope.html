@@ -78,7 +78,7 @@
     <div class="page-head__text">
       <h1>Scope coverage</h1>
       <p class="lead">Every requirement in the Website Strategy and Development Scope (14 December 2026), the page where you can try it in this design build, and whether it already works here or needs the live platform: a server, a database, email and file storage.</p>
-      <p class="small muted">Working in preview: you can use it now; data is kept in this browser. Needs live platform: the screen and flow are built, but sending, storing or sharing for real needs the backend.</p>
+      <p class="small muted">Working: you can use it now. Uploaded to a PHP host (see the README), accounts, posts, answers, votes, groups, messages, notifications, companies, jobs and applications are shared between members and update within seconds. Opened as files on a computer, everything is kept in that browser. Needs live platform: needs email sending, file storage or the production setup.</p>
     </div>
   </div>
 </section>
@@ -119,8 +119,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -140,6 +142,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC;
   const W = 'w', L = 'l';
@@ -160,7 +163,7 @@
       ['Projects with approved evidence', 'profile.html#sec-projects', W, 'Only projects with evidence show publicly'],
       ['Skills, certifications, education, portfolio, career preferences', 'profile.html#sec-skills', W, ''],
       ['Privacy by category; resume, phone, email, salary private by default', 'profile.html#sec-visibility', W, ''],
-      ['Public portfolio URL /professionals/member-slug', 'member.html?u=me', L, 'Slug is set in the editor; real URLs need the server']]],
+      ['Public portfolio URL /professionals/member-slug', 'member.html?u=me', L, 'Each member has a public page; pretty slug URLs come with the production build']]],
     ['Career tools', [
       ['Resume builder (P0)', 'resume-builder.html', W, ''], ['Resume score (P0)', 'cv-score.html', W, ''], ['ATS checker (P0)', 'ats-checker.html', W, ''], ['Portfolio builder (P0)', 'portfolio-builder.html', W, ''], ['Job matcher (P0)', 'job-matcher.html', W, 'Rule-based and explained'], ['Profile completeness checker (P0)', 'profile-checker.html', W, ''],
       ['Skill gap analyzer (P1)', 'skill-gap.html', W, ''], ['Interview prep (P1)', 'interview-prep.html', W, ''], ['Career roadmap (P1)', 'career-roadmap.html', W, ''],
@@ -172,7 +175,7 @@
     ['Community', [
       ['Posts: insights, questions, projects, tutorials, career experiences', 'feed.html', W, ''], ['Comments and reactions', 'feed.html', W, 'Like, Helpful, Insightful'], ['Follow members', 'feed.html', W, 'Following filter'], ['Polls', 'feed.html', W, ''],
       ['Knowledge sharing with approved tutorials', 'learning.html#tutorials', W, 'Approved in the admin portal'], ['Bookmarks', 'saved.html', W, ''], ['Recognition: top contributors and achievements', 'feed.html', W, ''],
-      ['Direct messages with requests and blocking', 'messages.html', L, 'Works here; delivery to others needs the server'], ['Reporting: spam, harassment, misinformation, unauthorised content', 'trust.html#moderation', W, ''],
+      ['Direct messages with requests and blocking', 'messages.html', W, 'Delivered between members on the server'], ['Reporting: spam, harassment, misinformation, unauthorised content', 'trust.html#moderation', W, ''],
       ['12 community topics', 'feed.html', W, ''], ['Regional groups: UAE, Saudi Arabia, Qatar, India, Pakistan, Egypt, Philippines, UK, USA, Australia', 'groups.html', W, ''], ['Project collaboration groups', 'groups.html', W, ''],
       ['Notifications', 'notifications.html', W, 'In-app; email needs the server']]],
     ['Q&A', [['Tags and categories', 'questions.html', W, ''], ['Software versions, screenshots and code snippets', 'questions.html#ask', W, ''], ['Voting and accepted answers', 'question.html?id=q-shared-coords', W, ''], ['Related questions', 'question.html?id=q-shared-coords', W, ''], ['Moderation of technical claims', 'admin.html#qa', W, '']]],
@@ -180,7 +183,7 @@
       ['Eight learning paths', 'learning.html', W, 'Fundamentals to portfolio development'], ['Courses, tutorials, resources, my learning', 'learning.html', W, ''], ['Track lessons, attempts and achievements', 'learning.html#mine', W, ''],
       ['Multiple-choice, scenario and practical assessments', 'assessments.html', W, ''], ['Assessments for architects, engineers, coordinators, managers and CAD', 'assessments.html', W, ''], ['Practical file review', 'assessment.html?id=pr-door', L, 'Self-check works; file upload needs storage'],
       ['Challenges, submissions and leaderboards', 'challenges.html', W, '']]],
-    ['Events', [['Webinars, workshops and community sessions', 'events.html', W, ''], ['Registration and calendar', 'events.html', W, 'Calendar file download too'], ['Reminders', 'notifications.html', L, 'In-app reminder; email needs the server'], ['Attendance', 'events.html', W, 'Self-reported'], ['Post-event resources', 'events.html', W, '']]],
+    ['Events', [['Webinars, workshops and community sessions', 'events.html', W, ''], ['Registration and calendar', 'events.html', W, 'Calendar file download too'], ['Reminders', 'notifications.html', L, 'In-app reminder works; email needs email sending'], ['Attendance', 'events.html', W, 'Self-reported'], ['Post-event resources', 'events.html', W, '']]],
     ['Jobs', [
       ['Filter by discipline, role, country, experience and work model', 'jobs.html', W, ''], ['Matching with explanation', 'job.html?id=j-mep-coord', W, ''], ['Alerts and saved jobs', 'my-jobs.html#alerts', W, 'Email alerts need the server'],
       ['Status: Applied, Shortlisted, Interview, Offer, Closed', 'my-jobs.html', W, ''], ['Employer verification', 'admin.html#jobs', W, ''], ['Apply with resume version and portfolio', 'job.html?id=j-mep-coord', W, ''],
@@ -191,7 +194,7 @@
     ['Admin, privacy and trust', [
       ['Members: search, verify, suspend, restrict', 'admin.html#members', W, ''], ['Content moderation queue', 'admin.html#moderation', W, ''], ['Q&A management', 'admin.html#qa', W, ''], ['Groups: approve, moderators, categories', 'admin.html#groups', W, ''],
       ['Job moderation', 'admin.html#jobs', W, ''], ['Learning management', 'admin.html#learning', W, ''], ['Assessment management', 'admin.html#assessments', W, ''], ['Tool management: enable and limits', 'admin.html#tools', W, 'Limits enforced on the live platform'],
-      ['Notifications and announcements', 'admin.html#notify', L, 'Email needs the server'], ['Analytics: the ten success metrics', 'admin.html#overview', W, 'From local data'], ['Audit logs', 'admin.html#audit', W, ''], ['Privacy requests', 'admin.html#privacy', W, ''],
+      ['Notifications and announcements', 'admin.html#notify', L, 'In the app for every member; email needs email sending'], ['Analytics: the ten success metrics', 'admin.html#overview', W, 'From local data'], ['Audit logs', 'admin.html#audit', W, ''], ['Privacy requests', 'admin.html#privacy', W, ''],
       ['Moderators cannot read private conversations', 'trust.html#moderation', W, 'Only reported messages'], ['AI recommendations labelled, explainable and correctable', 'trust.html#recommendations', W, 'No AI is used; all scoring is rule-based and explained'],
       ['Data export and account deletion', 'settings.html#data', W, ''], ['Malware scanning, upload limits, protected storage', 'scope.html#tech-h', L, 'Server-side'],
       ['Privacy, terms, community rules, deletion and copyright published', 'trust.html', W, 'Draft wording for review']]],
@@ -207,11 +210,11 @@
     ['Job search, saved jobs and application status work end to end', W, 'my-jobs.html'], ['Posts, comments, reactions and reporting', W, 'feed.html'], ['Q&A tags, answers, accepted solutions and moderation', W, 'questions.html'],
     ['Learning resources and progress tracking', W, 'learning.html'], ['A starter set of free BIM tools published and tested', W, 'tools.html'], ['Admin roles, audit logs and moderation queues', W, 'admin.html'],
     ['Privacy, terms, community rules and data deletion published', W, 'trust.html'], ['Staging, backups, monitoring and rollback', L, ''], ['Performance, accessibility, security and mobile tested', L, '']];
-  const badge = s => s === W ? '<span class="badge badge--ok">Working in preview</span>' : '<span class="badge badge--warn">Needs live platform</span>';
+  const badge = s => s === W ? '<span class="badge badge--ok">Working</span>' : '<span class="badge badge--warn">Needs live platform</span>';
   function render() {
     const q = B.$('#sc-q').value.trim().toLowerCase(), only = B.$('#sc-live').checked;
     const all = S.flatMap(([, r]) => r);
-    B.$('#sc-stats').innerHTML = '<div><b>' + all.length + '</b><span>Requirements mapped</span></div><div><b>' + all.filter(r => r[2] === W).length + '</b><span>Working in preview</span></div><div><b>' + all.filter(r => r[2] === L).length + '</b><span>Need the live platform</span></div>';
+    B.$('#sc-stats').innerHTML = '<div><b>' + all.length + '</b><span>Requirements mapped</span></div><div><b>' + all.filter(r => r[2] === W).length + '</b><span>Working now</span></div><div><b>' + all.filter(r => r[2] === L).length + '</b><span>Need the live platform</span></div>';
     const out = S.map(([m, rows]) => [m, rows.filter(r => (!only || r[2] === L) && (!q || (m + ' ' + r[0] + ' ' + r[3]).toLowerCase().includes(q)))]).filter(([, r]) => r.length);
     B.$('#sc').innerHTML = out.map(([m, rows]) => '<section><h2 class="h-sm">' + m + '</h2><div class="table-wrap" style="margin-top:var(--space-sm)"><table class="table"><thead><tr><th scope="col">Requirement</th><th scope="col">Where</th><th scope="col">Status</th></tr></thead><tbody>' +
       rows.map(r => '<tr><th scope="row" style="font-weight:500">' + B.esc(r[0]) + (r[3] ? '<br><span class="small muted" style="font-weight:400">' + B.esc(r[3]) + '</span>' : '') + '</th><td><a class="link small" href="' + r[1] + '">' + r[1].split(/[?#]/)[0] + '</a></td><td>' + badge(r[2]) + '</td></tr>').join('') + '</tbody></table></div></section>').join('') || '<p class="empty">Nothing matches.</p>';
@@ -222,6 +225,7 @@
   B.$('#sc-q').addEventListener('input', render); B.$('#sc-live').addEventListener('change', render);
   render();
 })();
+});
 </script>
 </body>
 </html>

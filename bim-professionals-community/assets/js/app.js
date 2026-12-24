@@ -8,20 +8,206 @@
   const listeners = [];
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel('bpc') : null;
 
-  /* ---------- store ---------- */
+  /* ---------- store ----------
+     Two modes. On a PHP host (api/index.php answers) everything is shared through the server and every open page
+     refreshes within a few seconds. Opened as files, the site keeps state in this browser only, as a design preview. */
+  const API = window.BPC_API !== undefined ? window.BPC_API : 'api/index.php';
+  const M = new Map();            /* key -> JSON string: what get() reads in live mode */
+  let LIVE = false, S = null, MEID = null, ready_ = false;
+  const readyQ = [];
+  const LOCAL = /^(examples|my:unread|tool:|cv:transfer|ip:)/;    /* device-only, never sent */
+  const LISTS = { 'my:posts': 'posts', 'my:comments': 'comments', 'my:questions': 'questions', 'my:answers': 'answers', 'my:groups': 'groups', 'my:companies': 'companies', 'my:jobs': 'jobs', 'my:resources': 'resources', 'my:proposals': 'proposals', notes: 'notes', applications: 'applications', 'ws:apps': 'applications', privacyRequests: 'privacyRequests', contacts: 'contacts' };
+  const MAPS = { reports: 'reports', practical: 'practical' };
+  const MERGED = { accepted: 1, entries: 1 };
+  const others = {}, mapIds = {};
+  const TEXT = /^(body|title|text|name|desc|about|note|detail|headline|bio|summary|code|reason|label|msg|options|opts|answer|question|comment)$/;
+  function swap(v, from, to, k) {
+    if (v === from && !(k && TEXT.test(k))) return to;
+    if (Array.isArray(v)) return v.map(x => swap(x, from, to, k));
+    if (v && typeof v === 'object') { const o = {}; for (const kk in v) o[kk] = swap(v[kk], from, to, kk); return o; }
+    return v;
+  }
+  const toMe = v => MEID ? swap(v, MEID, 'me') : v;
+  const fromMe = v => MEID ? swap(v, 'me', MEID) : v;
+  const realId = id => id === 'me' ? MEID : id;
+  /* content written by other members is cleaned before any page sees it: numbers stay numbers, ids stay ids, links stay web links */
+  const NUM = /^(likes|helpful|insightful|votes|views|downloads|ratings|rating|ago|days|day|ts|mins|h|m|exp|min|max|pct|secs|size|kb|seats|score|u)$/;
+  const IDK = /^(id|by|q|post|job|co|group|ch|with|owner|cv|disc|_k)$/;
+  const URLK = /(url|link|href|website|site|portfolio|img|image|shot|^web)$/i;
+  /* short pick-list fields: some pages print them as trusted labels, so markup characters never survive */
+  const ENUM = /^(mode|level|type|mono|ftype|software|kind|cur|per|cat|status|stage|lvl|topic|workModel|sw|ver|year|role|vis)$/;
+  function safeUrl(u) { u = String(u || '').trim(); if (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=]+$/i.test(u)) return u; if (/^(https?:\/\/|mailto:)/i.test(u) || (/^[\w./?=#&%-]+$/.test(u) && !/^[a-z]+:/i.test(u))) return u.replace(/["'<>\s]/g, encodeURIComponent); return ''; }
+  function clean(v, k) {
+    if (Array.isArray(v)) return k === 'poll' ? v.map(o => Array.isArray(o) ? [String(o[0] == null ? '' : o[0]), Number(o[1]) || 0] : o) : v.map(x => clean(x, k));
+    if (v && typeof v === 'object') { const o = {}; for (const kk in v) o[kk] = clean(v[kk], kk); return o; }
+    if (k && NUM.test(k) && typeof v !== 'boolean' && v !== null) return Number(v) || 0;
+    if (k && IDK.test(k) && typeof v === 'string') return v.replace(/[^\w:.@-]/g, '');
+    if (k && URLK.test(k) && typeof v === 'string') return safeUrl(v);
+    if (k && ENUM.test(k) && typeof v === 'string') return v.replace(/[<>"'`&\\]/g, '');
+    return v;
+  }
+
   function get(k, d) {
-    try { const v = localStorage.getItem(PFX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; }
+    if (!LIVE || LOCAL.test(k)) { try { const v = localStorage.getItem(PFX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+    const v = M.get(k); return v === undefined ? d : JSON.parse(v);
   }
   function set(k, v) {
-    try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) { toast('This browser blocked local storage, so changes will not be kept.'); }
+    if (!LIVE || LOCAL.test(k)) {
+      try { localStorage.setItem(PFX + k, JSON.stringify(v)); } catch (e) { toast('This browser blocked local storage, so changes will not be kept.'); }
+    } else {
+      const old = M.has(k) ? JSON.parse(M.get(k)) : undefined;
+      if (v === undefined || v === null) M.delete(k); else M.set(k, JSON.stringify(v));
+      push(k, old, v);
+    }
     if (chan) chan.postMessage(k);
     fire(k);
   }
   function upd(k, d, fn) { const v = fn(get(k, d)); set(k, v); return v; }
   function fire(k) { listeners.forEach(fn => { try { fn(k); } catch (e) { console.error(e); } }); }
-  if (chan) chan.onmessage = e => fire(e.data);
+  if (chan) chan.onmessage = e => { if (LIVE && !LOCAL.test(e.data)) pull(true); else fire(e.data); };
   window.addEventListener('storage', e => { if (e.key && e.key.indexOf(PFX) === 0 && !chan) fire(e.key.slice(PFX.length)); });
   function on(fn) { listeners.push(fn); }
+  function ready(fn) { if (ready_) { try { fn(); } catch (e) { console.error(e); } } else readyQ.push(fn); }
+
+  /* ---------- live mode: turning local writes into server changes ---------- */
+  let ops = [], pending = new Set(), flushT = null, busy = false;
+  const byId = a => { const m = {}; (Array.isArray(a) ? a : []).forEach(x => { if (x && x.id) m[x.id] = x; }); return m; };
+  function push(k, old, v) {
+    if (!MEID) return;
+    pending.add(k);
+    if (LISTS[k]) {
+      const kind = LISTS[k], a = byId(old), b = byId(v);
+      Object.keys(b).forEach(id => { if (JSON.stringify(a[id]) !== JSON.stringify(b[id])) ops.push({ t: 'put', kind, id, d: fromMe(b[id]) }); });
+      Object.keys(a).forEach(id => { if (!b[id]) ops.push({ t: 'del', kind, id }); });
+    } else if (MAPS[k]) {
+      const kind = MAPS[k], a = old || {}, b = v || {}, ids = mapIds[k] || (mapIds[k] = {});
+      Object.keys(b).forEach(mk => { if (JSON.stringify(a[mk]) !== JSON.stringify(b[mk])) { const d = Object.assign({}, fromMe(b[mk])); if (!d._k) d._k = mk; ops.push({ t: 'put', kind, id: ids[mk] || (MEID + ':' + mk), d }); } });
+      Object.keys(a).forEach(mk => { if (!(mk in b)) ops.push({ t: 'del', kind, id: ids[mk] || (MEID + ':' + mk) }); });
+    } else if (MERGED[k]) {
+      const mine = {}; const skip = others[k] || new Set();
+      Object.entries(v || {}).forEach(([mk, val]) => { if (!skip.has(mk) && val !== undefined) mine[mk] = fromMe(val); });
+      ops.push({ t: 'kv', k, v: mine });
+    } else if (k === 'my:threads') {
+      Object.entries(v || {}).forEach(([tk, t]) => { const n = ((old || {})[tk] || { msgs: [] }).msgs.length; (t.msgs || []).slice(n).forEach(m => { if (m.me && !m.sid) ops.push({ t: 'msg', to: realId(t.with), body: m.body }); }); });
+    } else if (k === 'user' || k === 'account') {
+      if (v && old && ['name', 'disc', 'country', 'city', 'stage'].some(f => v[f] !== old[f])) ops.push({ t: 'me', name: v.name, disc: v.disc, country: v.country, city: v.city, stage: v.stage });
+    } else if (k.indexOf('admin:') === 0) {
+      ops.push({ t: 'glob', k, v: fromMe(v) });
+    } else {
+      ops.push({ t: 'kv', k, v: fromMe(v === undefined ? null : v) });
+    }
+    clearTimeout(flushT); flushT = setTimeout(flush, 200);
+  }
+  function call(a, body) {
+    return fetch(API + '?a=' + a, { method: body ? 'POST' : 'GET', credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json', 'X-BPC': '1' } : {}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+      .then(r => r.text().then(t => { let j; try { j = JSON.parse(t); } catch (e) { throw new Error('The server did not answer with data (HTTP ' + r.status + ').'); } if (!r.ok || j.ok === false) { const er = new Error(j.error || ('HTTP ' + r.status)); er.status = r.status; throw er; } return j; }));
+  }
+  function flush() {
+    if (busy) { clearTimeout(flushT); flushT = setTimeout(flush, 150); return; }
+    if (!ops.length) { pending.clear(); return; }
+    const send = ops; ops = []; busy = true;
+    call('sync', { ops: send }).then(r => { if (r.errors && r.errors.length) toast(r.errors[0].error); })
+      .catch(e => toast(e.status === 401 ? 'Your session ended. Sign in again.' : 'Could not save: ' + e.message))
+      .then(() => { busy = false; if (!ops.length) pending.clear(); pull(true); });
+  }
+  window.addEventListener('beforeunload', () => {
+    if (!ops.length || !navigator.sendBeacon) return;
+    /* sendBeacon cannot set our header, so finish with a keepalive fetch instead */
+    try { fetch(API + '?a=sync', { method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-BPC': '1' }, body: JSON.stringify({ ops }) }); ops = []; } catch (e) { /* ignore */ }
+  });
+
+  /* ---------- live mode: turning server state into the values pages read ---------- */
+  function derive(st) {
+    const V = {}; MEID = st.me ? st.me.id : null;
+    if (st.me) { const u = { id: 'me', name: st.me.name, email: st.me.email, disc: st.me.disc || 'crd', country: st.me.country || '', city: st.me.city || '', stage: st.me.stage || '', joined: st.me.joined, verified: !!st.me.verified, role: st.me.role, status: st.me.status }; V.user = u; V.account = u; }
+    Object.entries(st.kv || {}).forEach(([k, v]) => { if (!LOCAL.test(k)) V[k] = toMe(v); });
+    Object.entries(st.globals || {}).forEach(([k, v]) => { V[k] = toMe(v); });
+    const items = st.items || {};
+    Object.entries(LISTS).forEach(([k, kind]) => {
+      let l = (items[kind] || []).map(x => toMe(clean(Object.assign({}, x.d, { id: x.id }))));
+      if (k === 'applications') l = l.filter(x => x.by === 'me'); else if (k === 'ws:apps') l = l.filter(x => x.by !== 'me');
+      V[k] = l;
+    });
+    /* announcements from the admin portal reach every member as a notification */
+    if (st.me) {
+      const have = new Set(V.notes.map(n => n.id));
+      (V['admin:announcements'] || []).forEach(an => { const id = 'an-' + an.ts; if (an.ts > (st.me.joined || 0) && !have.has(id)) V.notes.push({ id, kind: 'account', text: 'Announcement: ' + an.text, href: safeUrl(an.href), ts: an.ts, read: false }); });
+      V.notes.sort((x, y) => (y.ts || 0) - (x.ts || 0));
+    }
+    Object.entries(MAPS).forEach(([k, kind]) => {
+      const m = {}, ids = mapIds[k] = {};
+      (items[kind] || []).forEach(x => { const d = clean(x.d); const mk = x.owner === MEID ? (d._k || x.id) : x.id; m[mk] = toMe(d); ids[mk] = x.id; });
+      V[k] = m;
+    });
+    const qOwner = {}; (items.questions || []).forEach(x => { qOwner[x.id] = x.owner; });
+    ['accepted', 'entries'].forEach(k => {
+      const m = Object.assign({}, V[k] || {}), skip = others[k] = new Set();
+      Object.entries((st.pub || {})[k] || {}).forEach(([uid, map]) => Object.entries(map || {}).forEach(([key, val]) => {
+        if (k === 'accepted') { if (qOwner[key] === uid && !(key in m)) { m[key] = val; skip.add(key); } }
+        else { const mk = uid + ':' + key; m[mk] = Object.assign({}, val, { ch: key, by: uid }); skip.add(mk); }
+      }));
+      V[k] = m;
+    });
+    const th = {};
+    (st.msgs || []).slice().reverse().forEach(m => {
+      const mine = m.sender === MEID, w = mine ? m.recip : m.sender, key = 'with:' + w;
+      (th[key] = th[key] || { with: w, msgs: [] }).msgs.push({ me: mine, body: m.body, ts: m.ts, sid: m.id });
+    });
+    V['my:threads'] = th;
+    return V;
+  }
+  function apply(st) {
+    if (st.pub) Object.keys(st.pub).forEach(k => { const o = st.pub[k]; Object.keys(o).forEach(u => { o[u] = clean(o[u], k === 'profile' || k === 'entries' ? null : k); }); });
+    if (st.members) st.members = st.members.map(m => clean(m));
+    const prevMe = MEID, prevS = S, V = derive(st); S = st;
+    const changed = [];
+    /* other members' activity has no key of its own: announce it under the key pages already listen to */
+    const J = v => JSON.stringify(v === undefined ? null : v);
+    const P = prevS || {};
+    Object.keys(Object.assign({}, (P.pub || {}), st.pub || {})).forEach(k => { if (J((P.pub || {})[k]) !== J((st.pub || {})[k])) changed.push(k); });
+    Object.keys(Object.assign({}, (P.agg || {}), st.agg || {})).forEach(k => { if (J((P.agg || {})[k]) !== J((st.agg || {})[k])) changed.push(k); });
+    if (J(P.members) !== J(st.members)) changed.push('profile', 'followPeople');
+    if (J(P.adm) !== J(st.adm)) changed.push('adm');
+    const keys = new Set(Array.from(M.keys()).concat(Object.keys(V)));
+    keys.forEach(k => {
+      if (pending.has(k)) return;
+      const nv = V[k] === undefined ? undefined : JSON.stringify(V[k]);
+      if (nv !== M.get(k)) { if (nv === undefined) M.delete(k); else M.set(k, nv); changed.push(k); }
+    });
+    peopleCache = null;
+    if (prevMe !== MEID && ready_) changed.push('user');
+    if (!ready_) return;
+    Array.from(new Set(changed)).forEach(fire);
+    if (changed.length) fire('live');
+  }
+  let pulling = null, lastRev = -1, again = false;
+  function pull(force) {
+    if (!LIVE) return Promise.resolve();
+    if (pulling) { if (force) again = true; return pulling; }
+    const go = () => call('state').then(st => { lastRev = st.rev; apply(st); });
+    pulling = (force ? go() : call('rev').then(r => (r.rev !== lastRev || (r.me || null) !== MEID) ? go() : null))
+      .catch(() => {}).then(() => { pulling = null; if (again) { again = false; return pull(true); } });
+    return pulling;
+  }
+  function start() {
+    const done = () => { if (ready_) return; ready_ = true; document.documentElement.classList.toggle('is-live', LIVE); readyQ.splice(0).forEach(fn => { try { fn(); } catch (e) { console.error(e); } }); };
+    if (location.protocol === 'file:' || !API) { done(); return; }
+    const t = setTimeout(done, 8000);
+    call('state').then(st => {
+      LIVE = true; lastRev = st.rev; apply(st); clearTimeout(t); done();
+      setInterval(() => { if (document.visibilityState === 'visible') pull(false); }, 4000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(false); });
+    }).catch(() => { clearTimeout(t); done(); });
+  }
+  /* what other members shared, and totals of their votes, ratings, downloads and views */
+  const pub = k => LIVE && S && S.pub && S.pub[k] ? S.pub[k] : {};
+  function agg(k, id) { const a = LIVE && S && S.agg && S.agg[k]; return a && a[id] != null ? a[id] : (k === 'downloads' || k === 'views' ? 0 : k === 'ratings' ? { sum: 0, n: 0 } : {}); }
+  function aggCount(k, id, val) { const a = agg(k, id); return Number(a[String(val)] || 0); }
+  /* real members who did something: joined a group, registered, follow someone */
+  function whoHas(k, id) { return Object.entries(pub(k)).filter(([, v]) => Array.isArray(v) ? v.includes(id) : v && typeof v === 'object' && v[id] != null && v[id] !== false).map(([u]) => u); }
+  const live = () => LIVE;
+  const serverState = () => S;
+  let peopleCache = null;
 
   /* ---------- helpers ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
@@ -47,7 +233,8 @@
   function icon(n, cls) { return '<svg class="ic ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
 
   /* ---------- examples switch ---------- */
-  const examples = () => get('examples', true);
+  /* each device can switch examples off; in live mode the default for everyone is set in the admin portal */
+  const examples = () => { const v = get('examples', null); return v === null ? (LIVE ? get('admin:examples', true) !== false : true) : v; };
 
   /* ---------- people ---------- */
   const DISC = Object.fromEntries(D.LIVE.disciplines.map(d => [d.id, d]));
@@ -59,14 +246,27 @@
     if (Array.isArray(p.swl) && p.swl.length) o.software = p.swl.map(x => x.n);
     return o;
   }
+  /* members of this site (live mode): everyone gets a byline; only public profiles appear in the directory */
+  function members() {
+    if (peopleCache) return peopleCache;
+    const prof = pub('profile'), port = pub('portfolio');
+    peopleCache = (S && S.members ? S.members : []).filter(m => !m.suspended).map(m => {
+      const p = prof[m.id];
+      const o = Object.assign({ id: m.id, name: m.name, city: m.city || '', country: m.country || '', disc: m.disc || 'crd', exp: 0, software: [], skills: [], bio: '', stage: m.stage || '' }, p || {}, { id: m.id, name: (p && p.name) || m.name, site: true, verified: m.verified, joined: m.joined, admin: m.role === 'admin' || m.role === 'moderator', isPublic: !!p, portfolioItems: port[m.id] || [] });
+      if (p && Array.isArray(p.swl) && p.swl.length) o.software = p.swl.map(x => x.n);
+      return o;
+    });
+    return peopleCache;
+  }
   function allPeople() {
-    const list = D.LIVE.publicProfiles.slice();
+    const list = members().filter(m => m.isPublic).concat(D.LIVE.publicProfiles);
     if (examples()) list.push.apply(list, D.people);
     return list;
   }
   function person(id) {
     if (id === 'me') return me() || { id: 'me', name: 'You', disc: 'crd' };
-    return D.LIVE.publicProfiles.concat(D.people).find(p => p.id === id) || { id, name: 'Member', disc: 'crd' };
+    if (id === 'deleted') return { id, name: 'Former member', disc: 'crd' };
+    return members().find(p => p.id === id) || D.LIVE.publicProfiles.concat(D.people).find(p => p.id === id) || { id, name: 'Member', disc: 'crd' };
   }
   function mono(p) {
     if (p.mono) return p.mono;
@@ -135,11 +335,31 @@
     d.showModal(); setTimeout(() => $('input', d).focus(), 30);
     return false;
   }
+  /* sign up, sign in, sign out: real accounts in live mode, this browser only as a design preview */
+  function signup(f) {
+    if (!LIVE) return Promise.resolve(createUser(f));
+    return call('register', { name: f.name, email: f.email, password: f.pw || f.password || '', disc: f.disc || 'crd', country: f.country || '', city: f.city || '', stage: f.stage || '' })
+      .then(() => pull(true)).then(() => { if (!get('profile', null)) set('profile', defaultProfile(user())); return user(); });
+  }
+  function signin(email, pw) {
+    if (!LIVE) {
+      const acc = get('account', null);
+      if (!acc || acc.email.toLowerCase() !== String(email).trim().toLowerCase()) return Promise.reject(new Error('No account with that email in this browser. Create one first.'));
+      set('user', acc); return Promise.resolve(acc);
+    }
+    return call('login', { email, password: pw }).then(() => pull(true)).then(() => user());
+  }
+  function signout() {
+    if (!LIVE) { localStorage.removeItem(PFX + 'user'); if (chan) chan.postMessage('user'); fire('user'); toast('Signed out. Your saved items stay in this browser.'); return; }
+    call('logout', {}).catch(() => {}).then(() => { if (chan) chan.postMessage('user'); location.href = 'index.html'; });
+  }
+  const defaultProfile = u => ({ name: u.name, disc: u.disc, country: u.country, city: u.city, stage: u.stage, public: false, slug: slug(u.name), privacy: { professional: true, software: true, knowledge: true, projects: true, skills: true, portfolio: true, career: false, community: true, contact: false, resume: false } });
+  const isAdmin = () => { const u = user(); return !!u && (!LIVE || u.role === 'admin' || u.role === 'moderator'); };
   function createUser(f) {
     const u = { id: 'me', name: f.name.trim(), email: f.email.trim(), disc: f.disc || 'crd', country: f.country || '', city: f.city || '', stage: f.stage || '', joined: now(), verified: false };
     set('user', u); set('account', u);
     /* private by default: contact details, resume and career preferences start hidden */
-    if (!get('profile', null)) set('profile', { name: u.name, disc: u.disc, country: u.country, city: u.city, stage: u.stage, public: false, slug: slug(u.name), privacy: { professional: true, software: true, knowledge: true, projects: true, skills: true, portfolio: true, career: false, community: true, contact: false, resume: false } });
+    if (!get('profile', null)) set('profile', defaultProfile(u));
     notify('account', 'Welcome. Check your inbox for a verification link. In this preview you can verify from Settings.', 'settings.html#account');
     return u;
   }
@@ -269,14 +489,14 @@
     const list_ = [
       ['profile', 'Profile builder', 'Profile at least 80% complete', completeness().pct >= 80],
       ['portfolio', 'On show', 'Published a portfolio item', get('portfolio', []).some(x => x.consent && x.vis === 'public')],
-      ['post', 'First post', 'Shared something in the feed', get('my:posts', []).length > 0],
-      ['ask', 'Curious', 'Asked a question', get('my:questions', []).length > 0],
-      ['answer', 'Helper', 'Answered a question', get('my:answers', []).length > 0],
+      ['post', 'First post', 'Shared something in the feed', get('my:posts', []).some(x => x.by === 'me')],
+      ['ask', 'Curious', 'Asked a question', get('my:questions', []).some(x => x.by === 'me')],
+      ['answer', 'Helper', 'Answered a question', get('my:answers', []).some(x => x.by === 'me')],
       ['groups', 'Connected', 'Joined three groups', get('groups', []).length >= 3],
       ['event', 'In the room', 'Attended an event', get('attended', []).length > 0],
       ['path', 'Finisher', 'Completed a course', pathsDone > 0],
       ['assess', 'Tested', 'Scored 70% or more in an assessment', passed],
-      ['challenge', 'Challenger', 'Entered a challenge', Object.keys(get('entries', {})).length > 0],
+      ['challenge', 'Challenger', 'Entered a challenge', Object.keys(get('entries', {})).some(k => k.indexOf(':') < 0)],
       ['tools', 'Tool user', 'Used five free tools', Object.keys(get('usage:tools', {})).length >= 5]
     ];
     return list_.map(([id, name, how, ok]) => ({ id, name, how, ok }));
@@ -309,9 +529,9 @@
       box.innerHTML = '<a class="icon-btn bell" href="notifications.html" aria-label="Notifications' + (n ? ', ' + n + ' unread' : '') + '">' + icon('bell') + (n ? '<span class="bell__n" aria-hidden="true">' + (n > 9 ? '9+' : n) + '</span>' : '') + '</a>' +
         '<details class="more user-menu"><summary aria-label="Your account">' + av(p, 'sm') + '</summary><div class="dropdown">' +
         '<a href="dashboard.html">Dashboard</a><a href="profile.html?id=me">Edit profile</a><a href="member.html?u=me">View public profile</a><a href="portfolio-builder.html">Portfolio</a><a href="my-jobs.html">Applications and saved jobs</a><a href="saved.html">Bookmarks</a><a href="messages.html">Messages</a><a href="settings.html">Settings and privacy</a><hr>' +
-        '<a href="workspace.html">Employer workspace</a><a href="admin.html">Admin portal</a><hr>' +
+        '<a href="workspace.html">Employer workspace</a>' + (isAdmin() ? '<a href="admin.html">Admin portal</a>' : '') + '<hr>' +
         '<button type="button" id="signout">Sign out</button></div></details>';
-      $('#signout').addEventListener('click', () => { localStorage.removeItem(PFX + 'user'); if (chan) chan.postMessage('user'); fire('user'); toast('Signed out. Your saved items stay in this browser.'); });
+      $('#signout').addEventListener('click', signout);
     }
     void unread;
   }
@@ -333,9 +553,11 @@
     const jf = $('#join-quick');
     if (jf) jf.addEventListener('submit', e => {
       e.preventDefault(); if (!validate(jf)) return;
-      createUser(Object.fromEntries(new FormData(jf)));
-      $('#join-dialog').close(); toast('Welcome. Your account is saved in this browser for the preview.');
-      if (pendingAfterJoin) { const f = pendingAfterJoin; pendingAfterJoin = null; f(); }
+      const btn = $('button[type=submit]', jf); btn.disabled = true;
+      signup(Object.fromEntries(new FormData(jf))).then(() => {
+        $('#join-dialog').close(); toast(LIVE ? 'Welcome to the community.' : 'Welcome. Your account is saved in this browser for the preview.');
+        if (pendingAfterJoin) { const f = pendingAfterJoin; pendingAfterJoin = null; f(); }
+      }).catch(er => { const st = $('#join-quick-status'); if (st) { st.textContent = er.message; st.className = 'status is-error'; } else toast(er.message); }).then(() => { btn.disabled = false; });
     });
   }
 
@@ -375,15 +597,17 @@
   /* ---------- boot ---------- */
   function boot() {
     document.documentElement.classList.add('js');
-    renderAccount(); renderPill(); initDialogs(); initSearch(); initReveal(); initLoader(); initLiveFeed(); initReport(); initTool(); initActivity();
+    initDialogs(); initSearch(); initLoader(); initLiveFeed(); initReport();
+    ready(() => { if (LIVE) $$('[data-live-text]').forEach(el => { el.textContent = el.dataset.liveText; }); renderAccount(); renderPill(); initReveal(); initTool(); initActivity(); });
     const mb = $('#menu-btn'), mn = $('#mnav');
     if (mb) mb.addEventListener('click', () => { const o = mn.hidden; mn.hidden = !o; mb.setAttribute('aria-expanded', String(o)); });
     const pill = $('#preview-pill button');
-    if (pill) pill.addEventListener('click', () => { set('examples', !examples()); toast(examples() ? 'Example content is back on.' : 'Examples hidden. You are seeing only live data and your own activity.'); });
+    if (pill) pill.addEventListener('click', () => { set('examples', !examples()); fire('examples'); toast(examples() ? 'Example content is back on.' : 'Examples hidden. You are seeing only live data and your own activity.'); });
     document.addEventListener('click', e => { $$('details.more[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
-    on(k => { if (k === 'user' || k === 'profile' || k === 'notes') renderAccount(); if (k === 'examples') renderPill(); });
+    on(k => { if (k === 'user' || k === 'profile' || k === 'notes') renderAccount(); if (k === 'examples' || k === 'admin:examples') renderPill(); });
   }
 
-  window.BPC = { allGroups, D, get, set, upd, on, $, $$, esc, uid, qs, now, MIN, DAY, tsOf, timeAgo, fmtDay, fmtTime, plural, icon, examples, user, me, person, allPeople, label, av, byline, exBadge, DISC, list, company, eventStart, ics, download, csv, toast, requireUser, createUser, validate, notes, notify, follows, toggleFollow, blocked, block, isSaved, toggleSave, report, REASONS, completeness, PROFILE_SECTIONS, achievements, slug, money, salaryText };
+  window.BPC = { safeUrl, ready, live, serverState, pub, agg, aggCount, whoHas, members, signup, signin, signout, isAdmin, call, pull, realId, allGroups, D, get, set, upd, on, $, $$, esc, uid, qs, now, MIN, DAY, tsOf, timeAgo, fmtDay, fmtTime, plural, icon, examples, user, me, person, allPeople, label, av, byline, exBadge, DISC, list, company, eventStart, ics, download, csv, toast, requireUser, createUser, validate, notes, notify, follows, toggleFollow, blocked, block, isSaved, toggleSave, report, REASONS, completeness, PROFILE_SECTIONS, achievements, slug, money, salaryText };
   boot();
+  start();
 })();

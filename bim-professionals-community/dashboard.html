@@ -104,8 +104,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -126,6 +128,7 @@
 <script src="assets/js/careers.js"></script>
 <script src="assets/js/learn.js"></script>
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D, C = B.careers, Lr = B.learn;
   const card = (title, body, link, id) => '<section class="card"' + (id ? ' id="' + id + '"' : '') + '><div class="row row--between"><h2 class="h-sm">' + title + '</h2>' + (link || '') + '</div>' + body + '</section>';
@@ -136,13 +139,13 @@
     if (!u) { B.$('#dhead').innerHTML = '<h1>Your dashboard</h1>'; B.$('#dv').innerHTML = '<div class="empty"><h2 class="h-sm">Join to get a dashboard</h2><p>Profile completeness, job matches, applications, learning, groups and events in one place.</p><a class="btn btn--sm" href="join.html">Join free</a></div>'; return; }
     const p = B.me(), comp = B.completeness();
     B.$('#dhead').innerHTML = '<div class="profile-head">' + B.av(p, 'lg') + '<div class="stack-sm"><h1 style="max-width:none">' + (B.qs('welcome') ? 'Welcome, ' : 'Hello, ') + B.esc((p.name || 'there').split(' ')[0]) + '</h1><p class="lead">What is new for you in the community.</p></div><div class="row"><a class="btn btn--quiet" href="member.html?u=me">View public profile</a><a class="btn btn--ghost btn--sm" href="settings.html">Settings</a></div></div>' +
-      (u.verified ? '' : '<p class="note" style="margin-top:var(--space-lg)">Your email is not verified yet. <a class="link" href="settings.html#account">Verify it</a> to secure your account.</p>');
+      (u.verified ? '' : (B.live() ? '<p class="note" style="margin-top:var(--space-lg)">Your account is waiting for an administrator to verify it. Everything works in the meantime; your profile shows as unverified.</p>' : '<p class="note" style="margin-top:var(--space-lg)">Your email is not verified yet. <a class="link" href="settings.html#account">Verify it</a> to secure your account.</p>'));
     const apps = B.get('applications', []), saved = B.get('savedJobs', []), groups = B.get('groups', []), reg = B.get('registered', []), alerts = B.get('alerts', []);
     const evs = B.list('events').filter(e => B.eventStart(e) > B.now()).sort((a, b) => B.eventStart(a) - B.eventStart(b));
     const myEvs = evs.filter(e => reg.includes(e.id)), sugEvs = evs.filter(e => !reg.includes(e.id) && groups.includes(e.group)).slice(0, 2);
     const jobs = C.jobs(), matchOn = B.get('privacy:matching', true) !== false;
     const best = matchOn ? jobs.map(j => ({ j, m: C.match(j) })).sort((a, b) => b.m.pct - a.m.pct).slice(0, 3) : [];
-    const myQ = B.get('my:questions', []), myP = B.get('my:posts', []);
+    const myQ = B.get('my:questions', []).filter(x => x.by === 'me'), myP = B.get('my:posts', []).filter(x => x.by === 'me');
     const replies = B.list('answers').filter(a => a.by !== 'me' && myQ.some(q => q.id === a.q)).length + B.list('comments').filter(c => c.by !== 'me' && myP.some(x => x.id === c.post)).length;
     const unread = B.notes().filter(n => !n.read).length;
     const ach = B.achievements(), got = ach.filter(a => a.ok);
@@ -168,6 +171,7 @@
   }
   render(); B.on(() => render());
 })();
+});
 </script>
 </body>
 </html>

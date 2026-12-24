@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Site map | BIM Professionals Community</title>
 <meta name="description" content="Every page of BIM Professionals Community, grouped by module, with the address it will have on the live site.">
-<link rel="canonical" href="https://bimprofessionals.community/sitemap/">
+<link rel="canonical" href="https://bimprofessionals.community/sitemap.html">
 <meta property="og:title" content="Site map | BIM Professionals Community">
 <meta property="og:description" content="Every page of BIM Professionals Community, grouped by module, with the address it will have on the live site.">
 <meta property="og:type" content="website">
@@ -113,8 +113,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -134,6 +136,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC;
   const SEO = { index: '/', jobs: '/bim-jobs/', 'resume-builder': '/bim-resume-builder/', 'cv-score': '/bim-resume-score/', 'portfolio-builder': '/bim-portfolio-builder/', 'interview-prep': '/bim-interview-questions/', 'tool-shortcuts': '/revit-shortcuts/', learning: '/bim-learning/', assessments: '/bim-assessments/', questions: '/bim-qa/', 'tool-bep': '/bim-execution-plan-template/', 'tool-coordination': '/bim-coordination-checklist/', professionals: '/bim-professionals/', groups: '/bim-community-groups/' };
@@ -159,6 +162,7 @@
   ];
   B.$('#sm').innerHTML = MODS.map(([m, pages]) => '<section class="card stack-sm"><h2 class="card__title">' + m + '</h2><ul class="stack-sm small">' + pages.map(([n, t, href]) => '<li><a class="link" href="' + (href || n + '.html') + '">' + B.esc(t) + '</a>' + (PRIV.includes(n) ? ' <span class="tag">Private</span>' : '') + '<br><span class="muted mono-sm">' + (SEO[n] || '/' + n + '/') + '</span></li>').join('') + '</ul></section>').join('');
 })();
+});
 </script>
 </body>
 </html>

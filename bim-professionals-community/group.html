@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Group | BIM Professionals Community</title>
 <meta name="description" content="A BIM Professionals Community group: posts, events, questions and members.">
-<link rel="canonical" href="https://bimprofessionals.community/group/">
+<link rel="canonical" href="https://bimprofessionals.community/group.html">
 <meta property="og:title" content="Group | BIM Professionals Community">
 <meta property="og:description" content="A BIM Professionals Community group: posts, events, questions and members.">
 <meta property="og:type" content="website">
@@ -124,8 +124,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -145,6 +147,7 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/social.js"></script>
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D, S = B.social, id = B.qs('id') || 'revit';
   const g = B.allGroups().find(x => x.id === id) || D.groups[0];
@@ -152,7 +155,7 @@
   document.title = g.name + ' | Groups | BIM Professionals Community';
   B.$('#g-kind').textContent = g.kind; B.$('#g-name').textContent = g.name; B.$('#g-desc').textContent = g.desc;
   B.$('#g-mono').textContent = g.name.split(/\s+/).filter(w => /^[A-Z0-9]/.test(w)).map(w => w[0]).join('').slice(0, 3) || g.name.slice(0, 2).toUpperCase();
-  const members = () => (B.examples() ? g.members : []).concat(B.get('groups', []).includes(g.id) ? ['me'] : []);
+  const members = () => Array.from(new Set((B.examples() ? g.members || [] : []).concat(B.whoHas('groups', g.id), B.get('groups', []).includes(g.id) ? ['me'] : []))).filter(x => x !== 'me' || B.get('groups', []).includes(g.id));
   function render() {
     const j = B.get('groups', []).includes(g.id);
     const b = B.$('#g-join'); b.textContent = j ? 'Leave group' : 'Join group'; b.className = 'btn' + (j ? ' btn--quiet' : '');
@@ -182,6 +185,7 @@
   render();
   B.on(k => { if (/groups|posts|comments|likes|reports|ui:open|examples|user|events/.test(k) && !(document.activeElement && document.activeElement.closest('#g-composer'))) render(); });
 })();
+});
 </script>
 </body>
 </html>

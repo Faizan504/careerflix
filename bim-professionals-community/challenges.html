@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIM challenges | BIM Professionals Community</title>
 <meta name="description" content="Recurring challenges to show your BIM skills. Enter, collect community votes, earn points and badges.">
-<link rel="canonical" href="https://bimprofessionals.community/challenges/">
+<link rel="canonical" href="https://bimprofessionals.community/challenges.html">
 <meta property="og:title" content="BIM challenges | BIM Professionals Community">
 <meta property="og:description" content="Recurring challenges to show your BIM skills. Enter, collect community votes, earn points and badges.">
 <meta property="og:type" content="website">
@@ -139,8 +139,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -160,14 +162,16 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D;
   let when = 'Active', tab = 'list';
   B.$('#ch-cat').innerHTML = '<option value="">All categories</option>' + D.LIVE.challengeCategories.map(c => '<option>' + c + '</option>').join('');
   const state = c => { const t = 0; return c.start > t ? 'Upcoming' : c.end <= t ? 'Past' : 'Active'; };
   const myEntry = c => B.get('entries', {})[c.id];
-  const entries = c => (c.entries || []).concat(myEntry(c) ? [myEntry(c)] : []);
-  const votes = (c, i) => { const e = entries(c)[i]; return (e.votes || 0) + (B.get('chvotes', {})[c.id] === i ? 1 : 0); };
+  /* entries from every member, oldest first, so a vote points at the same entry for everyone */
+  const entries = c => (c.entries || []).concat(Object.entries(B.get('entries', {})).filter(([k, v]) => v && (k === c.id || (k.indexOf(':') > 0 && v.ch === c.id))).map(([, v]) => v).sort((a, b) => (a.ts || 0) - (b.ts || 0)));
+  const votes = (c, i) => { const e = entries(c)[i]; return (Number(e.votes) || 0) + B.aggCount('chvotes', c.id, i) + (B.get('chvotes', {})[c.id] === i ? 1 : 0); };
   function render() {
     const all = B.list('challenges');
     const n = s => all.filter(c => state(c) === s).length;
@@ -212,6 +216,7 @@
   render(); B.on(k => { if (/entries|chvotes|chremind|examples|user/.test(k)) render(); });
   if (location.hash) setTimeout(() => { const t = B.$(location.hash); if (t) t.scrollIntoView({ block: 'start' }); }, 60);
 })();
+});
 </script>
 </body>
 </html>

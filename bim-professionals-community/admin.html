@@ -76,10 +76,10 @@
 <section class="page-head">
   <div class="container stack-sm">
     <h1>Admin portal</h1>
-    <p class="note">Preview of the admin and moderator role. On the live platform only staff with the admin or moderator role can open this page, and each action is limited by role. Here it works on the examples and on what you create in this browser, so you can try both sides.</p>
+    <p class="note" id="adm-note">Preview of the admin and moderator role. On the live platform only staff with the admin or moderator role can open this page, and each action is limited by role. Here it works on the examples and on what you create in this browser, so you can try both sides.</p>
   </div>
 </section>
-<section class="container layout page-end">
+<section class="container layout page-end" id="adm-body">
   <aside class="aside" aria-label="Admin sections"><div class="filter-list" id="anav"></div></aside>
   <div id="apanel" class="stack-lg"></div>
 </section>
@@ -112,8 +112,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -134,9 +136,18 @@
 <script src="assets/js/careers.js"></script>
 <script src="assets/js/learn.js"></script>
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D, C = B.careers, Lr = B.learn, esc = B.esc;
-  const SECTIONS = [['overview', 'Analytics'], ['members', 'Members'], ['moderation', 'Moderation queue'], ['qa', 'Q&A'], ['groups', 'Groups'], ['jobs', 'Jobs and employers'], ['learning', 'Learning'], ['assessments', 'Assessments'], ['tools', 'Tools'], ['notify', 'Announcements'], ['audit', 'Audit log'], ['privacy', 'Privacy requests']];
+  if (B.live() && !B.isAdmin()) { B.$('#adm-note').textContent = 'Only administrators and moderators can use this page.'; B.$('#adm-body').innerHTML = '<div class="empty" style="grid-column:1/-1"><h2 class="h-sm">Administrators only</h2><p>' + (B.user() ? 'Your account does not have administrator access.' : 'Sign in with an administrator account.') + '</p><a class="btn btn--sm" href="' + (B.user() ? 'dashboard.html' : 'join.html?next=admin.html#signin') + '">' + (B.user() ? 'Back to your dashboard' : 'Sign in') + '</a></div>'; return; }
+  if (B.live()) B.$('#adm-note').textContent = 'Signed in as ' + B.user().name + ' (' + B.user().role + '). Every action here changes the live site and is written to the audit log.';
+  /* in live mode the server notifies the member concerned; the preview notifies you, since you play both sides */
+  const tell = (...a) => { if (!B.live()) B.notify(...a); };
+  const ADM = () => (B.serverState() || {}).adm || { users: [], kv: {} };
+  const AK = k => (ADM().kv || {})[k] || {};
+  const sumAll = (k, f) => B.live() ? Object.values(AK(k)).reduce((s, v) => s + f(v || {}), 0) : f(B.get(k, {}) || {});
+  const realOnly = l => l.filter(x => !x.ex);
+  const SECTIONS = [['overview', 'Analytics'], ['members', 'Members'], ['moderation', 'Moderation queue'], ['qa', 'Q&A'], ['groups', 'Groups'], ['jobs', 'Jobs and employers'], ['learning', 'Learning'], ['assessments', 'Assessments'], ['tools', 'Tools'], ['notify', 'Announcements'], ['audit', 'Audit log'], ['privacy', 'Privacy requests'], ['inbox', 'Contact messages']];
   let sec = (location.hash || '#overview').slice(1);
   if (!SECTIONS.some(s => s[0] === sec)) sec = 'overview';
   const audit = (action, target) => B.upd('admin:audit', [], l => [{ ts: B.now(), action, target, by: B.user() ? B.user().name : 'Admin' }].concat(l).slice(0, 300));
@@ -149,18 +160,60 @@
     jobs: B.get('my:jobs', []).filter(j => j.status === 'Pending review').length + B.get('my:companies', []).filter(c => !c.verified).length,
     learning: B.get('my:resources', []).filter(r => r.status === 'Pending review').length + B.get('my:proposals', []).filter(p => p.status === 'Pending review').length + B.list('posts').filter(p => p.kind === 'Tutorial' && !p.approved && !p.rejected).length,
     assessments: Object.values(B.get('practical', {})).filter(p => p.status === 'Pending review').length,
-    privacy: B.get('privacyRequests', []).filter(r => r.status === 'Open').length
+    privacy: B.get('privacyRequests', []).filter(r => r.status === 'Open').length,
+    inbox: B.get('contacts', []).filter(r => r.status === 'Open').length
   });
-  const nav = () => { const c = counts(), map = { moderation: c.reports, groups: c.groups, jobs: c.jobs, learning: c.learning, assessments: c.assessments, privacy: c.privacy }; B.$('#anav').innerHTML = SECTIONS.map(([k, l]) => '<button type="button" data-s="' + k + '" aria-pressed="' + (k === sec) + '"><span>' + l + '</span><span class="count">' + (map[k] ? map[k] : '') + '</span></button>').join(''); };
+  const nav = () => { const c = counts(), map = { moderation: c.reports, groups: c.groups, jobs: c.jobs, learning: c.learning, assessments: c.assessments, privacy: c.privacy, inbox: c.inbox }; B.$('#anav').innerHTML = SECTIONS.map(([k, l]) => '<button type="button" data-s="' + k + '" aria-pressed="' + (k === sec) + '"><span>' + l + '</span><span class="count">' + (map[k] ? map[k] : '') + '</span></button>').join(''); };
 
+  function liveOverview(x) {
+    const users = ADM().users || [], now = B.now(), act = AK('activeDays');
+    const activeIn = (u, days) => (act[u.id] || []).some(d => now - new Date(d).getTime() < days * B.DAY) || (u.last && now - u.last < days * B.DAY);
+    const m30 = users.filter(u => activeIn(u, 30)), m7 = users.filter(u => activeIn(u, 7));
+    const profs = AK('profile'), comp = users.map(u => B.completeness(profs[u.id] || {}).pct), good = comp.filter(c => c >= 80).length;
+    const posts = realOnly(B.list('posts')), ans = realOnly(B.list('answers')), com = realOnly(B.list('comments'));
+    const doer = new Set(); posts.concat(ans, com).forEach(o => doer.add(B.realId(o.by)));
+    B.get('applications', []).concat(B.get('ws:apps', [])).forEach(a => doer.add(B.realId(a.by)));
+    ['attempts', 'progress'].forEach(k => Object.entries(AK(k)).forEach(([u, m]) => { if (m && Object.keys(m).length) doer.add(u); }));
+    const north = m30.filter(u => doer.has(u.id)).length;
+    const rep = reports(), removed = Object.keys(B.get('admin:removed', {})).length;
+    const pc = n => users.length ? Math.round(n / users.length * 100) + '%' : '0%';
+    const rows = [
+      ['Registered members', users.length + ' accounts, ' + users.filter(u => u.verified).length + ' verified, ' + users.filter(u => u.status !== 'Active').length + ' restricted or suspended', 'Total verified professional accounts'],
+      ['Monthly active members', m30.length + ' active in the last 30 days', 'Members performing meaningful actions'],
+      ['Profile completion', good + ' of ' + users.length + ' members at 80% or more (' + pc(good) + ')', 'Share of members with sufficiently completed profiles'],
+      ['Community engagement', posts.length + ' posts, ' + ans.length + ' answers, ' + com.length + ' comments, ' + x.solved + ' accepted solutions', 'Posts, answers, comments and accepted solutions'],
+      ['Learning engagement', x.lessons + ' lessons done, ' + x.at + ' assessment attempts', 'Lessons completed and assessments attempted'],
+      ['Tool usage', B.plural(x.tools, 'tool session'), 'Resume, portfolio and BIM tool sessions'],
+      ['Job engagement', x.saves + ' saved jobs, ' + B.plural(x.apps, 'application'), 'Relevant job views, saves and applications'],
+      ['Member retention', pc(m7.length) + ' active in 7 days, ' + pc(m30.length) + ' in 30 days', '7-day and 30-day returning-member rates'],
+      ['Content quality', rep.length + ' reports, ' + removed + ' items removed', 'Moderation rates and useful-answer feedback'],
+      ['Platform reliability', 'This page synced with the server just now. ' + (ADM().msgCount || 0) + ' messages stored.', 'Uptime, errors and background jobs']
+    ];
+    return '<h2 class="h-sm">Analytics</h2><p class="small muted">The ten success metrics from the scope, computed live from this site\'s database. Example content is not counted.</p>' +
+      '<div class="card card--tint"><p class="small"><b>North-star metric:</b> monthly active professionals who complete at least one meaningful career, learning or community action: <b>' + north + '</b> of ' + m30.length + ' active members.</p></div>' +
+      table(['KPI', 'Now', 'How it is measured'], rows.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td><td class="small muted">' + r[2] + '</td></tr>')) +
+      '<div class="card stack-sm" style="margin-top:var(--space-lg)"><h3 class="card__title">Example content</h3><label class="switchrow"><span>Show the marked example people, jobs, posts and events to visitors by default. Each visitor can still switch it with the pill at the bottom of the page.</span><span class="switch"><input type="checkbox" id="ex-all"' + (B.get('admin:examples', true) !== false ? ' checked' : '') + '><span class="switch__track" aria-hidden="true"></span><span class="visually-hidden">Show examples</span></span></label></div>';
+  }
+  function liveMembers() {
+    const q = (P.mq || '').toLowerCase(), meU = B.user();
+    const us = (ADM().users || []).filter(u => !q || (u.name + ' ' + u.email + ' ' + (u.city || '') + ' ' + (u.country || '')).toLowerCase().includes(q)).sort((a, b) => b.joined - a.joined);
+    return '<h2 class="h-sm">Members</h2><div class="toolbar"><label class="visually-hidden" for="mq">Search members</label><input class="input input--sm" id="mq" type="search" placeholder="Search by name, email, city or country" value="' + esc(P.mq || '') + '"></div>' +
+      table(['Member', 'Joined and last seen', 'Role', 'Status', 'Actions'], us.map(u => { const self = u.email === meU.email; return '<tr><td style="max-width:18rem;overflow-wrap:anywhere"><a class="row" style="text-decoration:none" href="member.html?u=' + esc(self ? 'me' : u.id) + '">' + B.av(u, 'sm') + esc(u.name) + '</a> ' + (u.verified ? '<span class="badge badge--ok">Verified</span>' : '') + '<br><span class="small muted">' + esc(u.email) + '</span></td>' +
+        '<td class="small">' + new Date(u.joined).toLocaleDateString() + '<br><span class="muted">' + (u.last ? B.timeAgo(u.last) : 'never') + '</span></td>' +
+        '<td style="min-width:9rem">' + (self || meU.role !== 'admin' ? esc(u.role) : '<label class="visually-hidden" for="ro-' + esc(u.id) + '">Role</label><select class="input input--sm" id="ro-' + esc(u.id) + '" data-role="' + esc(u.id) + '">' + ['member', 'moderator', 'admin'].map(r => '<option' + (r === u.role ? ' selected' : '') + '>' + r + '</option>').join('') + '</select>') + '</td>' +
+        '<td><span class="badge ' + (u.status === 'Active' ? 'badge--plain' : 'badge--warn') + '">' + esc(u.status) + '</span></td>' +
+        '<td><div style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2xs)">' + (u.verified ? btn('u-unverify', u.id, 'Unverify', 1) : btn('u-verify', u.id, 'Verify')) + (self ? '' : (u.status === 'Active' ? btn('u-restrict', u.id, 'Restrict', 1) + btn('u-suspend', u.id, 'Suspend', 1) : btn('u-reinstate', u.id, 'Reinstate')) + btn('u-pass', u.id, 'Set password', 1)) + '</div></td></tr>'; })) +
+      '<p class="small muted">Restricted members can read but not post. Suspended members are signed out and cannot sign in. Set password gives a member a temporary password when they are locked out; tell them in person or by phone. Every change is written to the audit log.</p>';
+  }
   const P = {
     overview() {
       const people = B.allPeople(), comp = B.completeness().pct;
       const posts = B.list('posts'), qs = B.list('questions'), ans = B.list('answers'), com = B.list('comments');
       const solved = qs.filter(q => ans.some(a => a.q === q.id && (a.accepted || B.get('accepted', {})[q.id] === a.id))).length;
-      const prg = B.get('progress', {}), lessons = Object.values(prg).reduce((s, l) => s + l.length, 0), at = Object.values(B.get('attempts', {})).reduce((s, l) => s + l.length, 0);
-      const tools = Object.values(B.get('usage:tools', {})).reduce((a, b) => a + b, 0);
-      const apps = B.get('applications', []).length, saves = B.get('savedJobs', []).length;
+      const lessons = sumAll('progress', m => Object.values(m).reduce((s, l) => s + (Array.isArray(l) ? l.length : 0), 0)), at = sumAll('attempts', m => Object.values(m).reduce((s, l) => s + (Array.isArray(l) ? l.length : 0), 0));
+      const tools = sumAll('usage:tools', m => Object.values(m).reduce((a, b) => a + (Number(b) || 0), 0));
+      const apps = B.get('applications', []).length + (B.live() ? B.get('ws:apps', []).length : 0), saves = B.live() ? Object.values(AK('savedJobs')).reduce((s, l) => s + (Array.isArray(l) ? l.length : 0), 0) : B.get('savedJobs', []).length;
+      if (B.live()) return liveOverview({ lessons, at, tools, apps, saves, solved });
       const days = B.get('activeDays', []), now = B.now();
       const d7 = days.filter(d => now - new Date(d).getTime() < 7 * B.DAY).length, d30 = days.filter(d => now - new Date(d).getTime() < 30 * B.DAY).length;
       const rep = reports(), removed = Object.keys(B.get('admin:removed', {})).length;
@@ -182,6 +235,7 @@
         table(['KPI', 'In this preview', 'How it is measured'], rows.map(r => '<tr><th scope="row">' + r[0] + '</th><td>' + esc(r[1]) + '</td><td class="small muted">' + r[2] + '</td></tr>'));
     },
     members() {
+      if (B.live()) return liveMembers();
       const st = B.get('admin:members', {}), q = (P.mq || '').toLowerCase();
       const ppl = B.allPeople().filter(p => !q || (B.label(p) + ' ' + (p.city || '') + ' ' + (p.country || '')).toLowerCase().includes(q));
       return '<h2 class="h-sm">Members</h2><div class="toolbar"><label class="visually-hidden" for="mq">Search members</label><input class="input input--sm" id="mq" type="search" placeholder="Search by name, city or country" value="' + esc(P.mq || '') + '"></div>' +
@@ -221,32 +275,40 @@
       return '<h2 class="h-sm">Learning</h2><h3 class="card__title">Resource uploads</h3>' +
         table(['Resource', 'Type', 'Status', 'Actions'], rs.map(r => '<tr><td><b>' + esc(r.title) + '</b><br><span class="small muted">' + esc(r.desc || '') + '</span></td><td class="small">' + esc(r.cat) + ', ' + esc(r.ftype) + '</td><td><span class="badge badge--plain">' + esc(r.status) + '</span></td><td><div class="row">' + (r.status === 'Pending review' ? btn('res-approve', r.id, 'Publish') + btn('res-reject', r.id, 'Reject', 1) : '') + '</div></td></tr>')) +
         '<h3 class="card__title" style="margin-top:var(--space-xl)">Community tutorials</h3>' +
-        table(['Tutorial', 'Author', 'Status', 'Actions'], tut.map(p => '<tr><td class="small">' + esc(p.body.slice(0, 120)) + '...</td><td class="small">' + esc(B.label(B.person(p.by))) + '</td><td><span class="badge ' + (p.approved ? 'badge--ok' : 'badge--plain') + '">' + (p.approved ? 'Approved' : p.rejected ? 'Not approved' : 'Pending review') + '</span></td><td>' + (!p.approved && p.by === 'me' && !p.rejected ? '<div class="row">' + btn('t-approve', p.id, 'Approve') + btn('t-reject', p.id, 'Decline', 1) + '</div>' : '') + '</td></tr>')) +
+        table(['Tutorial', 'Author', 'Status', 'Actions'], tut.map(p => '<tr><td class="small">' + esc(p.body.slice(0, 120)) + '...</td><td class="small">' + esc(B.label(B.person(p.by))) + '</td><td><span class="badge ' + (p.approved ? 'badge--ok' : 'badge--plain') + '">' + (p.approved ? 'Approved' : p.rejected ? 'Not approved' : 'Pending review') + '</span></td><td>' + (!p.approved && !p.rejected && (B.live() ? !p.ex : p.by === 'me') ? '<div class="row">' + btn('t-approve', p.id, 'Approve') + btn('t-reject', p.id, 'Decline', 1) + '</div>' : '') + '</td></tr>')) +
         '<h3 class="card__title" style="margin-top:var(--space-xl)">Event proposals</h3>' +
         table(['Session', 'Type and date', 'Status', 'Actions'], pr.map(p => '<tr><td><b>' + esc(p.title) + '</b><br><span class="small muted">' + esc(p.about) + '</span></td><td class="small">' + esc(p.kind) + ', ' + esc(p.date) + '</td><td><span class="badge badge--plain">' + esc(p.status) + '</span></td><td><div class="row">' + (p.status === 'Pending review' ? btn('e-approve', p.id, 'Approve') + btn('e-reject', p.id, 'Decline', 1) : '') + '</div></td></tr>')) +
         '<p class="small muted">Courses and the official tutorials are published by the community team from the content system on the live platform.</p>';
     },
     assessments() {
-      const as = D.assessments, at = B.get('attempts', {}), pr = B.get('practical', {});
-      return '<h2 class="h-sm">Assessments</h2><div class="card card--tint"><p class="small"><b>Result policy:</b> pass mark ' + B.get('admin:passMark', 70) + '%. Members can retake as often as they like; their best score shows on their profile only if they choose. <label for="pm">Pass mark</label> <input class="input input--sm" id="pm" type="number" min="50" max="100" value="' + B.get('admin:passMark', 70) + '" style="width:5rem"> <span class="muted">Stored for the live platform; this preview marks at 70%.</span></p></div>' +
+      const as = D.assessments, pr = B.get('practical', {});
+      const at = {}; (B.live() ? Object.values(AK('attempts')) : [B.get('attempts', {})]).forEach(m => Object.entries(m || {}).forEach(([k, l]) => { at[k] = (at[k] || []).concat(Array.isArray(l) ? l : []); }));
+      return '<h2 class="h-sm">Assessments</h2><div class="card card--tint"><p class="small"><b>Result policy:</b> pass mark ' + B.get('admin:passMark', 70) + '%. Members can retake as often as they like; their best score shows on their profile only if they choose. <label for="pm">Pass mark</label> <input class="input input--sm" id="pm" type="number" min="50" max="100" value="' + B.get('admin:passMark', 70) + '" style="width:5rem"> <span class="muted">' + (B.live() ? 'Saved for the site. Assessments currently mark at 70%.' : 'Stored for the live platform; this preview marks at 70%.') + '</span></p></div>' +
         table(['Assessment', 'Type', 'Questions', 'Attempts'], as.map(a => '<tr><td><a class="link" href="assessment.html?id=' + a.id + '">' + esc(a.title) + '</a></td><td class="small">' + esc(a.type) + '</td><td class="num">' + (a.qs ? a.qs.length : a.rubric.length + ' rubric points') + '</td><td class="num">' + (at[a.id] || []).length + '</td></tr>')) +
         '<h3 class="card__title" style="margin-top:var(--space-xl)">Practical submissions</h3>' +
-        table(['Assessment', 'File', 'Self-check', 'Status', 'Actions'], Object.entries(pr).map(([id, p]) => { const a = as.find(x => x.id === id) || {}; return '<tr><td>' + esc(a.title || id) + '</td><td class="small">' + esc(p.file) + '</td><td class="num">' + p.ticks.length + '/' + (a.rubric || []).length + '</td><td><span class="badge badge--plain">' + esc(p.status) + '</span></td><td><div class="row">' + (p.status === 'Pending review' ? btn('p-pass', id, 'Passed') + btn('p-redo', id, 'Needs work', 1) : '') + '</div></td></tr>'; }));
+        table(['Assessment', 'File', 'Self-check', 'Status', 'Actions'], Object.entries(pr).map(([id, p]) => { const a = as.find(x => x.id === (p._k || id)) || {}; return '<tr><td>' + esc(a.title || id) + (B.live() ? '<br><span class="small muted">' + esc(B.label(B.person(p.by))) + '</span>' : '') + '</td><td class="small">' + esc(p.file) + '</td><td class="num">' + (p.ticks || []).length + '/' + (a.rubric || []).length + '</td><td><span class="badge badge--plain">' + esc(p.status) + '</span></td><td><div class="row">' + (p.status === 'Pending review' ? btn('p-pass', id, 'Passed') + btn('p-redo', id, 'Needs work', 1) : '') + '</div></td></tr>'; }));
     },
     tools() {
-      const off = B.get('admin:toolsOff', []), use = B.get('usage:tools', {}), lim = B.get('admin:toolLimits', {});
-      return '<h2 class="h-sm">Tools</h2><p class="small muted">Switch a tool off for maintenance (members see a notice on it) and set daily limits for heavy tools. Limits are stored for the live platform; this preview does not enforce them.</p>' +
+      const off = B.get('admin:toolsOff', []), lim = B.get('admin:toolLimits', {});
+      const use = {}; (B.live() ? Object.values(AK('usage:tools')) : [B.get('usage:tools', {})]).forEach(m => Object.entries(m || {}).forEach(([k, n]) => { use[k] = (use[k] || 0) + (Number(n) || 0); }));
+      return '<h2 class="h-sm">Tools</h2><p class="small muted">Switch a tool off for maintenance (members see a notice on it) and set daily limits for heavy tools. ' + (B.live() ? 'Limits are saved now and enforced with the full platform.' : 'Limits are stored for the live platform; this preview does not enforce them.') + '</p>' +
         table(['Tool', 'Sessions here', 'Daily limit per member', 'Enabled'], Object.entries(Lr.TOOL_NAMES).map(([k, n]) => '<tr><td><a class="link" href="' + k + '.html">' + esc(n) + '</a></td><td class="num">' + (use[k] || 0) + '</td><td><label class="visually-hidden" for="tl-' + k + '">Daily limit for ' + esc(n) + '</label><input class="input input--sm" id="tl-' + k + '" type="number" min="0" placeholder="No limit" data-limit="' + k + '" value="' + (lim[k] || '') + '" style="width:7rem"></td><td><label class="switch"><input type="checkbox" data-tool="' + k + '"' + (off.includes(k) ? '' : ' checked') + '><span class="switch__track" aria-hidden="true"></span><span class="visually-hidden">' + esc(n) + ' enabled</span></label></td></tr>'));
     },
     notify() {
       const an = B.get('admin:announcements', []);
       return '<h2 class="h-sm">Announcements</h2><form id="an" class="card stack-md" novalidate><div class="field"><label for="an-t">Message to all members</label><textarea class="input" id="an-t" name="text" minlength="10" maxlength="400" required></textarea></div><div class="field" style="max-width:20rem"><label for="an-l">Link (optional)</label><input class="input" id="an-l" name="href" placeholder="events.html"></div><label class="check"><input type="checkbox" name="email"> Also email members who chose email for account notices</label><div class="row"><button class="btn btn--sm" type="submit">Send announcement</button><span class="status" role="status"></span></div></form>' +
         '<h3 class="card__title">Sent</h3>' + table(['Message', 'When'], an.map(a => '<tr><td>' + esc(a.text) + '</td><td class="small muted">' + B.timeAgo(a.ts) + '</td></tr>')) +
-        '<p class="small muted">Members control what reaches them in their notification settings. In this preview the announcement arrives in your own notifications.</p>';
+        '<p class="small muted">Members control what reaches them in their notification settings. ' + (B.live() ? 'Announcements reach every member in their notifications within a few seconds. Email delivery comes with the full platform.' : 'In this preview the announcement arrives in your own notifications.') + '</p>';
     },
     audit() {
       const l = B.get('admin:audit', []);
       return '<h2 class="h-sm">Audit log</h2><p class="small muted">Every sensitive admin action: verifications, suspensions, removals, approvals and privacy requests. Entries cannot be edited.</p>' + table(['When', 'Action', 'Target', 'By'], l.map(a => '<tr><td class="small muted">' + B.timeAgo(a.ts) + '</td><td>' + esc(a.action) + '</td><td class="small">' + esc(a.target) + '</td><td class="small">' + esc(a.by) + '</td></tr>')) + (l.length ? '<button class="btn btn--quiet btn--sm" type="button" id="audit-csv">' + B.icon('download') + 'Export CSV</button>' : '');
+    },
+    inbox() {
+      const l = B.get('contacts', []);
+      if (!B.live()) return '<h2 class="h-sm">Contact messages</h2><p class="small muted">Messages from the contact form arrive here once the site runs on its server.</p>';
+      return '<h2 class="h-sm">Contact messages</h2><p class="small muted">From the contact form. Reply by email, then mark the message handled.</p>' +
+        table(['From', 'Topic and message', 'Received', 'Status', 'Actions'], l.map(r => '<tr><td>' + esc(r.name) + '<br><a class="link small" href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></td><td><span class="tag">' + esc(r.topic) + '</span>' + (r.extra ? ' <span class="small muted">' + esc(r.extra) + '</span>' : '') + '<p class="small" style="white-space:pre-wrap">' + esc(r.msg) + '</p></td><td class="small muted">' + B.timeAgo(r.ts) + '</td><td><span class="badge ' + (r.status === 'Open' ? 'badge--warn' : 'badge--ok') + '">' + esc(r.status) + '</span></td><td>' + (r.status === 'Open' ? btn('ct-done', r.id, 'Mark handled') : '') + '</td></tr>'));
     },
     privacy() {
       const l = B.get('privacyRequests', []);
@@ -262,6 +324,16 @@
     if (e.target.closest('#audit-csv')) { B.download('audit-log.csv', B.csv([['When', 'Action', 'Target', 'By']].concat(B.get('admin:audit', []).map(a => [new Date(a.ts).toISOString(), a.action, a.target, a.by]))), 'text/csv'); return; }
     const b = e.target.closest('[data-act]'); if (!b) return;
     const id = b.dataset.id, act = b.dataset.act, nm = id2 => B.label(B.person(id2));
+    if (/^u-/.test(act)) {
+      const u = (ADM().users || []).find(x => x.id === id) || { name: id };
+      const run = (op, value, label) => B.call('admin-user', { id, op, value }).then(() => { audit(label, u.name); B.toast('Done.'); return B.pull(true); }).catch(er => B.toast(er.message));
+      if (act === 'u-verify' || act === 'u-unverify') run('verify', act === 'u-verify', act === 'u-verify' ? 'Verified member' : 'Removed verification');
+      if (act === 'u-restrict') run('status', 'Restricted', 'Restricted member');
+      if (act === 'u-suspend') { if (!confirm('Suspend ' + u.name + '? They are signed out at once.')) return; run('status', 'Suspended', 'Suspended member'); }
+      if (act === 'u-reinstate') run('status', 'Active', 'Reinstated member');
+      if (act === 'u-pass') { const p = prompt('Temporary password for ' + u.name + ' (at least 8 characters). They should change it in Settings.'); if (p) run('password', p, 'Set a temporary password'); }
+      return;
+    }
     const mem = (fn, label) => { B.upd('admin:members', {}, m => { m[id] = fn(Object.assign({}, m[id])); return m; }); audit(label, nm(id)); };
     if (act === 'm-verify') mem(s => Object.assign(s, { verified: true }), 'Verified member');
     if (act === 'm-restrict') mem(s => Object.assign(s, { status: 'Restricted' }), 'Restricted member');
@@ -270,30 +342,32 @@
     if (act === 'r-remove' || act === 'r-dismiss') {
       const r = B.get('reports', {})[id];
       B.upd('reports', {}, m => { m[id] = Object.assign({}, m[id], { status: act === 'r-remove' ? (r.kind === 'Message' ? 'Member warned' : 'Removed') : 'Dismissed' }); return m; });
-      if (act === 'r-remove' && r.kind !== 'Message') B.upd('admin:removed', {}, m => { m[id.replace(/^job-/, '')] = true; return m; });
+      if (act === 'r-remove' && r.kind !== 'Message') B.upd('admin:removed', {}, m => { m[String(r.id || id).replace(/^job-/, '')] = true; return m; });
       audit(act === 'r-remove' ? 'Upheld report: ' + r.reason : 'Dismissed report', (r.kind || '') + ': ' + (r.title || id));
     }
     if (act === 'qa-remove') { if (!confirm('Remove this question?')) return; B.upd('admin:removed', {}, m => { m[id] = true; return m; }); audit('Removed question', id); }
     if (act === 'qa-dispute') { B.upd('admin:disputed', [], l => l.concat(id)); audit('Flagged technical claim', 'Answer ' + id); }
     if (act === 'qa-undispute') { B.upd('admin:disputed', [], l => l.filter(x => x !== id)); audit('Cleared technical claim flag', 'Answer ' + id); }
-    if (act === 'g-approve' || act === 'g-reject') { setStatus('my:groups', id, g => Object.assign(g, { status: act === 'g-approve' ? 'Approved' : 'Not approved' })); B.notify('community', 'Your group proposal was ' + (act === 'g-approve' ? 'approved. It is now listed.' : 'not approved.'), 'groups.html'); audit(act === 'g-approve' ? 'Approved group' : 'Rejected group', id); }
-    if (act === 'c-verify' || act === 'c-unverify') { const v = act === 'c-verify'; B.upd('my:companies', [], l => l.map(c => c.id === id ? Object.assign({}, c, { verified: v, status: v ? 'Verified' : 'Pending verification' }) : c)); if (v) B.notify('jobs', 'Your company is verified. Its roles now show the verified badge.', 'workspace.html#company'); audit(v ? 'Verified employer' : 'Removed employer verification', id); }
+    if (act === 'g-approve' || act === 'g-reject') { setStatus('my:groups', id, g => Object.assign(g, { status: act === 'g-approve' ? 'Approved' : 'Not approved' })); tell('community', 'Your group proposal was ' + (act === 'g-approve' ? 'approved. It is now listed.' : 'not approved.'), 'groups.html'); audit(act === 'g-approve' ? 'Approved group' : 'Rejected group', id); }
+    if (act === 'c-verify' || act === 'c-unverify') { const v = act === 'c-verify'; B.upd('my:companies', [], l => l.map(c => c.id === id ? Object.assign({}, c, { verified: v, status: v ? 'Verified' : 'Pending verification' }) : c)); if (v) tell('jobs', 'Your company is verified. Its roles now show the verified badge.', 'workspace.html#company'); audit(v ? 'Verified employer' : 'Removed employer verification', id); }
     if (act === 'j-approve') {
       const j = B.get('my:jobs', []).find(x => x.id === id);
       if (!B.company(j.co).verified) { B.toast('Verify the company first. Roles from unverified employers cannot go live.'); return; }
-      setStatus('my:jobs', id, x => Object.assign(x, { status: 'Live', pending: false, ts: B.now(), days: 0 })); B.notify('jobs', 'Your role "' + j.title + '" is live on the job board.', 'job.html?id=' + id); audit('Approved job', j.title);
+      setStatus('my:jobs', id, x => Object.assign(x, { status: 'Live', pending: false, ts: B.now(), days: 0 })); tell('jobs', 'Your role "' + j.title + '" is live on the job board.', 'job.html?id=' + id); audit('Approved job', j.title);
     }
     if (act === 'j-reject' || act === 'j-close') { setStatus('my:jobs', id, x => Object.assign(x, { status: act === 'j-reject' ? 'Not approved' : 'Taken down', pending: act === 'j-reject', closed: act === 'j-close' })); audit(act === 'j-reject' ? 'Rejected job' : 'Took down job', id); }
-    if (act === 'res-approve' || act === 'res-reject') { setStatus('my:resources', id, r => Object.assign(r, { status: act === 'res-approve' ? 'Published' : 'Not approved' })); B.notify('learning', 'Your resource was ' + (act === 'res-approve' ? 'published in the library.' : 'not approved.'), 'resources.html'); audit(act === 'res-approve' ? 'Published resource' : 'Rejected resource', id); }
-    if (act === 't-approve' || act === 't-reject') { setStatus('my:posts', id, p => Object.assign(p, act === 't-approve' ? { approved: true } : { rejected: true })); B.notify('community', act === 't-approve' ? 'Your tutorial was approved and now has the approved badge.' : 'Your tutorial was not approved. It stays in the feed as a regular post.', 'feed.html#post-' + id); audit(act === 't-approve' ? 'Approved tutorial' : 'Declined tutorial', id); }
-    if (act === 'e-approve' || act === 'e-reject') { setStatus('my:proposals', id, p => Object.assign(p, { status: act === 'e-approve' ? 'Approved' : 'Not approved' })); B.notify('events', 'Your session proposal was ' + (act === 'e-approve' ? 'approved. The events team will schedule it with you.' : 'not approved this time.'), 'events.html'); audit(act === 'e-approve' ? 'Approved event proposal' : 'Declined event proposal', id); }
+    if (act === 'res-approve' || act === 'res-reject') { setStatus('my:resources', id, r => Object.assign(r, { status: act === 'res-approve' ? 'Published' : 'Not approved' })); tell('learning', 'Your resource was ' + (act === 'res-approve' ? 'published in the library.' : 'not approved.'), 'resources.html'); audit(act === 'res-approve' ? 'Published resource' : 'Rejected resource', id); }
+    if (act === 't-approve' || act === 't-reject') { setStatus('my:posts', id, p => Object.assign(p, act === 't-approve' ? { approved: true } : { rejected: true })); tell('community', act === 't-approve' ? 'Your tutorial was approved and now has the approved badge.' : 'Your tutorial was not approved. It stays in the feed as a regular post.', 'feed.html#post-' + id); audit(act === 't-approve' ? 'Approved tutorial' : 'Declined tutorial', id); }
+    if (act === 'e-approve' || act === 'e-reject') { setStatus('my:proposals', id, p => Object.assign(p, { status: act === 'e-approve' ? 'Approved' : 'Not approved' })); tell('events', 'Your session proposal was ' + (act === 'e-approve' ? 'approved. The events team will schedule it with you.' : 'not approved this time.'), 'events.html'); audit(act === 'e-approve' ? 'Approved event proposal' : 'Declined event proposal', id); }
     if (act === 'p-pass' || act === 'p-redo') {
       const s = act === 'p-pass' ? 'Passed' : 'Needs work';
       B.upd('practical', {}, m => { m[id] = Object.assign({}, m[id], { status: s }); return m; });
-      B.upd('attempts', {}, m => { m[id] = (m[id] || []).map((a, i, l) => i === l.length - 1 ? Object.assign({}, a, { status: s }) : a); return m; });
-      B.notify('learning', 'Your practical "' + ((D.assessments.find(a => a.id === id) || {}).title || id) + '" was reviewed: ' + s + '.', 'assessment.html?id=' + id); audit('Reviewed practical: ' + s, id);
+      if (!B.live()) B.upd('attempts', {}, m => { m[id] = (m[id] || []).map((a, i, l) => i === l.length - 1 ? Object.assign({}, a, { status: s }) : a); return m; });
+      const pk = (B.get('practical', {})[id] || {})._k || id;
+      tell('learning', 'Your practical "' + ((D.assessments.find(a => a.id === pk) || {}).title || pk) + '" was reviewed: ' + s + '.', 'assessment.html?id=' + pk); audit('Reviewed practical: ' + s, ((D.assessments.find(a => a.id === pk) || {}).title || pk));
     }
-    if (act === 'pq-done') { setStatus('privacyRequests', id, r => Object.assign(r, { status: 'Completed' })); B.notify('account', 'Your privacy request was completed.', 'settings.html#data'); audit('Completed privacy request', id); }
+    if (act === 'ct-done') { setStatus('contacts', id, r => Object.assign(r, { status: 'Handled' })); audit('Handled contact message', id); }
+    if (act === 'pq-done') { setStatus('privacyRequests', id, r => Object.assign(r, { status: 'Completed' })); tell('account', 'Your privacy request was completed.', 'settings.html#data'); audit('Completed privacy request', id); }
     render();
   });
   B.$('#apanel').addEventListener('change', e => {
@@ -303,14 +377,17 @@
     if (t.dataset.gmod) { B.upd('admin:groupMods', {}, m => { m[t.dataset.gmod] = t.value; return m; }); audit('Assigned group moderator', t.dataset.gmod + ': ' + (t.value ? B.label(B.person(t.value)) : 'none')); B.toast('Saved.'); }
     if (t.dataset.gkind) { B.upd('admin:groupKinds', {}, m => { m[t.dataset.gkind] = t.value; return m; }); audit('Changed group category', t.dataset.gkind + ': ' + t.value); B.toast('Saved.'); }
     if (t.id === 'pm') { B.set('admin:passMark', Number(t.value)); audit('Changed pass mark', t.value + '%'); }
+    if (t.id === 'ex-all') { B.set('admin:examples', t.checked); audit(t.checked ? 'Showed example content to everyone' : 'Hid example content for everyone', 'Site setting'); B.toast('Saved. Visitors see the change within a few seconds.'); }
+    if (t.dataset.role) { const id = t.dataset.role, v = t.value; B.call('admin-user', { id, op: 'role', value: v }).then(() => { audit('Changed role to ' + v, B.label(B.person(id))); B.toast('Role changed.'); return B.pull(true); }).catch(er => { B.toast(er.message); render(); }); }
   });
   B.$('#apanel').addEventListener('input', e => { if (e.target.id === 'mq') { P.mq = e.target.value; const pos = e.target.selectionStart; render(); const n = B.$('#mq'); n.focus(); n.setSelectionRange(pos, pos); } });
   B.$('#apanel').addEventListener('submit', e => {
     e.preventDefault(); const f = e.target, st = B.$('.status', f);
-    if (f.id === 'an') { if (!B.validate(f)) { st.textContent = 'Write at least 10 characters.'; st.className = 'status is-error'; return; } const a = { text: f.text.value.trim(), href: f.href.value.trim(), ts: B.now(), email: f.email.checked }; B.upd('admin:announcements', [], l => [a].concat(l)); B.notify('account', 'Announcement: ' + a.text, a.href); audit('Sent announcement', a.text.slice(0, 60)); f.reset(); render(); }
+    if (f.id === 'an') { if (!B.validate(f)) { st.textContent = 'Write at least 10 characters.'; st.className = 'status is-error'; return; } const a = { text: f.text.value.trim(), href: f.href.value.trim(), ts: B.now(), email: f.email.checked }; B.upd('admin:announcements', [], l => [a].concat(l)); tell('account', 'Announcement: ' + a.text, a.href); audit('Sent announcement', a.text.slice(0, 60)); f.reset(); render(); }
   });
   render(); B.on(k => { if (!(document.activeElement && /^(mq|an-|tl-|pm)/.test(document.activeElement.id))) render(); });
 })();
+});
 </script>
 </body>
 </html>

@@ -22,7 +22,7 @@
   }
   function pollHTML(p) {
     const mine = B.get('pollVotes', {})[p.id];
-    const counts = p.poll.map(([, n], i) => n + (mine === i ? 1 : 0));
+    const counts = p.poll.map(([, n], i) => (Number(n) || 0) + B.aggCount('pollVotes', p.id, i) + (mine === i ? 1 : 0));
     const total = counts.reduce((a, b) => a + b, 0);
     const voted = mine != null;
     return '<div class="poll" role="group" aria-label="Poll options">' + p.poll.map(([label], i) => {
@@ -31,6 +31,7 @@
         (voted ? '<span class="poll__bar" style="--w:' + pct + '%"></span>' : '') + '<span class="poll__l">' + B.esc(label) + '</span>' + (voted ? '<span class="poll__n">' + pct + '%</span>' : '') + '</button>';
     }).join('') + '<p class="small muted">' + B.plural(total, 'vote') + (voted ? '. Tap your choice again to take your vote back.' : '. Vote to see the results.') + '</p></div>';
   }
+  const othersReact = (id, k) => Object.values(B.pub('reacts')).filter(m => m && m[id] === k).length;
   function postHTML(p) {
     const r = B.get('reacts', {})[p.id];
     const cs = comments(p.id);
@@ -42,21 +43,21 @@
     const badge = p.kind === 'Tutorial' ? (p.approved ? '<span class="tag tag--ok">' + B.icon('check') + 'Approved tutorial</span>' : p.by === 'me' ? '<span class="tag">Pending review</span>' : '') : '';
     return '<article class="post" id="post-' + p.id + '">' +
       '<div class="row row--between">' + B.byline(p.by, where) +
-        '<div class="row">' + (p.by === 'me' ? '<button class="btn btn--ghost btn--xs" data-act="delete" data-id="' + p.id + '">Delete</button>' : '<button class="btn btn--ghost btn--xs" data-act="follow" data-by="' + p.by + '" aria-pressed="' + following + '">' + (following ? 'Following' : 'Follow') + '</button>') + '</div></div>' +
+        '<div class="row">' + (p.by === 'me' ? '<button class="btn btn--ghost btn--xs" data-act="delete" data-id="' + p.id + '">Delete</button>' : '<button class="btn btn--ghost btn--xs" data-act="follow" data-by="' + B.esc(p.by) + '" aria-pressed="' + following + '">' + (following ? 'Following' : 'Follow') + '</button>') + '</div></div>' +
       '<div class="row"><span class="tag tag--kind">' + B.esc(p.kind || 'Post') + '</span>' + (p.topic ? '<a class="tag" href="feed.html?topic=' + encodeURIComponent(p.topic) + '">' + B.esc(p.topic) + '</a>' : '') + badge + B.exBadge(p) + '</div>' +
       '<p class="post__body">' + B.esc(p.body) + '</p>' +
       (p.poll ? pollHTML(p) : '') +
       (p.file ? '<span class="file">' + B.icon('download') + B.esc(p.file) + '</span>' : '') +
-      (p.link ? '<a class="link small" href="' + B.esc(p.link) + '">Open the listing</a>' : '') +
+      (p.link && B.safeUrl(p.link) ? '<a class="link small" href="' + B.esc(B.safeUrl(p.link)) + '" rel="nofollow noopener">Open the listing</a>' : '') +
       '<div class="post__foot">' +
         REACTS.map(([k, l, ic]) => {
-          const n = (k === 'like' ? p.likes || 0 : p[k] || 0) + (r === k ? 1 : 0);
+          const n = (Number(k === 'like' ? p.likes : p[k]) || 0) + othersReact(p.id, k) + (r === k ? 1 : 0);
           return '<button class="react" type="button" data-act="react" data-r="' + k + '" data-id="' + p.id + '" aria-pressed="' + (r === k) + '">' + B.icon(ic) + '<span>' + l + '</span>' + (n ? '<span class="react__n">' + n + '</span>' : '') + '</button>';
         }).join('') +
         '<button class="react" type="button" data-act="comments" data-id="' + p.id + '" aria-expanded="' + !!open + '">' + B.icon('comment') + '<span>' + cs.length + '</span><span class="visually-hidden"> comments</span></button>' +
         '<button class="react" type="button" data-act="save" data-id="' + p.id + '" aria-pressed="' + saved + '">' + B.icon('bookmark') + (saved ? 'Saved' : 'Save') + '</button>' +
         '<button class="react" type="button" data-act="share" data-id="' + p.id + '">' + B.icon('share') + 'Copy link</button>' +
-        (p.by !== 'me' ? '<button class="react" type="button" data-act="report" data-id="' + p.id + '" data-by="' + p.by + '"' + (reported ? ' disabled' : '') + '>' + B.icon('flag') + (reported ? 'Reported' : 'Report') + '</button>' : '') +
+        (p.by !== 'me' ? '<button class="react" type="button" data-act="report" data-id="' + p.id + '" data-by="' + B.esc(p.by) + '"' + (reported ? ' disabled' : '') + '>' + B.icon('flag') + (reported ? 'Reported' : 'Report') + '</button>' : '') +
       '</div>' +
       (open ? '<div class="comments">' + cs.map(c => '<div class="comment">' + B.av(B.person(c.by), 'sm') + '<div><b>' + B.esc(B.label(B.person(c.by))) + '</b> <span class="muted">' + B.timeAgo(B.tsOf(c)) + '</span><p>' + B.esc(c.body) + '</p></div></div>').join('') +
         '<form class="comment" data-act="comment" data-id="' + p.id + '">' + (B.me() ? B.av(B.me(), 'sm') : '<span class="av av--sm t-crd">YOU</span>') + '<div class="row"><label class="visually-hidden" for="c-' + p.id + '">Write a comment</label><input class="input input--sm grow" style="flex:1 1 200px" id="c-' + p.id + '" name="body" placeholder="Write a comment" maxlength="600" required><button class="btn btn--sm" type="submit">Comment</button></div></form></div>' : '') +
@@ -130,7 +131,7 @@
       if (post.kind === 'Poll') post.poll = opts2.map(o => [o, 0]);
       B.upd('my:posts', [], l => [post].concat(l));
       f.reset(); pe.hidden = true; B.$$('[aria-invalid]', f).forEach(x => x.removeAttribute('aria-invalid'));
-      st.textContent = post.kind === 'Tutorial' ? 'Posted. Moderators review tutorials before they get the approved badge.' : 'Posted. Other tabs update straight away.'; st.className = 'status is-ok';
+      st.textContent = post.kind === 'Tutorial' ? 'Posted. Moderators review tutorials before they get the approved badge.' : B.live() ? 'Posted. Everyone sees it within a few seconds.' : 'Posted. Other tabs update straight away.'; st.className = 'status is-ok';
     });
   }
   B.social = { postHTML, bind, composer, groupName, KINDS };

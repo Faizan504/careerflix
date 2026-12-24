@@ -1,0 +1,5 @@
+# only index.php answers; config.php and the data folder are never served
+Options -Indexes
+<FilesMatch "^(?!index\.php$).*\.php$">
+  Require all denied
+</FilesMatch>

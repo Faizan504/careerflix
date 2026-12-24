@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIM portfolio builder | BIM Professionals Community</title>
 <meta name="description" content="Create a shareable BIM project portfolio with images, roles and software, and control who sees each item.">
-<link rel="canonical" href="https://bimprofessionals.community/bim-portfolio-builder/">
+<link rel="canonical" href="https://bimprofessionals.community/portfolio-builder.html">
 <meta property="og:title" content="BIM portfolio builder | BIM Professionals Community">
 <meta property="og:description" content="Create a shareable BIM project portfolio with images, roles and software, and control who sees each item.">
 <meta property="og:type" content="website">
@@ -138,8 +138,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -159,6 +161,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, e = B.esc;
   const VIS = { private: 'Only me', members: 'Members', public: 'Public' };
@@ -166,7 +169,7 @@
   const items = () => B.get('portfolio', []);
   function shareCard() {
     const p = B.get('profile', {}), pub = items().filter(x => x.consent && x.vis === 'public').length;
-    B.$('#share-card').innerHTML = !B.user() ? '<h2 class="card__title">Your portfolio, your rules</h2><p class="small muted">Join free to build a portfolio. Items are saved in this browser for the preview.</p><a class="btn btn--sm" href="join.html">Join free</a>' :
+    B.$('#share-card').innerHTML = !B.user() ? '<h2 class="card__title">Your portfolio, your rules</h2><p class="small muted">Join free to build a portfolio. ' + (B.live() ? 'You choose which items are public.' : 'Items are saved in this browser for the preview.') + '</p><a class="btn btn--sm" href="join.html">Join free</a>' :
       '<h2 class="card__title">Share link</h2><p class="small muted">' + (p.public ? B.plural(pub, 'public item') + ' on your profile.' : 'Your profile is private, so the link shows nothing to others yet.') + '</p><code class="codeline">bimprofessionals.community/professionals/' + e(p.slug || B.slug(p.name)) + '/</code><div class="row"><button class="btn btn--sm btn--quiet" type="button" id="copy">' + B.icon('share') + 'Copy link</button>' + (p.public ? '' : '<a class="btn btn--sm" href="profile.html?id=me#sec-visibility">Make profile public</a>') + '</div>';
   }
   function render() {
@@ -223,6 +226,7 @@
   });
   render(); B.on(k => { if (/portfolio|profile|user/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Events | BIM Professionals Community</title>
 <meta name="description" content="Webinars, workshops, community sessions and meetups for BIM professionals, with a calendar, reminders and resources after each event.">
-<link rel="canonical" href="https://bimprofessionals.community/events/">
+<link rel="canonical" href="https://bimprofessionals.community/events.html">
 <meta property="og:title" content="Events | BIM Professionals Community">
 <meta property="og:description" content="Webinars, workshops, community sessions and meetups for BIM professionals, with a calendar, reminders and resources after each event.">
 <meta property="og:type" content="website">
@@ -136,8 +136,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -157,6 +159,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D;
   let when = 'Upcoming', kind = 'All', view = 'List', month = new Date(); month.setDate(1);
@@ -241,12 +244,13 @@
     e.preventDefault(); const s = B.$('.status', f);
     if (!B.validate(f)) { s.textContent = 'Add a title, a date and at least 30 characters about the session.'; s.className = 'status is-error'; return; }
     B.upd('my:proposals', [], l => l.concat({ id: B.uid('pr'), title: f.title.value, kind: f.kind.value, date: f.date.value, about: f.about.value, ts: B.now(), status: 'Pending review' }));
-    f.reset(); s.textContent = 'Saved as pending review. Admins see it in the portal. Nothing was sent: this form is not connected yet.'; s.className = 'status is-ok';
+    f.reset(); s.textContent = B.live() ? 'Sent to the events team. You are notified when they review it.' : 'Saved as pending review. Admins see it in the portal. Nothing was sent: this form is not connected yet.'; s.className = 'status is-ok';
   });
   render(); setInterval(next, 30000);
   if (location.hash) setTimeout(() => jump(location.hash.slice(1)), 50);
   B.on(k => { if (/registered|attended|events|examples|user/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

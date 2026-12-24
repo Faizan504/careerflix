@@ -143,7 +143,7 @@
       <h2 id="found-h">Early days. Your answer could be the first.</h2>
       <p class="lead">The platform opened its Q&amp;A, challenges, learning hub and library recently. These are the real counts today, so founding contributors are seen by everyone who arrives next.</p>
       <div class="stats stats--3" style="--n:3" id="home-counts"></div>
-      <p class="small muted">Copied from bimprofessionals.community on 14 December 2026. Your own activity in this preview is added as you go.</p>
+      <p class="small muted" data-live-text="Copied from bimprofessionals.community on 14 December 2026, plus everything members add on this site.">Copied from bimprofessionals.community on 14 December 2026. Your own activity in this preview is added as you go.</p>
       <div class="row"><a class="btn" href="questions.html#ask">Ask the first question</a><a class="btn btn--quiet" href="resources.html#upload">Share a resource</a></div>
     </div>
   </div>
@@ -188,9 +188,10 @@
         <div class="field"><label for="h-disc">Discipline</label><select class="input" id="h-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd" selected>Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
         <div class="field"><label for="h-country">Country</label><input class="input" id="h-country" name="country" autocomplete="country-name" required></div>
       </div>
+      <div class="field"><label for="h-pw">Password</label><input class="input" id="h-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
       <button class="btn" type="submit">Join free</button>
       <p class="status" id="home-join-status" role="status"></p>
-      <p class="small muted">Preview build: your account is saved in this browser so you can try every feature. Nothing is sent.</p>
+      <p class="small muted" id="home-join-note">Free, private by default. By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
     </form>
   </div>
 </section>
@@ -224,8 +225,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -245,6 +248,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D;
   function feed() {
@@ -267,8 +271,9 @@
   }
   function counts() {
     const L = D.LIVE.counts;
-    const mine = k => B.get('my:' + k, []).length;
-    const items = [['Questions', L.questions + mine('questions')], ['Challenges', L.challenges], ['Learning paths', L.paths], ['Library resources', L.resources + mine('resources')], ['Public profiles', L.publicProfiles + (B.user() && (B.get('profile', {}).public) ? 1 : 0)], ['Skill assessments', L.assessments]];
+    const mine = k => B.get('my:' + k, []).filter(x => !/Pending|Not approved|Rejected/.test(x.status || '')).length;
+    const items = [['Questions', L.questions + mine('questions')], ['Challenges', L.challenges], ['Learning paths', L.paths], ['Library resources', L.resources + mine('resources')], ['Public profiles', L.publicProfiles + B.members().filter(m => m.isPublic).length + (B.user() && (B.get('profile', {}).public) ? 1 : 0)], ['Skill assessments', L.assessments]];
+    if (B.live()) items.unshift(['Members on this site', B.members().length + (B.user() ? 1 : 0)]);
     B.$('#home-counts').innerHTML = items.map(([l, n]) => '<div><b>' + n + '</b><span>' + l + '</span></div>').join('');
   }
   function clocks() {
@@ -294,14 +299,16 @@
   }
   const f = B.$('#home-join');
   f.addEventListener('submit', e => {
-    e.preventDefault(); if (!B.validate(f)) { B.$('#home-join-status').textContent = 'Please add your name, a valid email and your country.'; B.$('#home-join-status').className = 'status is-error'; return; }
-    B.createUser(Object.fromEntries(new FormData(f)));
-    location.href = 'dashboard.html?welcome=1';
+    const st = B.$('#home-join-status');
+    e.preventDefault(); if (!B.validate(f)) { st.textContent = 'Please add your name, a valid email, your country and a password of at least 8 characters.'; st.className = 'status is-error'; return; }
+    B.signup(Object.fromEntries(new FormData(f))).then(() => { location.href = 'dashboard.html?welcome=1'; }).catch(er => { st.textContent = er.message; st.className = 'status is-error'; });
   });
-  if (B.user()) { f.innerHTML = '<h3>You are a member</h3><p class="muted">Signed in as ' + B.esc(B.user().name) + ' in this browser.</p><a class="btn" href="dashboard.html">Go to your dashboard</a>'; }
+  if (!B.live()) B.$('#home-join-note').textContent = 'Preview build: your account is saved in this browser so you can try every feature. Nothing is sent.';
+  if (B.user()) { f.innerHTML = '<h3>You are a member</h3><p class="muted">Signed in as ' + B.esc(B.user().name) + (B.live() ? '' : ' in this browser') + '.</p><a class="btn" href="dashboard.html">Go to your dashboard</a>'; }
   feed(); week(); counts(); clocks(); compare();
   B.on(k => { if (/posts|examples|events|questions|answers|resources|user|profile/.test(k)) { feed(); week(); counts(); } });
 })();
+});
 </script>
 </body>
 </html>

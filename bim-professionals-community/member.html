@@ -112,8 +112,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -133,6 +135,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D, e = B.esc;
   const u = B.qs('u') || 'me';
@@ -141,13 +144,14 @@
     const qs = B.list('questions').filter(q => q.by === pid), as = B.list('answers').filter(a => a.by === pid), ps = B.list('posts').filter(p => p.by === pid);
     return qs.map(q => ({ t: B.tsOf(q), h: 'Asked <a class="link" href="question.html?id=' + q.id + '">' + e(q.title) + '</a>' })).concat(
       as.map(a => { const q = B.list('questions').find(x => x.id === a.q) || {}; return { t: B.tsOf(a), h: (a.accepted ? 'Accepted answer on ' : 'Answered ') + '<a class="link" href="question.html?id=' + a.q + '#' + a.id + '">' + e(q.title || 'a question') + '</a>' }; }),
-      ps.map(p => ({ t: B.tsOf(p), h: p.kind + ' in the feed: <a class="link" href="feed.html#post-' + p.id + '">' + e(p.body.slice(0, 80)) + (p.body.length > 80 ? '...' : '') + '</a>' }))).sort((a, b) => b.t - a.t);
+      ps.map(p => ({ t: B.tsOf(p), h: e(p.kind) + ' in the feed: <a class="link" href="feed.html#post-' + p.id + '">' + e(p.body.slice(0, 80)) + (p.body.length > 80 ? '...' : '') + '</a>' }))).sort((a, b) => b.t - a.t);
   }
   const sect = (title, body, idn) => '<section' + (idn ? ' id="' + idn + '"' : '') + '><h2 class="h-sm">' + title + '</h2><div style="margin-top:var(--space-md)">' + body + '</div></section>';
   function render() {
     if (mine && !B.user()) { B.$('#mv').innerHTML = '<div class="empty" style="margin-top:var(--space-2xl)"><h1 style="font-size:var(--text-section)">Your public profile</h1><p>Join free to build a profile and choose what others see.</p><a class="btn" href="join.html">Join free</a></div>'; return; }
     const p = mine ? Object.assign({}, B.me(), B.get('profile', {}), { id: 'me', me: true }) : B.person(u);
-    if (!mine && !p.real && !p.ex) { B.$('#mv').innerHTML = '<div class="empty" style="margin-top:var(--space-2xl)"><h1 style="font-size:var(--text-section)">Profile not found</h1><p>The member may have made their profile private.</p><a class="btn btn--sm" href="professionals.html">Back to the directory</a></div>'; return; }
+    if (!mine && p.site && !p.isPublic) { B.$('#mv').innerHTML = '<div class="empty" style="margin-top:var(--space-2xl)">' + B.av(p, 'lg') + '<h1 style="font-size:var(--text-section)">' + e(p.name) + '</h1><p>This member keeps their profile private. You can still send them a message.</p><div class="row" style="justify-content:center"><a class="btn btn--sm" href="messages.html?to=' + encodeURIComponent(p.id) + '">Message</a><a class="btn btn--quiet btn--sm" href="professionals.html">Back to the directory</a></div></div>'; return; }
+    if (!mine && !p.real && !p.ex && !p.site) { B.$('#mv').innerHTML = '<div class="empty" style="margin-top:var(--space-2xl)"><h1 style="font-size:var(--text-section)">Profile not found</h1><p>The member may have made their profile private.</p><a class="btn btn--sm" href="professionals.html">Back to the directory</a></div>'; return; }
     if (!mine && p.ex && !B.examples()) { B.$('#mv').innerHTML = '<div class="empty" style="margin-top:var(--space-2xl)"><h1 style="font-size:var(--text-section)">Profile not shown</h1><p>This is an example profile and examples are hidden.</p><a class="btn btn--sm" href="professionals.html">Live directory</a></div>'; return; }
     const pv = mine ? Object.assign({ professional: true, software: true, knowledge: true, projects: true, skills: true, portfolio: true, community: true }, p.privacy) : { professional: true, software: true, knowledge: true, projects: true, skills: true, portfolio: true, community: true, career: true };
     document.title = B.label(p) + ' | BIM Professionals';
@@ -155,7 +159,7 @@
     const followed = B.follows().includes(p.id);
     B.$('#banner').innerHTML = mine ? '<p class="note' + (p.public ? ' note--plain' : '') + '" style="margin-bottom:var(--space-lg)">' + (p.public ? 'This is your public profile as other people see it. Private sections are left out. Live link: bimprofessionals.community/professionals/' + e(p.slug || B.slug(p.name)) + '/' : 'Your profile is private, so only you can see this preview. Make it public in the profile editor when you are ready.') + ' <a class="link" href="profile.html?id=me">Edit profile</a></p>' : '';
     const loc = [p.city, p.country].filter(Boolean).join(', ');
-    B.$('#ph').innerHTML = '<div class="profile-head">' + B.av(p, 'lg') + '<div class="stack-sm"><h1 style="max-width:none">' + e(B.label(p)) + '</h1><p class="lead" style="max-width:none">' + e(p.headline || p.role || (B.DISC[p.disc] || {}).name || '') + (loc && !p.ex ? ', ' + e(loc) : '') + '</p><div class="row">' + (p.real ? '<span class="badge badge--accent">Live profile on bimprofessionals.community</span>' : '') + B.exBadge(p) + (p.open ? '<span class="badge badge--ok">Open to work</span>' : '') + '</div></div>' +
+    B.$('#ph').innerHTML = '<div class="profile-head">' + B.av(p, 'lg') + '<div class="stack-sm"><h1 style="max-width:none">' + e(B.label(p)) + '</h1><p class="lead" style="max-width:none">' + e(p.headline || p.role || (B.DISC[p.disc] || {}).name || '') + (loc && !p.ex ? ', ' + e(loc) : '') + '</p><div class="row">' + (p.real ? '<span class="badge badge--accent">Live profile on bimprofessionals.community</span>' : '') + (p.site ? '<span class="badge badge--accent">Member since ' + e(new Date(p.joined || Date.now()).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })) + '</span>' + (p.verified ? '<span class="badge badge--ok">' + B.icon('check') + 'Verified</span>' : '') : '') + B.exBadge(p) + (p.open ? '<span class="badge badge--ok">Open to work</span>' : '') + '</div></div>' +
       (mine ? '<a class="btn btn--quiet" href="profile.html?id=me">Edit profile</a>' : '<div class="row"><button class="btn btn--quiet" type="button" id="follow" aria-pressed="' + followed + '">' + (followed ? 'Following' : 'Follow') + '</button><a class="btn" href="messages.html?to=' + encodeURIComponent(p.id) + '">' + B.icon('mail') + 'Message</a></div>') + '</div>';
     let main = '';
     if (p.bio) main += sect('About', '<p class="lead">' + e(p.bio) + '</p>');
@@ -164,21 +168,22 @@
     if (pv.knowledge && (p.knowledge || []).length) main += sect('BIM knowledge', '<div class="tags">' + p.knowledge.map(k => '<span class="tag">' + e(k) + '</span>').join('') + '</div>');
     const projs = (p.projects || []).filter(x => x.evidence && x.name);
     if (pv.projects && projs.length) main += sect('Project experience', '<ul class="stack-md">' + projs.map(x => '<li class="card"><div class="row row--between"><h3 class="card__title">' + e(x.name) + '</h3><span class="small muted">' + e([x.type, x.year].filter(Boolean).join(', ')) + '</span></div><p class="small"><b>' + e(x.role) + '</b>' + (x.software ? ' &nbsp;' + e(x.software) : '') + '</p><p class="small muted">' + e(x.resp) + '</p></li>').join('') + '</ul>');
-    const items = mine ? B.get('portfolio', []).filter(x => x.consent && x.vis === 'public') : [];
-    if (pv.portfolio && (items.length || p.portfolio)) main += sect('Portfolio', (items.length ? '<div class="pgrid">' + items.map(x => '<figure class="pcard">' + (x.img ? '<button type="button" class="pcard__img" data-lb="' + x.id + '"><img src="' + x.img + '" alt="' + e(x.alt || x.title) + '"></button>' : '') + '<figcaption><b>' + e(x.title) + '</b><span class="small muted">' + e([x.type, x.stage, x.year].filter(Boolean).join(', ')) + '</span><span class="small">' + e(x.desc) + '</span></figcaption></figure>').join('') + '</div>' : '') + (p.portfolio ? '<p class="small" style="margin-top:var(--space-md)"><a class="link" href="' + e(p.portfolio) + '" rel="noopener nofollow">External portfolio ' + B.icon('ext') + '</a></p>' : ''), 'portfolio');
+    const items = mine ? B.get('portfolio', []).filter(x => x.consent && x.vis === 'public') : (p.portfolioItems || []);
+    if (pv.portfolio && (items.length || p.portfolio)) main += sect('Portfolio', (items.length ? '<div class="pgrid">' + items.map(x => '<figure class="pcard">' + (x.img ? '<button type="button" class="pcard__img" data-lb="' + x.id + '"><img src="' + e(B.safeUrl(x.img)) + '" alt="' + e(x.alt || x.title) + '"></button>' : '') + '<figcaption><b>' + e(x.title) + '</b><span class="small muted">' + e([x.type, x.stage, x.year].filter(Boolean).join(', ')) + '</span><span class="small">' + e(x.desc) + '</span></figcaption></figure>').join('') + '</div>' : '') + (p.portfolio ? '<p class="small" style="margin-top:var(--space-md)"><a class="link" href="' + e(p.portfolio) + '" rel="noopener nofollow">External portfolio ' + B.icon('ext') + '</a></p>' : ''), 'portfolio');
     if (pv.skills && ((p.skills || []).length || (p.certs || []).length || (p.edu || []).length)) main += sect('Skills and credentials', '<div class="tags">' + (p.skills || []).map(s => '<span class="tag">' + e(s) + '</span>').join('') + '</div>' + ((p.certs || []).length ? '<h3 class="small" style="margin-top:var(--space-md)">Certifications</h3><ul class="small stack-sm">' + p.certs.map(c => '<li>' + e(c) + '</li>').join('') + '</ul>' : '') + ((p.edu || []).length ? '<h3 class="small" style="margin-top:var(--space-md)">Education</h3><ul class="small stack-sm">' + p.edu.map(c => '<li>' + e(c) + '</li>').join('') + '</ul>' : ''));
     if (pv.community) {
       const acts = activity(p.id).slice(0, 8);
       main += sect('Community activity', acts.length ? '<ul class="stack-sm">' + acts.map(a => '<li class="actrow small"><span>' + a.h + '</span><span class="muted">' + B.timeAgo(a.t) + '</span></li>').join('') + '</ul>' : '<p class="muted small">No public activity yet.</p>');
       if (mine) { const ach = B.achievements().filter(a => a.ok); if (ach.length) main += sect('Achievements', '<ul class="achs">' + ach.map(a => '<li class="ach is-on">' + B.icon('trophy') + '<b>' + e(a.name) + '</b><span class="small muted">' + e(a.how) + '</span></li>').join('') + '</ul>'); }
     }
-    if (mine && B.get('privacy:scores', false)) {
-      const best = {}; Object.entries(B.get('attempts', {})).forEach(([id, l]) => l.forEach(a => { if (a.pct != null && (best[id] == null || a.pct > best[id])) best[id] = a.pct; }));
+    const theirAt = !mine && p.site ? B.pub('attempts')[p.id] : null;
+    if ((mine && B.get('privacy:scores', false)) || theirAt) {
+      const best = {}; Object.entries(mine ? B.get('attempts', {}) : theirAt).forEach(([id, l]) => l.forEach(a => { if (a.pct != null && (best[id] == null || a.pct > best[id])) best[id] = a.pct; }));
       const rows = Object.entries(best).map(([id, pct]) => [(D.assessments.find(a => a.id === id) || {}).title || id, pct]);
       if (rows.length) main += sect('Assessment results', '<ul class="stack-sm">' + rows.map(([t, pct]) => '<li class="actrow small"><span>' + e(t) + '</span><b>' + pct + '%</b></li>').join('') + '</ul><p class="small muted">Best score per assessment. Shown because this member chose to.</p>');
     }
     B.$('#pmain').innerHTML = main || '<p class="muted">Nothing public yet.</p>';
-    const groups = B.allGroups().filter(g => (B.examples() && g.members.includes(p.id)) || (mine && B.get('groups', []).includes(g.id)));
+    const groups = B.allGroups().filter(g => (B.examples() && (g.members || []).includes(p.id)) || (mine && B.get('groups', []).includes(g.id)) || (!mine && B.whoHas('groups', g.id).includes(p.id)));
     let side = '<div class="card card--tint"><dl class="kv">' + (pv.professional ? '<dt>Discipline</dt><dd>' + e((B.DISC[p.disc] || {}).name || '') + '</dd>' + (p.role ? '<dt>Role</dt><dd>' + e(p.role) + '</dd>' : '') + '<dt>Experience</dt><dd>' + (p.exp != null ? B.plural(p.exp, 'year') : 'Not shared') + '</dd>' + (p.workModel ? '<dt>Work model</dt><dd>' + e(p.workModel) + '</dd>' : '') + (p.stage ? '<dt>Career stage</dt><dd>' + e(p.stage) + '</dd>' : '') : '') +
       ((mine ? pv.career : false) && (p.targetRoles || []).length ? '<dt>Looking for</dt><dd>' + e(p.targetRoles.join(', ')) + '</dd>' : '') +
       '<dt>Contact</dt><dd>' + (mine && pv.contact && (p.cemail || p.phone) ? 'Visible to signed-in members' : 'Through community messages') + '</dd></dl></div>';
@@ -194,6 +199,7 @@
   render();
   B.on(k => { if (/examples|questions|answers|posts|groups|profile|portfolio|followPeople|user/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

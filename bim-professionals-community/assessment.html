@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skill assessment | BIM Professionals Community</title>
 <meta name="description" content="A BIM skill, software, scenario or practical assessment. Every attempt is saved.">
-<link rel="canonical" href="https://bimprofessionals.community/assessment/">
+<link rel="canonical" href="https://bimprofessionals.community/assessment.html">
 <meta property="og:title" content="Skill assessment | BIM Professionals Community">
 <meta property="og:description" content="A BIM skill, software, scenario or practical assessment. Every attempt is saved.">
 <meta property="og:type" content="website">
@@ -106,8 +106,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -127,6 +129,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, id = B.qs('id');
   const A = B.list('assessments').find(x => x.id === id);
@@ -141,7 +144,7 @@
         '<form id="pf" class="card stack-md" style="margin-top:var(--space-xl)" novalidate><h2 class="card__title">Rubric: tick what your file meets</h2><p class="small muted">A reviewer checks the same points against your file. Be honest; it is quicker for everyone.</p>' +
         A.rubric.map((r, i) => '<label class="check"><input type="checkbox" name="r" value="' + i + '"' + (ticks.includes(i) ? ' checked' : '') + (st.status ? ' disabled' : '') + '> ' + B.esc(r) + '</label>').join('') +
         '<div class="field"><label for="pf-file">Your file name</label><input class="input" id="pf-file" name="file" placeholder="Door_Flush_Single.rfa" value="' + B.esc(st.file || '') + '"' + (st.status ? ' disabled' : '') + ' required><span class="hint">On the live platform you upload the .rfa here. This preview keeps the name only.</span></div>' +
-        (st.status ? '<p class="status is-ok">Submitted ' + B.timeAgo(st.ts) + ': ' + ticks.length + ' of ' + A.rubric.length + ' points self-checked. Status: <b>' + B.esc(st.status) + '</b>. Nothing was uploaded in this preview.</p><button class="btn btn--quiet btn--sm" type="button" id="pf-again">Start a new attempt</button>' :
+        (st.status ? '<p class="status is-ok">Submitted ' + B.timeAgo(st.ts) + ': ' + ticks.length + ' of ' + A.rubric.length + ' points self-checked. Status: <b>' + B.esc(st.status) + '</b>.' + (B.live() ? ' A reviewer checks it and you are notified. File upload comes with the full platform, so only the file name is sent.' : ' Nothing was uploaded in this preview.') + '</p><button class="btn btn--quiet btn--sm" type="button" id="pf-again">Start a new attempt</button>' :
           '<p class="status" role="status"></p><button class="btn" type="submit">Submit for review</button>') + '</form>';
     };
     document.addEventListener('submit', e => {
@@ -192,6 +195,7 @@
   document.addEventListener('click', e => { if (e.target.closest('#retake')) { answers = {}; submitted = false; t0 = Date.now(); render(); scrollTo(0, 0); } });
   render();
 })();
+});
 </script>
 </body>
 </html>

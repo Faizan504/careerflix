@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning path | BIM Professionals Community</title>
 <meta name="description" content="A structured BIM learning path with saved progress and notes.">
-<link rel="canonical" href="https://bimprofessionals.community/path/">
+<link rel="canonical" href="https://bimprofessionals.community/path.html">
 <meta property="og:title" content="Learning path | BIM Professionals Community">
 <meta property="og:description" content="A structured BIM learning path with saved progress and notes.">
 <meta property="og:type" content="website">
@@ -106,8 +106,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -127,6 +129,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D, id = B.qs('id');
   function render() {
@@ -140,7 +143,7 @@
     B.$('#path').innerHTML = '<div class="stack-md"><div class="row"><span class="tag">' + p.level + '</span>' + B.exBadge(p) + '<span class="small muted">' + p.lessons.length + ' lessons, about ' + p.hours + ' hours</span></div><h1 style="max-width:none">' + B.esc(p.title) + '</h1><p class="lead">' + B.esc(cat.desc) + '</p>' +
       '<div class="card meter"><div class="row row--between"><b>' + (pct === 100 ? 'Path complete' : pct + '% complete') + '</b><span class="small muted">' + done.length + ' of ' + p.lessons.length + ' lessons</span></div><div class="bar"><span style="--v:' + pct + '"></span></div>' + (pct === 100 && as ? '<p class="small">Ready to check yourself? <a class="link" href="assessment.html?id=' + as.id + '">Take the ' + B.esc(as.title) + '</a>.</p>' : '') + '</div></div>' +
       '<ol class="lessons">' + p.lessons.map((l, i) => { const d = done.includes(i); return '<li class="lesson' + (d ? ' is-done' : '') + '"><div class="row row--between"><h2 class="h-sm"><span class="lesson__n">' + (i + 1) + '</span>' + B.esc(l) + '</h2><button class="btn btn--sm ' + (d ? 'btn--quiet' : '') + '" type="button" data-done="' + i + '" aria-pressed="' + d + '">' + (d ? B.icon('check') + 'Done' : 'Mark as done') + '</button></div>' +
-        '<details><summary class="link small">Your notes</summary><label class="visually-hidden" for="n-' + i + '">Notes for ' + B.esc(l) + '</label><textarea class="input" id="n-' + i + '" data-note="' + i + '" placeholder="Write what you want to remember. Saved in this browser.">' + B.esc(notes[p.id + ':' + i] || '') + '</textarea></details></li>'; }).join('') + '</ol>' +
+        '<details><summary class="link small">Your notes</summary><label class="visually-hidden" for="n-' + i + '">Notes for ' + B.esc(l) + '</label><textarea class="input" id="n-' + i + '" data-note="' + i + '" placeholder="Write what you want to remember. ' + (B.live() ? 'Saved to your account.' : 'Saved in this browser.') + '">' + B.esc(notes[p.id + ':' + i] || '') + '</textarea></details></li>'; }).join('') + '</ol>' +
       '<p class="note note--plain">Lesson videos and reading are published by the community team. This preview shows the outline and saves your progress and notes.</p>';
   }
   document.addEventListener('click', e => {
@@ -152,6 +155,7 @@
   let t; document.addEventListener('input', e => { const n = e.target.closest('[data-note]'); if (!n) return; clearTimeout(t); t = setTimeout(() => B.upd('lessonNotes', {}, m => { m[id + ':' + n.dataset.note] = n.value; return m; }), 400); });
   render(); B.on(k => { if (/progress|examples|user/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

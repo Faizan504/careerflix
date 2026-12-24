@@ -98,7 +98,7 @@
         <div class="field"><label for="jf-city">City</label><input class="input" id="jf-city" name="city" autocomplete="address-level2"></div>
         <div class="field"><label for="jf-country">Country</label><input class="input" id="jf-country" name="country" autocomplete="country-name" required></div>
       </div>
-      <p class="small muted">After you join we email a link to verify your address. In this preview you verify from Settings.</p>
+      <p class="small muted" id="verify-note">An administrator verifies new accounts. Until then everything works, and your profile shows as unverified.</p>
       <label class="check"><input type="checkbox" name="terms" required> I agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a></label>
       <button class="btn" type="submit">Create my account</button>
       <p class="status" role="status"></p>
@@ -117,7 +117,7 @@
       <div class="row"><button class="btn" type="submit">Send reset link</button><button class="btn btn--ghost btn--sm" type="button" id="back-signin">Back to sign in</button></div>
       <p class="status" role="status"></p>
     </form>
-    <p class="small muted">Design preview: accounts are kept in this browser only and passwords are not stored. Hiring? Employers use the same account, then open the <a class="link" href="workspace.html">employer workspace</a>.</p>
+    <p class="small muted"><span id="mode-note">Your password is stored only as a secure hash.</span> Hiring? Employers use the same account, then open the <a class="link" href="workspace.html">employer workspace</a>.</p>
   </div>
 </section>
 
@@ -149,8 +149,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -170,6 +172,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, jf = B.$('#jf'), sf = B.$('#sf');
   jf.disc.innerHTML = B.D.LIVE.disciplines.map(d => '<option value="' + d.id + '">' + d.name + '</option>').join('');
@@ -179,23 +182,27 @@
   const rf = B.$('#rf');
   B.$('#forgot').addEventListener('click', () => { sf.hidden = true; rf.hidden = false; rf.email.value = sf.email.value; rf.email.focus(); });
   B.$('#back-signin').addEventListener('click', () => { rf.hidden = true; sf.hidden = false; });
-  rf.addEventListener('submit', e => { e.preventDefault(); const s = B.$('.status', rf); if (!B.validate(rf)) { s.textContent = 'Enter a valid email.'; s.className = 'status is-error'; return; } s.textContent = 'If an account uses that email, a reset link is on its way. Nothing was sent from this preview.'; s.className = 'status is-ok'; });
-  B.$$('[data-oauth]').forEach(b => b.addEventListener('click', () => { B.$('#oauth-status').textContent = b.dataset.oauth + ' sign-in is wired on the live platform. In this preview, use your email below.'; }));
+  if (!B.live()) { B.$('#mode-note').textContent = 'Design preview: accounts are kept in this browser only and passwords are not stored.'; B.$('#verify-note').textContent = 'After you join we email a link to verify your address. In this preview you verify from Settings.'; }
+  B.$('p', rf).textContent = B.live() ? 'Password reset by email arrives with the full platform. For now, contact an administrator: they can set a temporary password for you from the admin portal.' : 'Enter the email you joined with. We send a link that works for one hour.';
+  rf.addEventListener('submit', e => { e.preventDefault(); const s = B.$('.status', rf); if (!B.validate(rf)) { s.textContent = 'Enter a valid email.'; s.className = 'status is-error'; return; } s.textContent = B.live() ? 'No email was sent. Use the contact page or ask an administrator to reset your password.' : 'If an account uses that email, a reset link is on its way. Nothing was sent from this preview.'; s.className = 'status is-ok'; });
+  if (B.live()) { const l = B.$('#rf .btn[type=submit]'); l.textContent = 'Contact the administrators'; l.type = 'button'; l.addEventListener('click', () => { location.href = 'contact.html?topic=problem'; }); }
+  B.$$('[data-oauth]').forEach(b => b.addEventListener('click', () => { B.$('#oauth-status').textContent = b.dataset.oauth + ' sign-in comes with the full platform. For now, use your email below.'; }));
   if (B.user()) B.$('.formcard').insertAdjacentHTML('afterbegin', '<div class="note note--plain">You are signed in as ' + B.esc(B.user().name) + '. <a class="link" href="dashboard.html">Go to your dashboard</a></div>');
   jf.addEventListener('submit', e => {
     e.preventDefault(); const s = B.$('.status', jf);
     if (!B.validate(jf) || !jf.terms.checked) { s.textContent = 'Check the highlighted fields and accept the terms.'; s.className = 'status is-error'; return; }
-    B.createUser(Object.fromEntries(new FormData(jf))); location.href = 'dashboard.html?welcome=1';
+    const btn = B.$('button[type=submit]', jf); btn.disabled = true; s.textContent = 'Creating your account...'; s.className = 'status';
+    B.signup(Object.fromEntries(new FormData(jf))).then(() => { location.href = 'dashboard.html?welcome=1'; }).catch(er => { s.textContent = er.message; s.className = 'status is-error'; btn.disabled = false; });
   });
   sf.addEventListener('submit', e => {
     e.preventDefault(); const s = B.$('.status', sf);
     if (!B.validate(sf)) { s.textContent = 'Enter your email and password.'; s.className = 'status is-error'; return; }
-    const acc = B.get('account', null);
-    if (!acc || acc.email.toLowerCase() !== sf.email.value.trim().toLowerCase()) { s.textContent = 'No account with that email in this browser. Create one first.'; s.className = 'status is-error'; return; }
-    B.set('user', acc); location.href = 'dashboard.html';
+    const btn = B.$('button[type=submit]', sf); btn.disabled = true;
+    B.signin(sf.email.value.trim(), sf.pw.value).then(() => { const n = B.qs('next'); location.href = n && /^[\w.-]+\.html([?#][\w=&#%.-]*)?$/.test(n) ? n : 'dashboard.html'; }).catch(er => { s.textContent = er.message; s.className = 'status is-error'; btn.disabled = false; });
   });
-  B.$('#code').addEventListener('click', () => { const s = B.$('.status', sf); s.textContent = 'Nothing was sent: email sign-in codes work once the live platform is connected.'; s.className = 'status'; });
+  B.$('#code').addEventListener('click', () => { const s = B.$('.status', sf); s.textContent = 'Email sign-in codes come with the full platform. Use your password for now.'; s.className = 'status'; });
 })();
+});
 </script>
 </body>
 </html>

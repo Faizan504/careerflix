@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIM professionals | BIM Professionals Community</title>
 <meta name="description" content="Discover BIM professionals by discipline and country. Public profiles only; contact details are never shown.">
-<link rel="canonical" href="https://bimprofessionals.community/bim-professionals/">
+<link rel="canonical" href="https://bimprofessionals.community/professionals.html">
 <meta property="og:title" content="BIM professionals | BIM Professionals Community">
 <meta property="og:description" content="Discover BIM professionals by discipline and country. Public profiles only; contact details are never shown.">
 <meta property="og:type" content="website">
@@ -122,8 +122,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -143,6 +145,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, D = B.D;
   let disc = '';
@@ -159,7 +162,7 @@
     const list = all.filter(p => (!disc || p.disc === disc) && (!open || p.open) && (!ctry || p.country === ctry) && (!fol || F.includes(p.id)) && (B.label(p) + ' ' + (p.skills || []).join(' ') + ' ' + (p.software || []).join(' ') + ' ' + (p.country || '')).toLowerCase().includes(q));
     B.$('#p-meta').textContent = B.plural(list.length, 'professional') + (B.examples() ? '' : ', live directory');
     B.$('#p-list').innerHTML = list.length ? list.map(p => '<a class="card card--link" href="member.html?u=' + p.id + '"><div class="post__by">' + B.av(p, 'lg') + '<div><b>' + B.esc(B.label(p)) + '</b><span class="post__where">' + B.esc((B.DISC[p.disc] || {}).name || '') + '</span><span class="post__where">' + (p.exp != null ? p.exp + 'y experience' : '') + '</span></div></div>' +
-      '<div class="tags">' + (p.software || []).concat(p.skills || []).slice(0, 5).map(s => '<span class="tag">' + B.esc(s) + '</span>').join('') + '</div><div class="row">' + (p.real ? '<span class="badge badge--accent">Live profile</span>' : '') + B.exBadge(p) + (p.me ? '<span class="badge badge--accent">You</span>' : '') + (p.open ? '<span class="badge badge--ok">Open to work</span>' : '') + (F.includes(p.id) ? '<span class="badge badge--plain">Following</span>' : '') + '</div></a>').join('') : '<div class="empty"><h3>No professionals match</h3><p>Clear the search or pick another discipline.</p></div>';
+      '<div class="tags">' + (p.software || []).concat(p.skills || []).slice(0, 5).map(s => '<span class="tag">' + B.esc(s) + '</span>').join('') + '</div><div class="row">' + (p.real ? '<span class="badge badge--accent">Live profile</span>' : '') + (p.site ? '<span class="badge badge--accent">Member' + (p.verified ? ', verified' : '') + '</span>' : '') + B.exBadge(p) + (p.me ? '<span class="badge badge--accent">You</span>' : '') + (p.open ? '<span class="badge badge--ok">Open to work</span>' : '') + (F.includes(p.id) ? '<span class="badge badge--plain">Following</span>' : '') + '</div></a>').join('') : '<div class="empty"><h3>No professionals match</h3><p>Clear the search or pick another discipline.</p></div>';
     const u = B.user(), pr = B.get('profile', {});
     B.$('#me-card').innerHTML = !u ? '<h2 class="card__title">Be found by employers and peers</h2><p class="small muted">Create a free profile and choose what is public.</p><a class="btn btn--sm" href="join.html">Create my profile</a>' : pr.public ? '<h2 class="card__title">Your profile is public</h2><p class="small muted">It appears in this directory.</p><a class="btn btn--sm btn--quiet" href="profile.html?id=me#sec-visibility">Edit what is shown</a>' : '<h2 class="card__title">Your profile is private</h2><p class="small muted">Make it public to appear in this directory. Contact details stay hidden either way.</p><a class="btn btn--sm" href="profile.html?id=me#sec-visibility">Choose what to show</a>';
   }
@@ -167,6 +170,7 @@
   B.$('#p-q').addEventListener('input', render); ['#p-open', '#p-country', '#p-fol'].forEach(x => B.$(x).addEventListener('change', render));
   render(); B.on(k => { if (/examples|user|profile|followPeople/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

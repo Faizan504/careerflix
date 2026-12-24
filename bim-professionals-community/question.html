@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Question | BIM Q&A | BIM Professionals Community</title>
 <meta name="description" content="A BIM question with voted and accepted answers from the community.">
-<link rel="canonical" href="https://bimprofessionals.community/question/">
+<link rel="canonical" href="https://bimprofessionals.community/question.html">
 <meta property="og:title" content="Question | BIM Q&A | BIM Professionals Community">
 <meta property="og:description" content="A BIM question with voted and accepted answers from the community.">
 <meta property="og:type" content="website">
@@ -116,8 +116,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -137,13 +139,15 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, id = B.qs('id');
   const q = () => B.list('questions').find(x => x.id === id) || B.D.questions.find(x => x.id === id);
   const vote = k => B.get('votes', {})[k] || 0;
+  const others = k => B.aggCount('votes', k, 1) - B.aggCount('votes', k, -1);
   function voteBox(key, base, label) {
     const v = vote(key);
-    return '<div class="vote" role="group" aria-label="Vote on this ' + label + '"><button type="button" data-vote="' + key + '" data-dir="1" aria-pressed="' + (v === 1) + '" aria-label="Upvote">' + B.icon('up') + '</button><b>' + (base + v) + '</b><button type="button" data-vote="' + key + '" data-dir="-1" aria-pressed="' + (v === -1) + '" aria-label="Downvote">' + B.icon('down') + '</button></div>';
+    return '<div class="vote" role="group" aria-label="Vote on this ' + label + '"><button type="button" data-vote="' + key + '" data-dir="1" aria-pressed="' + (v === 1) + '" aria-label="Upvote">' + B.icon('up') + '</button><b>' + ((Number(base) || 0) + others(key) + v) + '</b><button type="button" data-vote="' + key + '" data-dir="-1" aria-pressed="' + (v === -1) + '" aria-label="Downvote">' + B.icon('down') + '</button></div>';
   }
   if (!sessionStorage.getItem('viewed:' + id)) { sessionStorage.setItem('viewed:' + id, 1); B.upd('views', {}, m => { m[id] = (m[id] || 0) + 1; return m; }); }
   function render() {
@@ -157,17 +161,17 @@
       '<div class="row"><span class="tag">' + B.esc(Q.cat) + '</span><span class="tag">' + B.esc(Q.level) + '</span>' + (Q.sw ? '<span class="tag tag--kind">' + B.esc(Q.sw + (Q.ver ? ' ' + Q.ver : '')) + '</span>' : '') + (Q.tags || []).filter(t => t !== Q.cat).map(t => '<span class="tag">' + B.esc(t) + '</span>').join('') + '</div>' +
       '<p class="post__body" style="font-size:var(--text-lead)">' + B.esc(Q.body) + '</p>' +
       (Q.code ? '<pre class="codeblock"><code>' + B.esc(Q.code) + '</code></pre>' : '') +
-      (Q.shot ? '<figure class="qshot"><img src="' + Q.shot + '" alt="Screenshot attached to the question"><figcaption class="small muted">Screenshot from the asker</figcaption></figure>' : '') +
-      '<div class="row row--between">' + B.byline(Q.by, 'Asked ' + B.timeAgo(B.tsOf(Q)) + ', ' + ((Q.views || 0) + (B.get('views', {})[Q.id] || 0)) + ' views') +
-      '<div class="row"><button class="btn btn--quiet btn--sm" type="button" id="save-q" aria-pressed="' + saved + '">' + B.icon('bookmark') + (saved ? 'Saved' : 'Save') + '</button>' + (Q.by !== 'me' ? '<button class="btn btn--ghost btn--sm" type="button" data-report="' + Q.id + '" data-by="' + Q.by + '">' + B.icon('flag') + 'Report</button>' : '') + '</div></div></div></article>';
+      (Q.shot ? '<figure class="qshot"><img src="' + B.esc(B.safeUrl(Q.shot)) + '" alt="Screenshot attached to the question"><figcaption class="small muted">Screenshot from the asker</figcaption></figure>' : '') +
+      '<div class="row row--between">' + B.byline(Q.by, 'Asked ' + B.timeAgo(B.tsOf(Q)) + ', ' + ((Number(Q.views) || 0) + B.agg('views', Q.id) + (B.get('views', {})[Q.id] || 0)) + ' views') +
+      '<div class="row"><button class="btn btn--quiet btn--sm" type="button" id="save-q" aria-pressed="' + saved + '">' + B.icon('bookmark') + (saved ? 'Saved' : 'Save') + '</button>' + (Q.by !== 'me' ? '<button class="btn btn--ghost btn--sm" type="button" data-report="' + Q.id + '" data-by="' + B.esc(Q.by) + '">' + B.icon('flag') + 'Report</button>' : '') + '</div></div></div></article>';
     const acc = B.get('accepted', {});
     const isAcc = a => acc[Q.id] ? acc[Q.id] === a.id : !!a.accepted;
-    const as = B.list('answers').filter(a => a.q === Q.id).sort((a, b) => (isAcc(b) - isAcc(a)) || ((b.votes || 0) + vote('a:' + b.id)) - ((a.votes || 0) + vote('a:' + a.id)));
+    const as = B.list('answers').filter(a => a.q === Q.id).sort((a, b) => (isAcc(b) - isAcc(a)) || ((b.votes || 0) + others('a:' + b.id) + vote('a:' + b.id)) - ((a.votes || 0) + others('a:' + a.id) + vote('a:' + a.id)));
     B.$('#ans-h').textContent = as.length ? B.plural(as.length, 'answer') : 'No answers yet';
     B.$('#answers').innerHTML = as.length ? as.map(a => '<article class="answer' + (isAcc(a) ? ' is-accepted' : '') + '" id="' + a.id + '">' + voteBox('a:' + a.id, a.votes || 0, 'answer') +
       '<div class="stack-md">' + (isAcc(a) ? '<span class="badge badge--ok" style="justify-self:start">' + B.icon('check') + 'Accepted answer</span>' : '') + (B.get('admin:disputed', []).includes(a.id) ? '<p class="note small">Moderator note: a technical claim in this answer is being checked. Test it on a copy of your model first.</p>' : '') +
       '<p class="post__body">' + B.esc(a.body) + '</p>' + (a.code ? '<pre class="codeblock"><code>' + B.esc(a.code) + '</code></pre>' : '') + '<div class="row row--between">' + B.byline(a.by, 'Answered ' + B.timeAgo(B.tsOf(a))) +
-      (a.by !== 'me' ? '<button class="btn btn--ghost btn--xs" type="button" data-report="' + a.id + '" data-by="' + a.by + '" data-kind="Answer">Report</button>' : '') +
+      (a.by !== 'me' ? '<button class="btn btn--ghost btn--xs" type="button" data-report="' + a.id + '" data-by="' + B.esc(a.by) + '" data-kind="Answer">Report</button>' : '') +
       (Q.by === 'me' ? '<button class="btn btn--sm ' + (isAcc(a) ? '' : 'btn--quiet') + '" type="button" data-accept="' + a.id + '">' + (isAcc(a) ? 'Accepted' : 'Accept this answer') + '</button>' : '') + '</div></div></article>').join('') :
       '<div class="empty"><h3>Be the first to answer</h3><p>A clear first answer gets read by everyone who finds this question later.</p></div>';
     const rel = B.list('questions').filter(x => x.id !== Q.id && (x.cat === Q.cat || (x.tags || []).some(t => (Q.tags || []).includes(t)))).slice(0, 5);
@@ -193,6 +197,7 @@
   render();
   B.on(k => { if (/answers|votes|accepted|bookmarks|questions|examples|user|admin:/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

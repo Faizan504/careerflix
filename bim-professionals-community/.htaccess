@@ -1,0 +1,42 @@
+# BIM Professionals Community on Hostinger (LiteSpeed / Apache)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# To force https, turn on "Force HTTPS" in hPanel (Websites > Security > SSL), or remove the # from the next three lines
+# RewriteCond %{HTTPS} !=on
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# the short addresses from the website scope
+RewriteRule ^bim-jobs/?$ /jobs.html [R=301,L]
+RewriteRule ^bim-resume-builder/?$ /resume-builder.html [R=301,L]
+RewriteRule ^bim-resume-score/?$ /cv-score.html [R=301,L]
+RewriteRule ^bim-portfolio-builder/?$ /portfolio-builder.html [R=301,L]
+RewriteRule ^bim-interview-questions/?$ /interview-prep.html [R=301,L]
+RewriteRule ^revit-shortcuts/?$ /tool-shortcuts.html [R=301,L]
+RewriteRule ^bim-learning/?$ /learning.html [R=301,L]
+RewriteRule ^bim-assessments/?$ /assessments.html [R=301,L]
+RewriteRule ^bim-qa/?$ /questions.html [R=301,L]
+RewriteRule ^bim-execution-plan-template/?$ /tool-bep.html [R=301,L]
+RewriteRule ^bim-coordination-checklist/?$ /tool-coordination.html [R=301,L]
+RewriteRule ^bim-professionals/?$ /professionals.html [R=301,L]
+RewriteRule ^bim-community-groups/?$ /groups.html [R=301,L]
+# short page addresses: /jobs opens jobs.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([A-Za-z0-9-]+)$ $1.html [L]
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "same-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

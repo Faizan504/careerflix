@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resume builder | BIM Professionals Community</title>
 <meta name="description" content="Build a BIM resume with templates for every career stage, see it update live and print it to PDF.">
-<link rel="canonical" href="https://bimprofessionals.community/bim-resume-builder/">
+<link rel="canonical" href="https://bimprofessionals.community/resume-builder.html">
 <meta property="og:title" content="Resume builder | BIM Professionals Community">
 <meta property="og:description" content="Build a BIM resume with templates for every career stage, see it update live and print it to PDF.">
 <meta property="og:type" content="website">
@@ -138,8 +138,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -159,6 +161,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, f = B.$('#rf');
   const TPL = [['ats', 'ATS friendly'], ['modern', 'Modern'], ['sidebar', 'Sidebar'], ['technical', 'Technical'], ['executive', 'Executive']];
@@ -208,6 +211,7 @@
   B.$('#demo').addEventListener('click', () => { const id = cv.id, tpl = cv.tpl; cv = { id, tpl, name: 'Sample Candidate', headline: 'Senior BIM Coordinator, MEP', email: 'sample.candidate@example.com', phone: '+971 50 000 0000', location: 'Dubai, UAE', link: 'example.com/portfolio', summary: 'BIM coordinator with 8 years on hospital, airport and data-centre projects. Runs weekly clash workshops on federated models and works to ISO 19650 and the project BEP.', jobs: [{ role: 'Senior BIM Coordinator', co: 'Sample Engineering Ltd, Dubai', from: 'Mar 2021', to: 'Present', bullets: 'Coordinated six disciplines on a 400-bed hospital, 12 floors\nResolved 1,800 clashes before site mobilisation\nBuilt Dynamo graphs that saved 40 hours per drawing issue' }, { role: 'BIM Modeller', co: 'Example Consultants, Mumbai', from: 'Jun 2017', to: 'Feb 2021', bullets: 'Modelled MEP services for metro stations in Revit\nExported and checked IFC for coordination' }], software: 'Revit, Navisworks, Dynamo, AutoCAD, BIM 360', skills: 'Clash detection, ISO 19650, BEP, CDE workflows, COBie', education: 'Bachelor of Engineering, Mechanical', certs: 'Autodesk Certified Professional, Revit for Mechanical Design', projects: 'Hospital, 400 beds, Dubai\nMetro stations, 6 km viaduct, Mumbai' }; fillForm(); preview(); });
   fillForm(); preview();
 })();
+});
 </script>
 </body>
 </html>

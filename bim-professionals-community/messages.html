@@ -116,8 +116,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -137,6 +139,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC;
   if (!B.user()) { B.$('#mv').innerHTML = '<div class="empty"><h2 class="h-sm">Join to message members</h2><p>Messages stay between you and the other member. Contact details are never shown.</p><a class="btn btn--sm" href="join.html">Join free</a></div>'; B.$('#who').disabled = true; B.on(k => { if (k === 'user') location.reload(); }); return; }
@@ -157,7 +160,7 @@
     Object.entries(map).forEach(([k, t]) => {
       t.blocked = bl.includes(t.with);
       const started = t.msgs.length && t.msgs[0].me;
-      t.request = !started && !t.accepted && !acc.includes(t.with) && !fol.includes(t.with) && !t.msgs.some(m => m.me);
+      t.request = t.msgs.length > 0 && !started && !t.accepted && !acc.includes(t.with) && !fol.includes(t.with) && !t.msgs.some(m => m.me);
       t.filtered = t.request && (priv === 'none' || (priv === 'groups' && !shares(t.with)));
       if (del.includes(k)) delete map[k];
     });
@@ -185,8 +188,8 @@
     let body;
     if (th.blocked) body = '<div class="chat__log"><p class="small muted">You blocked this member. They cannot message you, see that you blocked them, or find your posts in their feed. Unblock to read the conversation again.</p></div><div></div>';
     else {
-      body = '<div class="chat__log" id="log">' + (th.msgs.length ? th.msgs.map(m => '<div class="bubble' + (m.me ? ' me' : '') + '">' + B.esc(m.body) + '<small>' + B.timeAgo(m.ts) + (m.me ? ', kept in this preview' : '') + '</small></div>').join('') : '<p class="small muted">Say hello. Introduce yourself and why you are getting in touch.</p>') +
-        (th.msgs.some(m => m.me) ? '<p class="small muted" style="align-self:center;text-align:center">Replies arrive once messaging is connected to the live platform. Nothing was sent.</p>' : '') + '</div>';
+      body = '<div class="chat__log" id="log">' + (th.msgs.length ? th.msgs.map(m => '<div class="bubble' + (m.me ? ' me' : '') + '">' + B.esc(m.body) + '<small>' + B.timeAgo(m.ts) + (m.me && !B.live() ? ', kept in this preview' : '') + '</small></div>').join('') : '<p class="small muted">Say hello. Introduce yourself and why you are getting in touch.</p>') +
+        (th.msgs.some(m => m.me) && (!B.live() || th.ex || p.ex) ? '<p class="small muted" style="align-self:center;text-align:center">' + (B.live() ? 'This is an example member, so nobody will reply.' : 'Replies arrive once messaging is connected to the live platform. Nothing was sent.') + '</p>' : '') + '</div>';
       body += th.request ? '<div class="chat__send" style="grid-template-columns:minmax(0,1fr) auto auto"><p class="small">' + B.esc(B.label(p)) + ' wants to message you. Accept to reply; decline to remove the request.</p><button class="btn btn--sm" type="button" data-do="accept">Accept</button><button class="btn btn--quiet btn--sm" type="button" data-do="delete">Decline</button></div>' :
         '<form class="chat__send" id="send" novalidate><label class="visually-hidden" for="msg">Message</label><input class="input" id="msg" name="body" placeholder="Write a message" maxlength="1000" autocomplete="off"><button class="btn" type="submit">' + B.icon('send') + 'Send</button></form>';
     }
@@ -213,6 +216,7 @@
   });
   render(); B.on(k => { if (/threads|examples|blocked|msgAccepted|msgDeleted|msgPrivacy|followPeople/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

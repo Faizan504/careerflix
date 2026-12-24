@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revit family library | BIM tools</title>
 <meta name="description" content="Curated Revit families with a stated licence, Revit version and vetting result. Submit your own families for review.">
-<link rel="canonical" href="https://bimprofessionals.community/tool-families/">
+<link rel="canonical" href="https://bimprofessionals.community/tool-families.html">
 <meta property="og:title" content="Revit family library | BIM tools">
 <meta property="og:description" content="Curated Revit families with a stated licence, Revit version and vetting result. Submit your own families for review.">
 <meta property="og:type" content="website">
@@ -130,8 +130,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -151,6 +153,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, e = B.esc;
   const VET = ['The licence allows reuse and is stated', 'Opens in the stated Revit version without warnings', 'Reference planes named and geometry locked to them', 'Parameters follow the content standard and flex without errors', 'No imported CAD or images inside the family', 'Tested in a project at coarse, medium and fine detail'];
@@ -173,10 +176,11 @@
     const kb = file.size / 1024;
     B.upd('my:resources', [], l => [{ id: B.uid('r'), title: f.title.value.trim(), cat: 'Revit families', software: 'Revit', version: f.version.value, licence: f.licence.value, vetted: false, desc: f.desc.value.trim(), ftype: 'RFA', size: kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.max(1, Math.round(kb)) + ' KB', by: 'me', ts: B.now(), downloads: 0, rating: 0, ratings: 0, status: 'Pending vetting' }].concat(l));
     B.$('#fam-dialog').close(); B.$('#fl-ok').checked = false; render();
-    B.toast('Submitted. It is in the moderators\' vetting queue. Nothing was uploaded in this preview.');
+    B.toast(B.live() ? 'Submitted. Moderators review it before it appears in the library. File upload comes with the full platform, so only the details are sent.' : 'Submitted. It is in the moderators\' vetting queue. Nothing was uploaded in this preview.');
   });
   render(); B.on(k => { if (/resources|examples/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

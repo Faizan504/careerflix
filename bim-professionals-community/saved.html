@@ -74,7 +74,7 @@
 </header>
 <main id="main">
 <section class="page-head">
-  <div class="container"><h1>Bookmarks</h1><p class="lead">Everything you saved: posts, questions, resources, tutorials and jobs. Kept on this device in the preview; on the live platform they follow your account.</p></div>
+  <div class="container"><h1>Bookmarks</h1><p class="lead">Everything you saved: posts, questions, resources, tutorials and jobs. <span data-live-text="They follow your account on every device.">Kept on this device in the preview; on the live platform they follow your account.</span></p></div>
 </section>
 <section class="container layout page-end" id="bv">
   <aside class="aside" aria-label="Filter bookmarks"><div><h2>Show</h2><div class="filter-list" id="kinds"></div></div></aside>
@@ -113,8 +113,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -134,6 +136,7 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/careers.js"></script>
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, C = B.careers;
   if (!B.user()) { B.$('#bv').innerHTML = '<div class="empty"><h2 class="h-sm">Join to save things</h2><p>Use Save on posts, questions, resources, tutorials and jobs, and they collect here.</p><a class="btn btn--sm" href="join.html">Join free</a></div>'; return; }
@@ -159,6 +162,7 @@
   B.$('#list').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; if (b.dataset.job) B.upd('savedJobs', [], l => l.filter(x => x !== b.dataset.rm)); else B.upd('bookmarks', [], l => l.filter(x => x.id !== b.dataset.rm)); });
   render(); B.on(k => { if (/bookmarks|savedJobs|examples/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

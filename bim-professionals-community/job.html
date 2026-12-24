@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job | BIM Professionals Community</title>
 <meta name="description" content="A BIM role with its salary, skills, your explained match and how to apply.">
-<link rel="canonical" href="https://bimprofessionals.community/job/">
+<link rel="canonical" href="https://bimprofessionals.community/job.html">
 <meta property="og:title" content="Job | BIM Professionals Community">
 <meta property="og:description" content="A BIM role with its salary, skills, your explained match and how to apply.">
 <meta property="og:type" content="website">
@@ -88,7 +88,7 @@
     <div class="field"><label for="ap-note">Short note to the employer</label><textarea class="input" id="ap-note" name="note" maxlength="800" placeholder="Two or three lines on why this role fits your work."></textarea></div>
     <label class="check"><input type="checkbox" name="share"> Share my email and phone with this employer only</label>
     <p class="status" role="status"></p>
-    <div class="row"><button class="btn" type="submit">Apply</button><span class="small muted">Nothing was sent: this preview records the application so you can track it. Your profile is never added to an employer database without your consent.</span></div>
+    <div class="row"><button class="btn" type="submit">Apply</button><span class="small muted" data-live-text="The employer sees what you choose to send. Your profile is never added to an employer database without your consent.">Nothing was sent: this preview records the application so you can track it. Your profile is never added to an employer database without your consent.</span></div>
   </form>
 </dialog>
 
@@ -120,8 +120,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -141,6 +143,7 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/careers.js"></script>
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, C = B.careers, id = B.qs('id');
   function render() {
@@ -174,13 +177,14 @@
     e.preventDefault(); const f = e.target;
     const j = C.jobs().find(x => x.id === id) || {};
     const pf = B.$$('input[name=pf]:checked', f).map(x => x.value);
-    B.upd('applications', [], l => l.concat({ id: B.uid('ap'), job: id, cv: f.cv.value, cvName: f.cv.selectedOptions[0].text, portfolio: pf, note: f.note.value, share: f.share.checked, ts: B.now(), status: 'Applied', history: [{ s: 'Applied', ts: B.now() }] }));
+    B.upd('applications', [], l => l.concat({ id: B.uid('ap'), job: id, cv: f.cv.value, cvName: f.cv.selectedOptions[0].text, portfolio: pf, note: f.note.value, share: f.share.checked, contact: f.share.checked && B.user() ? B.user().email : '', ts: B.now(), status: 'Applied', history: [{ s: 'Applied', ts: B.now() }] }));
     B.notify('jobs', 'You applied for ' + j.title + ' at ' + B.company(j.co).name + '. Status changes show here.', 'my-jobs.html');
     B.$('#apply-dialog').close(); B.toast('Applied. Track it on your applications page.');
   });
   render();
   B.on(k => { if (/applications|savedJobs|examples|user|profile/.test(k)) render(); });
 })();
+});
 </script>
 </body>
 </html>

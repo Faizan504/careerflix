@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Responsibility matrix (RACI) | BIM tools</title>
 <meta name="description" content="Generate an editable responsibility (RACI) matrix for your disciplines and information tasks.">
-<link rel="canonical" href="https://bimprofessionals.community/tool-raci/">
+<link rel="canonical" href="https://bimprofessionals.community/tool-raci.html">
 <meta property="og:title" content="Responsibility matrix (RACI) | BIM tools">
 <meta property="og:description" content="Generate an editable responsibility (RACI) matrix for your disciplines and information tasks.">
 <meta property="og:type" content="website">
@@ -118,8 +118,10 @@
       <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
       <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
     </div>
-    <p class="small muted">Preview build: your account is kept in this browser only. Nothing is sent.</p>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
     <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
   </form>
 </dialog>
@@ -139,6 +141,7 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+BPC.ready(function () {
 (function () {
   const B = BPC, K = 'tool:raci', CYC = ['', 'R', 'A', 'C', 'I'];
   const START = { parties: ['Client', 'Lead appointed party', 'Architect', 'Structural', 'MEP', 'Contractor'], tasks: ['Write exchange information requirements', 'Author the BEP', 'Set up the CDE', 'Produce the MIDP', 'Federate models weekly', 'Run clash detection', 'Resolve clashes in own model', 'Approve information for sharing', 'Deliver COBie at handover'], cells: {} };
@@ -162,6 +165,7 @@
   B.$('#reset').addEventListener('click', () => { if (confirm('Reset the matrix to the starter tasks?')) save(JSON.parse(JSON.stringify(START))); });
   render();
 })();
+});
 </script>
 </body>
 </html>
