@@ -1,0 +1,3 @@
+# Demo copy for client review: nothing here may be indexed
+User-agent: *
+Disallow: /

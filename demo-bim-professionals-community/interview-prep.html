@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIM interview questions and practice | BIM Professionals Community</title>
+<meta name="description" content="Technical and behavioural BIM interview questions by role, with what a strong answer covers and a practice mode that remembers your progress.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="BIM interview questions and practice | BIM Professionals Community">
+<meta property="og:description" content="Technical and behavioural BIM interview questions by role, with what a strong answer covers and a practice mode that remembers your progress.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f8f9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f08a3c%22%20d%3D%22M16%204%2027%2010%2016%2016%205%2010z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%231b2a4a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%20d%3D%22M5%2010v12l11%206%2011-6V10M16%2016v12%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-tool="interview-prep">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7h16v-7M12 3v12M7 8l5-5 5 5"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.7-6-11a6 6 0 0 1 12 0c0 5.3-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.6M17.5 14.5A5 5 0 0 1 21 19"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="index.html" aria-label="BIM Professionals Community, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="m-a" d="M16 4 27 10 16 16 5 10z"/><path class="m-o" d="M5 10v12l11 6 11-6V10M16 16v12"/></svg><span>BIM Professionals<span class="wordmark__long"> Community</span></span></a>
+    <nav class="nav__links" aria-label="Main"><a href="professionals.html">Professionals</a><a href="feed.html">Feed</a><a href="questions.html">Q&amp;A</a><a href="jobs.html">Jobs</a><a href="tools.html" aria-current="page">Free tools</a><a href="learning.html">Learning</a><a href="events.html">Events</a>
+      <details class="more"><summary>More</summary><div class="dropdown"><a href="challenges.html">Challenges</a><a href="groups.html">Groups</a><a href="resources.html">BIM resources</a><a href="companies.html">Companies</a><a href="assessments.html">Assessments</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="about.html">About us</a><a href="employers.html">For employers</a><a href="contact.html">Contact</a></div></details>
+    </nav>
+    <div class="nav__act">
+      <button class="icon-btn" type="button" data-open-search aria-label="Search the community (Ctrl K)"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <div class="nav__act" id="account"><a class="signin" href="join.html#signin">Sign in</a><a class="btn btn--sm btn--join" href="join.html">Join free</a></div>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="All sections"><ul class="container"><li><a href="professionals.html">Professionals</a></li><li><a href="feed.html">Feed</a></li><li><a href="questions.html">Q&amp;A</a></li><li><a href="jobs.html">Jobs</a></li><li><a href="tools.html">Free tools</a></li><li><a href="learning.html">Learning</a></li><li><a href="events.html">Events</a></li><li><a href="challenges.html">Challenges</a></li><li><a href="groups.html">Groups</a></li><li><a href="resources.html">BIM resources</a></li><li><a href="companies.html">Companies</a></li><li><a href="assessments.html">Assessments</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="features.html">Features</a></li><li><a href="about.html">About us</a></li><li><a href="employers.html">For employers</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="tools.html">Free tools</a></li><li>Interview preparation</li></ol></nav>
+    <h1 style="margin-top:var(--space-md)">BIM interview preparation</h1>
+    <p class="lead" style="margin-top:var(--space-md)">Questions BIM interviewers ask, by role. Say your answer out loud first, then open what a strong answer covers and mark how you did. Your ratings and notes stay in this browser.</p>
+  </div>
+</section>
+<section class="container layout page-end">
+  <aside class="aside stack-md" aria-label="Filter questions">
+    <div class="field"><label for="ip-role">Role</label><select class="input" id="ip-role"></select></div>
+    <div><h2>Type</h2><div class="filter-list" id="ip-type"></div></div>
+    <div><h2>Show</h2><div class="filter-list" id="ip-state"></div></div>
+    <div class="card card--tint stack-sm"><h2 class="card__title">Practice drill</h2><p class="small muted">One random question at a time with a two-minute timer.</p><button class="btn btn--sm" type="button" id="drill">Start a drill</button></div>
+  </aside>
+  <div class="stack-md">
+    <div class="card meter" id="ip-prog"></div>
+    <ol class="stack-md" id="ip-list"></ol>
+  </div>
+</section>
+<dialog class="modal modal--wide" id="drill-dialog" aria-labelledby="dr-q"><div class="modal__in" id="drill-body"></div></dialog>
+
+</main>
+<footer class="foot">
+  <div class="container">
+    <div class="foot__mast"><p class="foot__word">BIM Professionals Community</p><p class="foot__tag">Connect. Learn. Build. Grow.</p></div>
+    <nav class="foot__cols" id="site-map" aria-label="Site map"><div><h3>Identity</h3><ul><li><a href="profile.html?id=me" data-k="edit profile">Your BIM profile</a></li><li><a href="portfolio-builder.html" data-k="projects images">Portfolio builder</a></li><li><a href="professionals.html" data-k="directory people">Explore professionals</a></li><li><a href="profile-checker.html" data-k="completeness">Profile checker</a></li><li><a href="settings.html" data-k="visibility consent">Privacy settings</a></li></ul></div><div><h3>Community</h3><ul><li><a href="feed.html" data-k="posts polls">Community feed</a></li><li><a href="questions.html" data-k="questions answers">BIM Q&amp;A</a></li><li><a href="groups.html" data-k="regional software discipline">Groups</a></li><li><a href="events.html" data-k="webinars workshops">Events</a></li><li><a href="challenges.html" data-k="leaderboard">Challenges</a></li><li><a href="messages.html" data-k="inbox">Messages</a></li></ul></div><div><h3>Learning</h3><ul><li><a href="learning.html" data-k="courses paths tutorials">Learning hub</a></li><li><a href="assessments.html" data-k="tests results">Assessments</a></li><li><a href="resources.html" data-k="templates families">BIM resources</a></li><li><a href="tool-dictionary.html" data-k="terms glossary">BIM dictionary</a></li><li><a href="tool-standards.html" data-k="iso 19650 pas 1192">Standards comparison</a></li></ul></div><div><h3>Career</h3><ul><li><a href="jobs.html" data-k="vacancies">BIM jobs</a></li><li><a href="my-jobs.html" data-k="saved jobs">Applications and alerts</a></li><li><a href="resume-builder.html" data-k="cv">Resume builder</a></li><li><a href="cv-score.html" data-k="cv analyzer">Resume score</a></li><li><a href="salary-explorer.html" data-k="pay">Salary explorer</a></li><li><a href="employers.html" data-k="hiring">For employers</a></li></ul></div><div><h3>Tools</h3><ul><li><a href="tools.html" data-k="utilities">All free tools</a></li><li><a href="tool-bep.html" data-k="execution plan">BEP template</a></li><li><a href="tool-coordination.html" data-k="clash meeting">Coordination checklist</a></li><li><a href="tool-shortcuts.html" data-k="keyboard">Revit shortcuts</a></li><li><a href="tool-quantity.html" data-k="concrete rebar">Quantity calculator</a></li></ul></div></nav>
+    <div class="foot__legal">
+      <span>Live figures copied from bimprofessionals.community on 14 December 2026. Example content is marked and can be hidden.</span>
+      <span class="foot__links"><a href="about.html">About</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="trust.html#guidelines">Community rules</a><a href="trust.html#privacy">Privacy</a><a href="trust.html#terms">Terms</a><a href="trust.html#deletion">Data deletion</a><a href="trust.html#copyright">Copyright</a><a href="sitemap.html">Site map</a><a href="scope.html">Scope coverage</a></span>
+    </div>
+    
+  </div>
+</footer>
+<div class="preview-pill" id="preview-pill"><span>Showing example content for design review</span><button type="button">Hide examples</button></div>
+<dialog class="modal gsearch" id="search-dialog" aria-label="Search">
+  <div class="modal__in">
+    <div class="gsearch__box"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="gsearch-input" type="search" placeholder="Search questions, people, jobs, tools, terms" aria-label="Search" autocomplete="off"><kbd>Esc</kbd></div>
+    <div class="gresults" id="gsearch-results" role="listbox" aria-label="Results"></div>
+  </div>
+</dialog>
+<dialog class="modal" id="join-dialog" aria-labelledby="join-title">
+  <form class="modal__in" id="join-quick" novalidate>
+    <div class="modal__head"><h2 id="join-title">Join the community</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="muted" id="join-why">Join to take part. It is free for professionals.</p>
+    <div class="form-grid">
+      <div class="field full"><label for="jq-name">Full name</label><input class="input" id="jq-name" name="name" autocomplete="name" required></div>
+      <div class="field full"><label for="jq-email">Email</label><input class="input" id="jq-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="jq-disc">Discipline</label><select class="input" id="jq-disc" name="disc"><option value="arc">Architecture</option><option value="str">Structural</option><option value="mep">MEP</option><option value="inf">Civil / Infrastructure</option><option value="crd">Coordination</option><option value="mgr">BIM Management</option><option value="vdc">Construction / VDC</option><option value="fm">Facilities / Operations</option><option value="cmp">Computational Design</option></select></div>
+      <div class="field"><label for="jq-country">Country</label><input class="input" id="jq-country" name="country" autocomplete="country-name"></div>
+      <div class="field full"><label for="jq-pw">Password</label><input class="input" id="jq-pw" name="pw" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></div>
+    </div>
+    <p class="small muted">By joining you agree to the <a class="link" href="trust.html#terms">terms</a> and <a class="link" href="trust.html#guidelines">community guidelines</a>.</p>
+    <p class="status" id="join-quick-status" role="status"></p>
+    <div class="row"><button class="btn" type="submit">Join and continue</button><a class="link small" href="join.html#signin">I already have an account</a></div>
+  </form>
+</dialog>
+<dialog class="modal" id="report-dialog" aria-labelledby="report-title">
+  <form class="modal__in" id="report-form" novalidate>
+    <div class="modal__head"><h2 id="report-title">Report to the moderators</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="small muted">You are reporting: <b id="report-what"></b></p>
+    <fieldset class="stack-sm" style="border:0;padding:0;margin:0"><legend class="label" style="font-weight:600">Why?</legend>
+      <label class="check"><input type="radio" name="reason" value="Spam or advertising"> Spam or advertising</label><label class="check"><input type="radio" name="reason" value="Harassment or abuse"> Harassment or abuse</label><label class="check"><input type="radio" name="reason" value="Misinformation or unsafe technical advice"> Misinformation or unsafe technical advice</label><label class="check"><input type="radio" name="reason" value="Unauthorised or confidential content"> Unauthorised or confidential content</label><label class="check"><input type="radio" name="reason" value="Fake job or employer"> Fake job or employer</label><label class="check"><input type="radio" name="reason" value="Something else"> Something else</label>
+    </fieldset>
+    <div class="field"><label for="report-detail">Anything the moderators should know (optional)</label><textarea class="input" id="report-detail" name="detail" maxlength="600"></textarea></div>
+    <div class="row"><button class="btn" type="submit">Send report</button><span class="small muted">Your name is not shown to the person you report.</span></div>
+  </form>
+</dialog>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+BPC.ready(function () {
+(function () {
+  const B = BPC, D = B.D, e = B.esc;
+  const ALL = 'all';
+  const Q = [
+    ['families', 'Technical', ['modeller', 'specialist', 'cad'], 'What is the difference between system, loadable and in-place families, and when would you avoid in-place?', ['System families such as walls, floors and roofs live only in the project', 'Loadable families are separate .rfa files you can reuse and version', 'In-place families are one-off geometry inside the project', 'Avoid in-place for anything repeated: they bloat the model and schedule badly', 'Give an example where you replaced in-place elements with a proper family']],
+    ['params', 'Technical', ['modeller', 'specialist'], 'When do you use a type parameter and when an instance parameter?', ['Type parameters change every element of that type, such as a standard door width', 'Instance parameters vary element by element, such as a mark or an offset', 'Too many instance parameters make families hard to control', 'Mention how the choice shows up in schedules and type catalogues']],
+    ['templates', 'Technical', ['modeller', 'specialist', 'coordinator'], 'How would you set up a view template for coordination views?', ['Filters by system or discipline with clear colours', 'Detail level, phase and view range set once', 'How linked models display', 'Which properties the template controls and which it leaves free', 'Applying it to many views and keeping it under version control']],
+    ['health', 'Technical', ['specialist', 'manager'], 'How do you keep a Revit model healthy over a long project?', ['Review warnings regularly and give them owners', 'Avoid imported CAD inside families and limit in-place elements', 'Purge unused content carefully, after checking what is still needed', 'Audit and compact the central model on a schedule', 'Unload links and worksets you do not need, and keep views tidy']],
+    ['priority', 'Technical', ['coordinator', 'vdc'], 'How do you decide which clash tests to run first?', ['Use the clash matrix agreed in the BEP', 'Start where changes cost most: structure against main services routes', 'Test by system pairs with search sets, not whole files', 'Agree tolerances so the report shows real problems', 'Line up the run with each model drop so results are current']],
+    ['refuse', 'Technical', ['coordinator'], 'A discipline will not fix the clashes assigned to them. What do you do?', ['Check the responsibility matrix in the BEP for who owns the fix', 'Share evidence: viewpoints, the test and the model dates', 'Raise it in the meeting and record the owner and due date in the minutes', 'Escalate through the information manager if it keeps happening']],
+    ['meeting', 'Technical', ['coordinator', 'manager'], 'How do you run a coordination meeting?', ['Send the agenda and the model versions in advance', 'Walk through issues by zone or level, highest impact first', 'Give every issue an owner and a due date', 'Issue the minutes and the updated issue log within a day']],
+    ['ifccheck', 'Technical', ['coordinator', 'infra'], 'What do you check in an IFC before you add it to the federated model?', ['Position against the agreed coordinates and base point', 'Units and the IFC schema version', 'Elements exported to the right IFC classes, not all as proxies', 'Property sets and classification the project asked for', 'File size and geometry that will not slow the federation']],
+    ['bep', 'Technical', ['manager'], 'How do you write a BEP the team actually follows?', ['Pre-appointment to win the work, post-appointment to run it', 'Keep it to decisions specific to this project', 'A responsibility matrix everyone has signed up to', 'Naming, CDE workflow and exchange formats agreed up front', 'An onboarding session and audits against it']],
+    ['cde', 'Technical', ['manager'], 'How would you set up a CDE for a new project?', ['Work in progress, shared, published and archived states', 'Permissions by task team', 'Naming and metadata such as status and revision', 'Approval workflow before information is shared or published', 'Training, and an audit trail you actually review']],
+    ['kpi', 'Technical', ['manager'], 'How do you show that BIM is working on a project?', ['Pick measures before the project starts', 'Warning and audit trends per model', 'Clash closure rate and time to close', 'Information delivered against the MIDP dates', 'Report monthly and act on what you find']],
+    ['lod500', 'Technical', ['manager', 'asset'], 'A client asks for "LOD 500 at handover". What questions do you ask?', ['What the information is for: which operations and which systems', 'LOD 500 in the BIMForum specification means field-verified, so who verifies on site?', 'Which assets need which data: agree the level of information need per asset', 'How it maps to their asset information requirements or COBie']],
+    ['dynsafe', 'Technical', ['computational'], 'How do you make a Dynamo graph safe for other people to run?', ['Group and label inputs, and run it from Dynamo Player', 'Document package names and versions', 'Test on a copy of a model first', 'Add notes for what it changes and how to undo it', 'Keep a sample model to retest after Revit upgrades']],
+    ['python', 'Technical', ['computational'], 'When would you choose Python or the Revit API over Dynamo nodes?', ['Complex loops and conditions that get messy as nodes', 'Speed on large models', 'Functions no node exposes', 'Error handling and logging', 'Tools people run every day, packaged as buttons with pyRevit']],
+    ['site4d', 'Technical', ['vdc'], 'What makes a 4D sequence useful to the site team?', ['Activities at a level of detail they plan at', 'Cranes, hoists, laydown and access shown, not only the permanent works', 'Look-ahead windows that match their planning meetings', 'Kept current when the programme changes', 'Visuals a foreman can read in a minute']],
+    ['corridor', 'Technical', ['infra'], 'How do you coordinate a corridor model with utilities and structures?', ['One agreed coordinate system and survey datum', 'Export corridor solids for coordination, not only surfaces', 'Clearance tests between pipe networks and structures', 'Track design versions so everyone tests against the same alignment']],
+    ['handover', 'Technical', ['asset'], 'What usually goes wrong with handover data, and how do you prevent it?', ['Requirements arrive late, so define them at the start', 'Check data at every stage, not only at the end', 'Consistent naming and classification across contractors', 'Make it clear who supplies manufacturer data', 'Test an import into the CAFM system before handover']],
+    ['xrefs', 'Technical', ['cad'], 'How do you manage external references across a project team?', ['A fixed folder structure everyone uses', 'Overlay rather than attach where nesting would cause loops', 'Relative paths so folders can move', 'Bind or eTransmit when issuing', 'Check reference status before every issue']],
+    ['story', 'Behavioural', ALL, 'Tell me about a coordination problem you solved.', ['Situation in two sentences: project, stage, who was involved', 'What you did, not what the team did', 'A number for the result: clashes, days, cost or rework', 'What you would do the same way next time']],
+    ['pushback', 'Behavioural', ALL, 'Describe a time you pushed back on a deadline or a request.', ['Why the request was a problem, with facts', 'How you offered an alternative', 'How you kept the relationship', 'The outcome']],
+    ['teach', 'Behavioural', ALL, 'How do you teach a colleague a new workflow?', ['Find out what they already know', 'Show it on their real task, not a demo file', 'Write down the steps they will forget', 'Check back after a week']],
+    ['why', 'Behavioural', ALL, 'Why BIM rather than traditional design or drafting?', ['What you enjoy about information and coordination', 'An example of BIM catching a problem early', 'Where you want to grow next']],
+    ['mistake', 'Behavioural', ALL, 'Tell me about a mistake in a model that reached site or a client.', ['Own it plainly', 'How it was found and fixed', 'What you changed so it cannot happen again', 'Keep it short and move to the lesson']]
+  ];
+  let role = B.get('ip:role', B.qs('role') || ALL), type = 'All', state = 'All';
+  B.$('#ip-role').innerHTML = '<option value="all">Any role</option>' + D.roles.map(r => '<option value="' + r.id + '">' + e(r.title) + '</option>').join('');
+  B.$('#ip-role').value = role;
+  const rate = () => B.get('ip:rate', {}), notes = () => B.get('ip:notes', {});
+  const visible = () => Q.filter(q => (role === ALL || q[2] === ALL || q[2].includes(role)) && (type === 'All' || q[1] === type) && (state === 'All' || (state === 'Not practised' ? !rate()[q[0]] : rate()[q[0]] === state)));
+  function render() {
+    const R = rate(), N = notes(), scope = Q.filter(q => role === ALL || q[2] === ALL || q[2].includes(role));
+    const conf = scope.filter(q => R[q[0]] === 'Confident').length, work = scope.filter(q => R[q[0]] === 'Needs work').length;
+    B.$('#ip-prog').innerHTML = '<div class="row row--between"><h2 class="h-sm">' + conf + ' of ' + scope.length + ' confident</h2><span class="small muted">' + work + ' to work on</span></div><div class="bar"><span style="--v:' + Math.round(conf / scope.length * 100) + '"></span></div>';
+    B.$('#ip-type').innerHTML = ['All', 'Technical', 'Behavioural'].map(k => '<button type="button" data-t="' + k + '" aria-pressed="' + (k === type) + '"><span>' + k + '</span><span class="count">' + (k === 'All' ? scope.length : scope.filter(q => q[1] === k).length) + '</span></button>').join('');
+    B.$('#ip-state').innerHTML = ['All', 'Not practised', 'Needs work', 'Confident'].map(k => '<button type="button" data-s="' + k + '" aria-pressed="' + (k === state) + '"><span>' + k + '</span></button>').join('');
+    const L = visible();
+    B.$('#ip-list').innerHTML = L.length ? L.map(q => '<li class="card iq" id="q-' + q[0] + '"><div class="row row--between"><span class="tag">' + q[1] + '</span>' + (R[q[0]] ? '<span class="badge ' + (R[q[0]] === 'Confident' ? 'badge--ok' : 'badge--warn') + '">' + R[q[0]] + '</span>' : '') + '</div><h2 class="card__title">' + e(q[3]) + '</h2>' +
+      '<details><summary>What a strong answer covers</summary><ul class="small stack-sm" style="margin-top:var(--space-sm)">' + q[4].map(x => '<li>' + e(x) + '</li>').join('') + '</ul></details>' +
+      '<label class="visually-hidden" for="n-' + q[0] + '">Your notes</label><textarea class="input input--sm" id="n-' + q[0] + '" data-note="' + q[0] + '" placeholder="Your example or notes">' + e(N[q[0]] || '') + '</textarea>' +
+      '<div class="row"><span class="small muted">How did you do?</span><button class="btn btn--quiet btn--xs" type="button" data-rate="' + q[0] + '" data-v="Needs work" aria-pressed="' + (R[q[0]] === 'Needs work') + '">Needs work</button><button class="btn btn--quiet btn--xs" type="button" data-rate="' + q[0] + '" data-v="Confident" aria-pressed="' + (R[q[0]] === 'Confident') + '">Confident</button></div></li>').join('') : '<li class="empty"><h3>Nothing in this view</h3><p>Change the filters on the left.</p></li>';
+  }
+  let timer = null;
+  function drill() {
+    const pool = visible().length ? visible() : Q; const q = pool[Math.floor(Math.random() * pool.length)];
+    let left = 120; clearInterval(timer);
+    const body = B.$('#drill-body');
+    body.innerHTML = '<div class="modal__head"><span class="tag">' + q[1] + '</span><button class="icon-btn" type="button" data-close aria-label="Close">' + B.icon('close') + '</button></div><h2 id="dr-q" style="font-size:var(--text-title)">' + e(q[3]) + '</h2><p class="timer" role="timer" aria-live="off"><b id="dr-t">2:00</b> to answer out loud</p><details><summary>What a strong answer covers</summary><ul class="small stack-sm">' + q[4].map(x => '<li>' + e(x) + '</li>').join('') + '</ul></details><div class="row"><button class="btn btn--quiet btn--sm" type="button" data-rate="' + q[0] + '" data-v="Needs work">Needs work</button><button class="btn btn--quiet btn--sm" type="button" data-rate="' + q[0] + '" data-v="Confident">Confident</button><button class="btn btn--sm" type="button" id="next">Next question</button></div>';
+    B.$('[data-close]', body).addEventListener('click', () => B.$('#drill-dialog').close());
+    timer = setInterval(() => { left--; const t = B.$('#dr-t'); if (!t) return clearInterval(timer); t.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); if (left <= 0) { clearInterval(timer); t.textContent = 'Time'; } }, 1000);
+    if (!B.$('#drill-dialog').open) B.$('#drill-dialog').showModal();
+  }
+  B.$('#drill-dialog').addEventListener('close', () => clearInterval(timer));
+  B.$('#ip-role').addEventListener('change', ev => { role = ev.target.value; B.set('ip:role', role); render(); });
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('[data-t]'); if (t) { type = t.dataset.t; render(); }
+    const s = ev.target.closest('[data-s]'); if (s) { state = s.dataset.s; render(); }
+    const r = ev.target.closest('[data-rate]'); if (r) { B.upd('ip:rate', {}, m => { m[r.dataset.rate] = m[r.dataset.rate] === r.dataset.v ? undefined : r.dataset.v; return m; }); if (ev.target.closest('#drill-dialog')) B.toast('Saved: ' + r.dataset.v); }
+    if (ev.target.closest('#drill') || ev.target.closest('#next')) drill();
+  });
+  let nt; document.addEventListener('input', ev => { const n = ev.target.closest('[data-note]'); if (!n) return; clearTimeout(nt); nt = setTimeout(() => B.upd('ip:notes', {}, m => { m[n.dataset.note] = n.value; return m; }), 300); });
+  render(); B.on(k => { if (k === 'ip:rate') render(); });
+})();
+});
+</script>
+</body>
+</html>
