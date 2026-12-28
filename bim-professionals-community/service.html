@@ -129,7 +129,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/agency.js"></script>
 <script src="assets/js/app.js"></script>
-
+<script src="assets/js/bim3d.js"></script>
 <script>
 BPC.ready(function () {
 (function () {
@@ -140,6 +140,7 @@ BPC.ready(function () {
   B.$('#crumb').textContent = s.name;
   const tick = t => '<li>' + B.icon('check') + '<span>' + esc(t) + '</span></li>';
   const roles = s.roles.map(id => (D.roles || []).find(r => r.id === id)).filter(Boolean);
+  let stageEl = null; const KIND3D = { coordination: 'clash', 'scan-to-bim': 'scan', '4d': 'sequence' };
   function render() {
     const sw = s.software.map(x => x.toLowerCase());
     const people = B.allPeople().filter(p => p.isPublic !== false && (p.software || []).some(x => sw.includes(String(x).toLowerCase()))).slice(0, 4);
@@ -160,6 +161,8 @@ BPC.ready(function () {
       '<section class="cols2" style="padding-top:var(--space-3xl)" aria-labelledby="q-h"><div class="stack-md"><h2 id="q-h" class="h-sm">Questions about ' + esc(s.name.toLowerCase()) + '</h2><div class="faq">' + s.faq.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('') + '</div></div>' +
         '<div class="stack-md"><h2 class="h-sm">From the community Q&amp;A</h2>' + (qs.length ? '<ul class="stack-sm">' + qs.map(q => '<li><a class="link" href="question.html?id=' + esc(q.id) + '">' + esc(q.title) + '</a></li>').join('') + '</ul>' : '<p class="muted">No questions on this topic yet.</p>') + '<p><a class="btn btn--quiet btn--sm" href="questions.html#ask">Ask the community, free</a></p></div></section>' +
       (others.length ? '<section style="padding-top:var(--space-3xl)" aria-labelledby="o-h"><h2 id="o-h" class="h-sm" style="margin-bottom:var(--space-lg)">Often combined with</h2><div class="svc-grid">' + others.map(o => '<a class="svc" href="service.html?id=' + o.id + '"><div class="artbox">' + art(o.art, o.name) + '</div><h3>' + esc(o.name) + '</h3><p>' + esc(o.short) + '</p><span class="more-link">Scope and deliverables</span></a>').join('') + '</div></section>' : '');
+    const ph = B.$('#svc .svc-hero > .artbox'), k3 = KIND3D[s.id];
+    if (ph && k3 && window.BIM3D) { if (stageEl) ph.replaceWith(stageEl); else if (BIM3D.mount(ph, k3)) stageEl = ph; }
   }
   render(); B.on(k => { if (/examples|questions|members|profile|pub/.test(k)) render(); });
 })();

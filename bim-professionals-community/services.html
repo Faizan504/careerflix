@@ -82,7 +82,7 @@
       <div class="row"><a class="btn" href="quote.html">Get a quote</a><a class="btn btn--quiet" href="projects.html">See projects</a></div>
       <p class="small muted">The community stays free for professionals. Clients pay only for the services they order.</p>
     </div>
-    <div class="artbox" id="hero-art"></div>
+    <figure class="artbox" id="hero-art" aria-label="3D model of an air handling unit going from LOD 100 to LOD 400"></figure>
   </div>
 </section>
 
@@ -191,12 +191,13 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/agency.js"></script>
 <script src="assets/js/app.js"></script>
-
+<script src="assets/js/bim3d.js"></script>
 <script>
 BPC.ready(function () {
 (function () {
   const B = BPC, AG = BPC_AGENCY, art = BPC_ART, esc = B.esc;
   B.$('#hero-art').innerHTML = art('hub', 'An isometric building model with a clash marked on level 3');
+  if (window.BIM3D) BIM3D.mount(B.$('#hero-art'), 'lod');
   B.$('#svc-groups').innerHTML = AG.groups.map(g => '<div class="svc-group"><div><h3>' + g.name + '</h3><p>' + g.line + '</p></div><div class="svc-grid">' +
     AG.services.filter(s => s.group === g.id).map(s => '<a class="svc" href="service.html?id=' + s.id + '"><div class="artbox">' + art(s.art, s.name) + '</div><h3>' + esc(s.name) + '</h3><p>' + esc(s.short) + '</p><span class="more-link">Scope and deliverables</span></a>').join('') + '</div></div>').join('');
   B.$('#why').innerHTML = AG.why.map(([t, d]) => '<div data-reveal><b>' + t + '</b><span>' + d + '</span></div>').join('');

@@ -91,7 +91,7 @@
         <a class="chip" href="service.html?id=coordination">Clash detection</a><a class="chip" href="service.html?id=scan-to-bim">Scan to BIM</a><a class="chip" href="questions.html?cat=Revit">Revit Q&amp;A</a><a class="chip" href="questions.html?cat=ISO%2019650">ISO 19650</a><a class="chip" href="jobs.html">BIM jobs</a>
       </div>
     </div>
-    <div class="feedpre" aria-label="Latest from the community feed" id="home-feed"></div>
+    <figure class="artbox stage--hero" id="hero-3d" aria-label="3D model of a building with every discipline federated"></figure>
   </div>
 </section>
 
@@ -133,6 +133,13 @@
       <div><span class="loop__n">03 Deliver</span><b>Paid client projects</b><span>Approved members join the delivery network.</span><a class="link small" href="partners.html">Delivery network</a></div>
       <div><span class="loop__n">04 Share</span><b>Lessons back to the community</b><span>Project lessons become answers and tutorials.</span><a class="link small" href="questions.html">BIM Q&amp;A</a></div>
     </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="feed-h">
+  <div class="container split">
+    <div class="stack-md" data-reveal><h2 id="feed-h">Fresh from the community</h2><p class="lead">Resources, polls and project lessons that members are sharing right now. The same people deliver the projects above.</p></div>
+    <div class="feedpre" aria-label="Latest from the community feed" id="home-feed"></div>
   </div>
 </section>
 
@@ -293,7 +300,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/agency.js"></script>
 <script src="assets/js/app.js"></script>
-
+<script src="assets/js/bim3d.js"></script>
 <script>
 BPC.ready(function () {
 (function () {
@@ -359,6 +366,7 @@ BPC.ready(function () {
   });
   if (!B.live()) B.$('#home-join-note').textContent = 'Preview build: your account is saved in this browser so you can try every feature. Nothing is sent.';
   if (B.user()) { f.innerHTML = '<h3>You are a member</h3><p class="muted">Signed in as ' + B.esc(B.user().name) + (B.live() ? '' : ' in this browser') + '.</p><a class="btn" href="dashboard.html">Go to your dashboard</a>'; }
+  const h3 = B.$('#hero-3d'); h3.innerHTML = BPC_ART('model', 'A federated building model'); if (window.BIM3D) BIM3D.mount(h3, 'federate');
   feed(); week(); counts(); clocks(); compare(); agency();
   B.on(k => { if (/posts|examples|events|questions|answers|resources|user|profile/.test(k)) { feed(); week(); counts(); } if (/examples|my:cases/.test(k)) agency(); });
 })();

@@ -76,3 +76,7 @@ Open `index.html` straight from your computer and the site runs as a single-pers
 ## Pages
 
 75 pages, including Home, Services, a page per service, Projects, project case studies, Get a quote, Delivery network, Feed, Q&A, Groups, Events, Jobs, Companies, Professionals, Learning, Assessments, Resources, Challenges, 12 career tools, 15 technical tools, member pages (dashboard, profile, messages, notifications, saved, my jobs, settings), the employer workspace, the admin portal, `setup.html`, `scope.html` (every scope requirement and its status) and `404.html`. `sitemap.xml` and `robots.txt` leave out private pages, which also carry `noindex`.
+
+## 3D animations
+
+Five real-time 3D BIM animations, each shown once: the home page (disciplines federating into one model), Services (LOD 100 to LOD 400), BIM coordination (a clash found and resolved), Scan to BIM (point cloud to model) and 4D sequencing (24 weeks of construction). They are drawn live with three.js (MIT licence, `assets/js/bim3d.js`, loaded only on those pages), so there are no video files to host. Each has a pause button. They pause when scrolled out of view, start paused for visitors who ask for reduced motion, and fall back to a drawing on devices without WebGL.
