@@ -9,7 +9,7 @@ Connect. Learn. Build. Grow.
 
 Upload it to the root of your demo domain or subdomain, for example `demo.yourdomain.com`. Hostinger gives each subdomain its own folder, such as `public_html/demo`. Use that folder wherever the steps below say `public_html`. Do not put it in a sub-folder of another site (`yourdomain.com/demo/`), because the short addresses and the not-found page expect to sit at the root.
 
-The full site (69 pages) plus a small PHP server, `api/index.php`. When you upload it to Hostinger, real people can join, post, answer, vote, message each other, follow, join groups, apply for jobs and get notifications. Everyone sees new activity within about 4 seconds, with no page reload.
+The full site (75 pages), now with two sides: a BIM services agency (services, projects, quotes and a delivery network) and the free BIM community. It uses the same colours and brand as before. It ships with a small PHP server, `api/index.php`. When you upload it to Hostinger, real people can join, post, answer, vote, message each other, follow, join groups, apply for jobs, request quotes, apply to the delivery network and get notifications. Everyone sees new activity within about 4 seconds, with no page reload.
 
 ## Put it live on Hostinger (about 10 minutes)
 
@@ -39,6 +39,9 @@ If `setup.html` reports that the **data folder is not writable**, set the permis
 - **Moderation.** New groups, resources, event proposals, practical submissions and jobs start as **Pending review**. Approve them in the admin portal. Companies need **Verify** before their jobs can be approved. Jobs come from employers only: an employer creates a company in the **Employer workspace**, an admin verifies it, then approves each job.
 - **Verifying members.** There is no email sending yet, so admins verify members: **Admin portal, Members, Verify**. The same screen restricts, suspends, changes roles, and sets a temporary password for someone who is locked out.
 - **Contact form.** Messages arrive in **Admin portal, Contact messages**, and admins get a notification. Reply by email.
+- **Quote requests.** The **Get a quote** form works for visitors who have not joined. Requests arrive in **Admin portal, Quote requests**, with a notification for admins. Move each one along New, Contacted, Proposal sent, Won or Lost, reply by email, or download them as CSV. Members who sent a request see its status on the quote page.
+- **Delivery network.** Members apply on the **Delivery network** page. Review them in **Admin portal, Delivery network**. Approving adds a **Delivery partner** badge to their profile and lists them on that page.
+- **Projects.** The six case studies are examples, marked "Example", and the example switch hides them. Publish real ones in **Admin portal, Projects**, and only with the client's permission.
 - **Announcements.** **Admin portal, Announcements** reaches every member's notifications.
 
 ## After the client approves: going live
@@ -57,7 +60,8 @@ All data is in one file: `api/data/community-….sqlite`. To back up, download i
 ## Real, example, and not yet built
 
 - **Real:** everything members create on this server. Live figures on the home page were copied from bimprofessionals.community on 14 December 2026. Reference data (BIM terms, LOD, Revit shortcuts, ISO 19650 naming, BEP sections) is real.
-- **Example:** the badged example people, companies, jobs, events and posts. Generators (bio, cover letter, interview prep, roadmap) are rule-based templates, not AI. Salary figures come from ranges that employers publish on this site.
+- **Example:** the badged example people, companies, jobs, events, posts, project case studies and delivery partners. Service prices are not shown: each service lists what affects the price, and every quote is priced by hand. Generators (bio, cover letter, interview prep, roadmap) are rule-based templates, not AI. Salary figures come from ranges that employers publish on this site.
+- **Agency content to confirm:** the 12 services, their deliverables and the engagement models are written as a sensible starting point. Check them against what the agency really offers before launch.
 - **Not yet built, needed for the production launch:**
   - Email sending (verification links, password-reset emails, email notifications and digests). These are done by an admin or shown in the app for now.
   - File storage (CV, portfolio and Revit family uploads). Only file names are shared; images are stored inside the database, so keep them small.
@@ -71,4 +75,4 @@ Open `index.html` straight from your computer and the site runs as a single-pers
 
 ## Pages
 
-69 pages, including Home, Feed, Q&A, Groups, Events, Jobs, Companies, Professionals, Learning, Assessments, Resources, Challenges, 12 career tools, 15 technical tools, member pages (dashboard, profile, messages, notifications, saved, my jobs, settings), the employer workspace, the admin portal, `setup.html`, `scope.html` (every scope requirement and its status) and `404.html`. `sitemap.xml` and `robots.txt` leave out private pages, which also carry `noindex`.
+75 pages, including Home, Services, a page per service, Projects, project case studies, Get a quote, Delivery network, Feed, Q&A, Groups, Events, Jobs, Companies, Professionals, Learning, Assessments, Resources, Challenges, 12 career tools, 15 technical tools, member pages (dashboard, profile, messages, notifications, saved, my jobs, settings), the employer workspace, the admin portal, `setup.html`, `scope.html` (every scope requirement and its status) and `404.html`. `sitemap.xml` and `robots.txt` leave out private pages, which also carry `noindex`.

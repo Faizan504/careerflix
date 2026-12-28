@@ -9,6 +9,9 @@ RewriteEngine On
 # RewriteCond %{HTTP:X-Forwarded-Proto} !https
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 # the short addresses from the website scope
+RewriteRule ^bim-services/?$ /services.html [R=301,L]
+RewriteRule ^bim-projects/?$ /projects.html [R=301,L]
+RewriteRule ^get-a-quote/?$ /quote.html [R=301,L]
 RewriteRule ^bim-jobs/?$ /jobs.html [R=301,L]
 RewriteRule ^bim-resume-builder/?$ /resume-builder.html [R=301,L]
 RewriteRule ^bim-resume-score/?$ /cv-score.html [R=301,L]

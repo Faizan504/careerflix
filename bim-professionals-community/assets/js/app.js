@@ -16,7 +16,7 @@
   let LIVE = false, S = null, MEID = null, ready_ = false;
   const readyQ = [];
   const LOCAL = /^(examples|my:unread|tool:|cv:transfer|ip:)/;    /* device-only, never sent */
-  const LISTS = { 'my:posts': 'posts', 'my:comments': 'comments', 'my:questions': 'questions', 'my:answers': 'answers', 'my:groups': 'groups', 'my:companies': 'companies', 'my:jobs': 'jobs', 'my:resources': 'resources', 'my:proposals': 'proposals', notes: 'notes', applications: 'applications', 'ws:apps': 'applications', privacyRequests: 'privacyRequests', contacts: 'contacts' };
+  const LISTS = { 'my:posts': 'posts', 'my:comments': 'comments', 'my:questions': 'questions', 'my:answers': 'answers', 'my:groups': 'groups', 'my:companies': 'companies', 'my:jobs': 'jobs', 'my:resources': 'resources', 'my:proposals': 'proposals', notes: 'notes', applications: 'applications', 'ws:apps': 'applications', privacyRequests: 'privacyRequests', contacts: 'contacts', 'my:quotes': 'quotes', 'my:partners': 'partners', 'my:cases': 'cases' };
   const MAPS = { reports: 'reports', practical: 'practical' };
   const MERGED = { accepted: 1, entries: 1 };
   const others = {}, mapIds = {};
@@ -284,6 +284,20 @@
     return '<div class="post__by">' + av(p) + '<div><a href="' + href + '"><b>' + esc(label(p)) + '</b></a><span class="post__where">' + esc(extra || (DISC[p.disc] || {}).name || '') + '</span></div></div>';
   }
   const exBadge = o => o && o.ex ? '<span class="badge badge--plain">Example</span>' : '';
+  /* agency helpers */
+  const svcName = id => ((window.BPC_AGENCY || { services: [] }).services.find(s => s.id === id) || { name: id }).name;
+  /* delivery network: approved partners are listed in the admin:partners setting, keyed by real member id */
+  const EX_PARTNERS = ['ex-mep-riyadh', 'ex-mgr-dubai', 'ex-crd-abudhabi', 'ex-fam-karachi', 'ex-vdc-newyork', 'ex-cmp-manila'];
+  function isPartner(id) { const m = get('admin:partners', {}); return !!(m[realId(id)] || m[id]) || (examples() && EX_PARTNERS.includes(id)); }
+  function caseCover(c, lg) {
+    const team = (c.team || []).reduce((n, t) => n + (+t[1] || 0), 0);
+    const cell = (k, v) => '<div><span>' + k + '</span><b>' + esc(v || 'n/a') + '</b></div>';
+    return '<div class="tblock' + (lg ? ' tblock--lg' : '') + '" aria-hidden="true"><div class="tblock__top"><span class="tblock__cty">' + esc(c.country || '') + '</span><span class="tblock__city">' + esc(c.city || c.sector || 'Project') + '</span></div><div class="tblock__rows">' +
+      cell('Sector', String(c.sector || '').split(' and ')[0]) + cell('LOD', String(c.lod || '').replace(/^LOD /, '').replace(/ \(.*\)$/, '')) + cell('Team', team ? team + ' people' : '') + cell('Year', c.year ? String(c.year) : '') + '</div></div>';
+  }
+  function caseCard(c) {
+    return '<a class="case" href="case.html?id=' + esc(c.id) + '">' + caseCover(c) + (c.ex ? '<div class="case__meta">' + exBadge(c) + '</div>' : '') + '<h3>' + esc(c.title) + '</h3><p>' + esc(c.summary) + '</p><div class="row" style="gap:var(--space-2xs)">' + c.services.map(id => '<span class="tag">' + esc(svcName(id)) + '</span>').join('') + '</div></a>';
+  }
 
   /* ---------- merged lists: live/real + examples (when on) + yours ---------- */
   function list(kind) {
@@ -377,6 +391,8 @@
     const idx = [];
     const add = (t, href, kind, extra) => idx.push({ t, href, kind, s: (t + ' ' + (extra || '')).toLowerCase() });
     (window.BPC_PAGES || []).forEach(pg => add(pg[0], pg[1], 'Page', pg[2]));
+    const AG = window.BPC_AGENCY;
+    if (AG) { AG.services.forEach(v => add(v.name, 'service.html?id=' + v.id, 'BIM service', v.short + ' ' + v.software.join(' '))); if (examples()) AG.cases.forEach(c => add(c.title, 'case.html?id=' + c.id, 'Project', c.sector + ' ' + c.city)); }
     (D.tutorials || []).forEach(t => add(t.title, 'tutorial.html?id=' + t.id, 'Tutorial', t.software));
     (D.roles || []).forEach(r => add(r.title + ' career path', 'career-roadmap.html#' + r.id, 'Career role', r.skills.join(' ')));
     list('questions').forEach(q => add(q.title, 'question.html?id=' + q.id, 'Question', q.cat + ' ' + (q.tags || []).join(' ')));
@@ -607,7 +623,7 @@
     on(k => { if (k === 'user' || k === 'profile' || k === 'notes') renderAccount(); if (k === 'examples' || k === 'admin:examples') renderPill(); });
   }
 
-  window.BPC = { safeUrl, ready, live, serverState, pub, agg, aggCount, whoHas, members, signup, signin, signout, isAdmin, call, pull, realId, allGroups, D, get, set, upd, on, $, $$, esc, uid, qs, now, MIN, DAY, tsOf, timeAgo, fmtDay, fmtTime, plural, icon, examples, user, me, person, allPeople, label, av, byline, exBadge, DISC, list, company, eventStart, ics, download, csv, toast, requireUser, createUser, validate, notes, notify, follows, toggleFollow, blocked, block, isSaved, toggleSave, report, REASONS, completeness, PROFILE_SECTIONS, achievements, slug, money, salaryText };
+  window.BPC = { svcName, caseCard, caseCover, EX_PARTNERS, isPartner, safeUrl, ready, live, serverState, pub, agg, aggCount, whoHas, members, signup, signin, signout, isAdmin, call, pull, realId, allGroups, D, get, set, upd, on, $, $$, esc, uid, qs, now, MIN, DAY, tsOf, timeAgo, fmtDay, fmtTime, plural, icon, examples, user, me, person, allPeople, label, av, byline, exBadge, DISC, list, company, eventStart, ics, download, csv, toast, requireUser, createUser, validate, notes, notify, follows, toggleFollow, blocked, block, isSaved, toggleSave, report, REASONS, completeness, PROFILE_SECTIONS, achievements, slug, money, salaryText };
   boot();
   start();
 })();

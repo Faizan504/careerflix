@@ -31,6 +31,10 @@ const KINDS = [
   'practical' => ['vis' => 'private', 'protect' => ['status', 'feedback'], 'create' => ['status' => 'Pending review']],
   'notes' => ['vis' => 'owner', 'protect' => [], 'create' => []],
   'contacts' => ['vis' => 'private', 'protect' => ['status'], 'create' => ['status' => 'Open']],
+  /* agency: quote requests, delivery network applications, published projects */
+  'quotes' => ['vis' => 'private', 'protect' => ['status', 'notes'], 'create' => ['status' => 'New']],
+  'partners' => ['vis' => 'private', 'protect' => ['status', 'feedback'], 'create' => ['status' => 'Pending review']],
+  'cases' => ['vis' => 'public', 'protect' => [], 'create' => [], 'admin' => true],
 ];
 const HIDDEN = ['Pending review', 'Not approved', 'Rejected'];
 /* per-member values that other members may read (after privacy filtering) */
@@ -246,6 +250,8 @@ function opPut(array $u, array $op, string $status): void {
   if (!isset(KINDS[$kind]) || !preg_match('/^[\w:.-]{1,120}$/', $id) || !is_array($d)) throw new Exception('Unknown item.');
   $json = json_encode($d, JSON_UNESCAPED_UNICODE); if (strlen($json) > 2500000) throw new Exception('That item is too large. Use a smaller image.');
   $pol = KINDS[$kind]; $admin = isAdmin($u); $old = item($kind, $id); $me = $u['id'];
+  if (!empty($pol['admin']) && !$admin) throw new Exception('Only administrators can publish projects.');
+  if ($kind === 'partners' && !$old && q('SELECT 1 FROM items WHERE kind = "partners" AND owner = ? AND json_extract(data, "$.status") IN ("Pending review", "Approved")', [$me])->fetchColumn()) throw new Exception('You already have an application in review or approved.');
   if ($status === 'Restricted' && !$old && in_array($kind, ['posts', 'comments', 'questions', 'answers', 'groups', 'resources', 'jobs'], true)) throw new Exception('Your account is restricted, so you cannot post right now.');
   if (!$old) {
     if (!$admin) foreach ($pol['create'] as $f => $v) $d[$f] = $v;
@@ -256,8 +262,8 @@ function opPut(array $u, array $op, string $status): void {
     if ($kind === 'answers' && ($qq = item('questions', (string) ($d['q'] ?? '')))) { if ($qq['owner'] !== $me) note($qq['owner'], 'community', $u['name'] . ' answered your question "' . title($qq['data']) . '".', 'question.html?id=' . $qq['id']); }
     if ($kind === 'comments' && ($pp = item('posts', (string) ($d['post'] ?? '')))) { if ($pp['owner'] !== $me) note($pp['owner'], 'community', $u['name'] . ' commented on your post.', 'feed.html#' . $pp['id']); }
     if ($kind === 'applications' && ($jj = item('jobs', (string) ($d['job'] ?? ''))) && ($cc = item('companies', (string) ($jj['data']['co'] ?? '')))) note($cc['owner'], 'jobs', $u['name'] . ' applied for ' . title($jj['data']) . '.', 'workspace.html#applicants');
-    if (in_array($kind, ['groups', 'jobs', 'resources', 'proposals', 'companies', 'practical', 'reports', 'privacyRequests'], true) && !$admin) {
-      foreach (q('SELECT id FROM users WHERE role IN ("admin", "moderator")')->fetchAll(PDO::FETCH_COLUMN) as $a) if ($a !== $me) note($a, 'account', 'New in the review queue: ' . ['groups' => 'group', 'jobs' => 'job', 'resources' => 'resource', 'proposals' => 'event proposal', 'companies' => 'company', 'practical' => 'practical assessment', 'reports' => 'report', 'privacyRequests' => 'privacy request'][$kind] . (title($d) ? ' "' . title($d) . '"' : '') . '.', 'admin.html');
+    if (in_array($kind, ['groups', 'jobs', 'resources', 'proposals', 'companies', 'practical', 'reports', 'privacyRequests', 'partners'], true) && !$admin) {
+      foreach (q('SELECT id FROM users WHERE role IN ("admin", "moderator")')->fetchAll(PDO::FETCH_COLUMN) as $a) if ($a !== $me) note($a, 'account', 'New in the review queue: ' . ['groups' => 'group', 'partners' => 'delivery network application', 'quotes' => 'quote request', 'jobs' => 'job', 'resources' => 'resource', 'proposals' => 'event proposal', 'companies' => 'company', 'practical' => 'practical assessment', 'reports' => 'report', 'privacyRequests' => 'privacy request'][$kind] . (title($d) ? ' "' . title($d) . '"' : '') . '.', 'admin.html');
     }
     return;
   }
@@ -276,12 +282,12 @@ function opPut(array $u, array $op, string $status): void {
   /* status changes made by someone else reach the owner */
   if (!$own) {
     $was = (string) ($prev['status'] ?? ''); $now = (string) ($nd['status'] ?? '');
-    $label = ['groups' => 'group', 'jobs' => 'job', 'resources' => 'resource', 'proposals' => 'event proposal', 'companies' => 'company', 'practical' => 'practical assessment', 'privacyRequests' => 'privacy request', 'posts' => 'tutorial', 'applications' => 'application'][$kind] ?? '';
-    $nk = ['jobs' => 'jobs', 'companies' => 'jobs', 'applications' => 'jobs', 'practical' => 'learning', 'resources' => 'learning', 'proposals' => 'events', 'privacyRequests' => 'account'][$kind] ?? 'community';
-    $href = ['jobs' => 'workspace.html#jobs', 'companies' => 'workspace.html', 'applications' => 'my-jobs.html', 'practical' => 'assessments.html', 'resources' => 'resources.html', 'proposals' => 'events.html', 'privacyRequests' => 'settings.html#data', 'groups' => 'groups.html', 'posts' => 'feed.html'][$kind] ?? '';
+    $label = ['groups' => 'group', 'partners' => 'delivery network application', 'quotes' => 'quote request', 'jobs' => 'job', 'resources' => 'resource', 'proposals' => 'event proposal', 'companies' => 'company', 'practical' => 'practical assessment', 'privacyRequests' => 'privacy request', 'posts' => 'tutorial', 'applications' => 'application'][$kind] ?? '';
+    $nk = ['partners' => 'account', 'quotes' => 'account', 'jobs' => 'jobs', 'companies' => 'jobs', 'applications' => 'jobs', 'practical' => 'learning', 'resources' => 'learning', 'proposals' => 'events', 'privacyRequests' => 'account'][$kind] ?? 'community';
+    $href = ['partners' => 'partners.html', 'quotes' => 'quote.html#mine', 'jobs' => 'workspace.html#jobs', 'companies' => 'workspace.html', 'applications' => 'my-jobs.html', 'practical' => 'assessments.html', 'resources' => 'resources.html', 'proposals' => 'events.html', 'privacyRequests' => 'settings.html#data', 'groups' => 'groups.html', 'posts' => 'feed.html'][$kind] ?? '';
     $subj = $prev;
     if ($kind === 'applications') { $jx = item('jobs', (string) ($prev['job'] ?? '')); $subj = $jx ? $jx['data'] : []; }
-    if ($label && $now !== '' && $now !== $was) note($old['owner'], $nk, 'Your ' . $label . (title($subj) !== '' ? ' "' . title($subj) . '"' : '') . ' is now: ' . $now . '.', $href);
+    if ($label && $old['owner'] !== 'visitor' && $now !== '' && $now !== $was) note($old['owner'], $nk, 'Your ' . $label . (title($subj) !== '' ? ' "' . title($subj) . '"' : '') . ' is now: ' . $now . '.', $href);
     if ($kind === 'companies' && empty($prev['verified']) && !empty($nd['verified'])) note($old['owner'], 'jobs', 'Your company "' . title($prev) . '" is verified. Roles you post can now be approved.', 'workspace.html');
     if ($kind === 'posts' && empty($prev['approved']) && !empty($nd['approved'])) note($old['owner'], 'community', 'Your tutorial "' . title($prev) . '" was approved.', 'feed.html#' . $id);
   }
@@ -369,6 +375,20 @@ try {
       q('INSERT INTO items (kind, id, owner, data, created, updated) VALUES ("contacts", ?, ?, ?, ?, ?)', [$id, $u['id'] ?? 'visitor', json_encode($d, JSON_UNESCAPED_UNICODE), time(), time()]);
       foreach (q('SELECT id FROM users WHERE role IN ("admin", "moderator")')->fetchAll(PDO::FETCH_COLUMN) as $a) note($a, 'account', 'New contact message from ' . $d['name'] . ' (' . $d['topic'] . ').', 'admin.html#inbox');
       bump(); out(['ok' => true]);
+    case 'quote':
+      $in = input(); limit('quote', 8, 3600); $u = viewer();
+      $list = fn($v, $n) => array_values(array_slice(array_map(fn($x) => str($x, 60), array_filter(is_array($v) ? $v : [], 'is_string')), 0, $n));
+      $d = ['services' => $list($in['services'] ?? [], 12), 'inputs' => $list($in['inputs'] ?? [], 10), 'model' => str($in['model'] ?? '', 30), 'title' => str($in['project'] ?? '', 120), 'sector' => str($in['sector'] ?? '', 60),
+        'location' => str($in['location'] ?? '', 120), 'stage' => str($in['stage'] ?? '', 40), 'area' => str($in['area'] ?? '', 40), 'lod' => str($in['lod'] ?? '', 40), 'standard' => str($in['standard'] ?? '', 60),
+        'start' => str($in['start'] ?? '', 20), 'deadline' => str($in['deadline'] ?? '', 20), 'budget' => str($in['budget'] ?? '', 40), 'msg' => str($in['msg'] ?? '', 5000),
+        'name' => str($in['name'] ?? '', 80), 'company' => str($in['company'] ?? '', 120), 'email' => str($in['email'] ?? '', 160), 'phone' => str($in['phone'] ?? '', 40), 'nda' => !empty($in['nda']), 'ts' => ms(), 'status' => 'New'];
+      if (!$d['services']) fail('Choose at least one service.');
+      if ($d['name'] === '' || !filter_var($d['email'], FILTER_VALIDATE_EMAIL)) fail('Add your name and a valid email so we can send the proposal.');
+      if (mb_strlen($d['msg']) < 20) fail('Describe the project in at least 20 characters.');
+      $d = scrub($d); $id = rid('qt-'); $d['id'] = $id; $d['by'] = $u['id'] ?? 'visitor'; $d['status'] = 'New'; $d['ts'] = ms();
+      q('INSERT INTO items (kind, id, owner, data, created, updated) VALUES ("quotes", ?, ?, ?, ?, ?)', [$id, $u['id'] ?? 'visitor', json_encode($d, JSON_UNESCAPED_UNICODE), time(), time()]);
+      foreach (q('SELECT id FROM users WHERE role IN ("admin", "moderator")')->fetchAll(PDO::FETCH_COLUMN) as $a) note($a, 'account', 'New quote request from ' . $d['name'] . ($d['company'] !== '' ? ' (' . $d['company'] . ')' : '') . ': ' . implode(', ', $d['services']) . '.', 'admin.html#quotes');
+      bump(); out(['ok' => true, 'id' => $id]);
     case 'logout':
       $tok = $_COOKIE[COOKIE] ?? ''; if ($tok) q('DELETE FROM sessions WHERE token = ?', [hash('sha256', $tok)]);
       setCookie_('', time() - 3600); out(['ok' => true]);
